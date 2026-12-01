@@ -117,7 +117,9 @@ gb_hlp_unique_values <- function(x) {
 #' @param call The call to display in the error message.
 #'
 #' @returns
-#' A [character][base::character] scalar containing the matching shapefile path.
+#' A [character][base::character] scalar containing the matching shapefile path
+#' or, when the archive has no shapefile at the top level, the path of the
+#' nested ZIP archive that holds the shapefile.
 #'
 #' @noRd
 gb_hlp_select_shapefile <- function(
@@ -126,6 +128,13 @@ gb_hlp_select_shapefile <- function(
   call = parent.frame()
 ) {
   shp_files <- files[grepl("[.]shp$", files, ignore.case = TRUE)]
+
+  # Archives built since November 2026 nest each shapefile in its own ZIP
+  # archive.
+  if (length(shp_files) == 0L) {
+    shp_files <- files[grepl("[.]zip$", files, ignore.case = TRUE)]
+  }
+
   simplified_file <- grepl("simplified", shp_files, ignore.case = TRUE)
 
   if (simplified) {

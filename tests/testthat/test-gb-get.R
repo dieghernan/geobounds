@@ -168,6 +168,38 @@ test_that("failed HTTP downloads remove the archive and preserve other files", {
   expect_identical(readLines(sentinel), "keep")
 })
 
+test_that("boundary archives are read with top-level or nested shapefiles", {
+  cache_dir <- local_test_cache("geobounds-test-archive-layouts-")
+  release_dir <- file.path(cache_dir, "gbOpen")
+  dir.create(release_dir)
+  fixtures <- c("boundary-flat.zip", "boundary-nested.zip")
+  file.copy(test_path("fixtures", fixtures), release_dir)
+
+  read_archive <- function(fixture, simplified) {
+    gbnds_dev_shp_query(
+      url = paste0("https://example.com/", fixture),
+      subdir = "gbOpen",
+      quiet = TRUE,
+      overwrite = FALSE,
+      cache_dir = cache_dir,
+      simplified = simplified
+    )
+  }
+
+  nested <- read_archive("boundary-nested.zip", simplified = FALSE)
+  nested_simplified <- read_archive("boundary-nested.zip", simplified = TRUE)
+
+  expect_s3_class(nested, "sf")
+  expect_identical(nested$shapeName, "Test")
+  expect_identical(nrow(sf::st_coordinates(nested)), 6L)
+  expect_identical(nrow(sf::st_coordinates(nested_simplified)), 5L)
+  expect_equal(nested, read_archive("boundary-flat.zip", simplified = FALSE))
+  expect_equal(
+    nested_simplified,
+    read_archive("boundary-flat.zip", simplified = TRUE)
+  )
+})
+
 test_that("mixed downloads retain successes when the failure is first", {
   expected <- sf::st_sf(
     shapeGroup = c("AND", "VAT"),

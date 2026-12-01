@@ -1,6 +1,7 @@
 # geobounds (development version)
 
 - Minimum required **R** version is now 4.2.0.
+- `gb_get()` and the `gb_get_adm*()` wrappers now read the boundary archives that **geoBoundaries** has built since November 2026, which hold each shapefile in a nested ZIP archive instead of at the top level (#20).
 
 # geobounds 1.0.1
 
