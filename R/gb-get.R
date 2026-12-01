@@ -249,6 +249,11 @@ gbnds_dev_shp_query <- function(
   # Read through GDAL's `/vsizip/` virtual file system.
   shp_read <- file.path("/vsizip/", file_local, shp_end)
   shp_read <- gsub("//", "/", shp_read, fixed = TRUE)
+
+  # Open a nested ZIP archive as a directory holding one shapefile.
+  if (grepl("[.]zip$", shp_end, ignore.case = TRUE)) {
+    shp_read <- paste0("/vsizip/", shp_read)
+  }
   outsf <- sf::read_sf(shp_read)
 
   if (subdir == "CGAZ" && !("ALL" %in% cgaz_country)) {
