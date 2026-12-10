@@ -54,6 +54,7 @@ test_that("ADM wrappers forward levels zero through five", {
 test_that("ADM wrappers support humanitarian and authoritative releases", {
   skip_on_cran()
   skip_if_offline()
+  skip("TODO: Remove as these dists are deprecated")
 
   tmpd <- local_test_cache("geobounds-test-adm-release-")
   iso <- gb_get_metadata(release_type = "gbHumanitarian", adm_lvl = "adm0") |>

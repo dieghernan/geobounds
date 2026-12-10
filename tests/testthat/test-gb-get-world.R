@@ -5,6 +5,12 @@ test_that("world downloads return valid sf objects and filter countries", {
 
   expect_silent(wrld <- gb_get_world(cache_dir = tmpd))
 
+  # Check .gpkg
+  expect_identical(
+    list.files(tmpd, recursive = TRUE),
+    "CGAZ/geoBoundariesCGAZ_ADM0.gpkg"
+  )
+
   expect_identical(
     unique(as.character(sf::st_geometry_type(wrld))),
     "MULTIPOLYGON"
@@ -51,7 +57,7 @@ test_that("world downloads reject non-scalar options", {
 
 test_that("world downloads return NULL after a failed request", {
   local_mocked_bindings(
-    gbnds_dev_shp_query = function(...) NULL
+    gbnds_dev_gpkg_query = function(...) NULL
   )
 
   expect_null(gb_get_world("Andorra"))
@@ -63,7 +69,7 @@ test_that("world downloads return NULL when no country matches", {
     geometry = sf::st_sfc(crs = 4326)
   )
   local_mocked_bindings(
-    gbnds_dev_shp_query = function(...) empty_world
+    gbnds_dev_gpkg_query = function(...) empty_world
   )
 
   expect_null(gb_get_world("Andorra"))
