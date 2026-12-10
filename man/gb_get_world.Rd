@@ -10,7 +10,7 @@
 \item \strong{geoBoundaries} global downloads:
 \url{https://www.geoboundaries.org/globalDownloads.html}.
 \item CGAZ release files:
-\url{https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/CGAZ}.
+\url{https://www.geoboundaries.org/data/current/files.json}.
 }
 }
 \usage{
@@ -24,9 +24,8 @@ gb_get_world(
 }
 \arguments{
 \item{country}{A character vector of country names or ISO 3166-1 alpha-3
-codes. Use \code{"all"} to return all countries. The complete global layer is
-downloaded and read before filtering, so country selection does not reduce
-the initial download size or the memory needed to read it.}
+codes. Use \code{"all"} to return all countries. The complete GeoPackage is
+downloaded, and country selection is applied when reading the layer.}
 
 \item{adm_lvl}{ADM level. Accepted values are levels 0, 1 and 2 (\code{"adm0"} is
 the country boundary, \code{"adm1"} is the first level of subnational
@@ -37,7 +36,7 @@ numbers supplied as text (for example, \code{"1"}).}
 \item{quiet}{A logical value. If \code{TRUE}, suppress informational messages.}
 
 \item{overwrite}{A logical value. If \code{TRUE}, force a fresh download of the
-source \code{.zip} archive.}
+GeoPackage.}
 
 \item{cache_dir}{A path to a cache directory. If \code{NULL}, use the configured
 directory, or a temporary directory when none is configured. See
@@ -53,14 +52,13 @@ Returns global composite boundaries for the requested ADM level. Boundaries
 are clipped to international borders, with gaps between borders filled.
 
 Always acknowledge \strong{geoBoundaries} and follow the terms in the
-CGAZ archive.
+CGAZ release.
 }
 \details{
 CGAZ uses extensive simplification and standardizes disputed areas. See
 \code{vignette("geobounds", package = "geobounds")} for product differences.
-Archives come from the repository's \code{main} branch and historical versions
-cannot be selected. See
-\code{vignette("metadata", package = "geobounds")} for provenance.
+GeoPackages come from the current \strong{geoBoundaries} file manifest.
+See \code{vignette("metadata", package = "geobounds")} for provenance.
 }
 \examples{
 \dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true") || interactive()) withAutoprint(\{ # examplesIf}

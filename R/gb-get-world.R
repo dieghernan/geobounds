@@ -5,20 +5,20 @@
 #' are clipped to international borders, with gaps between borders filled.
 #'
 #' Always acknowledge **geoBoundaries** and follow the terms in the
-#' CGAZ archive.
+#' CGAZ release.
 #'
 #' @details
 #' CGAZ uses extensive simplification and standardizes disputed areas. See
 #' `vignette("geobounds", package = "geobounds")` for product differences.
-#' Archives come from the repository's `main` branch and historical versions
-#' cannot be selected. See
-#' `vignette("metadata", package = "geobounds")` for provenance.
+#' GeoPackages come from the current **geoBoundaries** file manifest.
+#' See `vignette("metadata", package = "geobounds")` for provenance.
 #'
-#' @inheritParams gb_get quiet overwrite cache_dir
+#' @inheritParams gb_get quiet cache_dir
+#' @param overwrite A logical value. If `TRUE`, force a fresh download of the
+#'   GeoPackage.
 #' @param country A character vector of country names or ISO 3166-1 alpha-3
-#'   codes. Use `"all"` to return all countries. The complete global layer is
-#'   downloaded and read before filtering, so country selection does not reduce
-#'   the initial download size or the memory needed to read it.
+#'   codes. Use `"all"` to return all countries. The complete GeoPackage is
+#'   downloaded, and country selection is applied when reading the layer.
 #' @param adm_lvl ADM level. Accepted values are levels 0, 1 and 2 (`"adm0"` is
 #'   the country boundary, `"adm1"` is the first level of subnational
 #'   boundaries and `"adm2"` is the second level). Uppercase versions
@@ -31,7 +31,7 @@
 #' - **geoBoundaries** global downloads:
 #'   <https://www.geoboundaries.org/globalDownloads.html>.
 #' - CGAZ release files:
-#'   <https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/CGAZ>.
+#'   <https://www.geoboundaries.org/data/current/files.json>.
 #'
 #' @inherit geobounds-package references
 #'
@@ -84,48 +84,12 @@ gb_get_world <- function(
 
   country <- gbnds_dev_country2iso(country)
 
-  # Build the CGAZ download URL - GeoPackage.
-  q <- gb_hlp_request(
-    "https://www.geoboundaries.org/data/current/files.json",
-    quiet = quiet
-  )
-
-  resp <- httr2::req_perform(q)
-
-  # Report request errors and return `NULL`.
-  if (httr2::resp_is_error(resp)) {
-    gb_hlp_alert_http_error(url, resp)
-
+  url <- gb_hlp_cgaz_url(adm_lvl, quiet)
+  if (is.null(url)) {
     return(NULL)
   }
 
-  # Parse the metadata.
-  resp_body <- httr2::resp_body_json(resp)
-  # Extract CGAZ
-  is_cgaz <- vapply(
-    resp_body,
-    function(x) {
-      grepl("CGAZ", x$path, fixed = TRUE)
-    },
-    FUN.VALUE = logical(1)
-  )
-
-  cgaz_json <- resp_body[is_cgaz]
-  cgaz_df <- dplyr::bind_rows(lapply(cgaz_json, dplyr::as_tibble))
-
-  # Filter
-  filter_cgaz <- grepl(adm_lvl, cgaz_df$url) & grepl(".gpkg$", cgaz_df$url)
-  urlend <- cgaz_df[filter_cgaz, ]$url
-
-  world <- gbnds_dev_gpkg_query(
-    url = urlend,
-    subdir = "CGAZ",
-    cache_dir = cache_dir,
-    overwrite = overwrite,
-    quiet = quiet,
-    cgaz_country = country,
-    simplified = FALSE
-  )
+  world <- gbnds_dev_gpkg_query(url, quiet, overwrite, cache_dir, country)
 
   if (is.null(world) || nrow(world) == 0L) {
     return(NULL)
@@ -143,98 +107,62 @@ gb_get_world <- function(
 #' @export
 gb_get_cgaz <- gb_get_world
 
+gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
+  manifest_url <- "https://www.geoboundaries.org/data/current/files.json"
+  response <- httr2::req_perform(gb_hlp_request(manifest_url, quiet = quiet))
 
-gbnds_dev_gpkg_query <- function(
-  url,
-  subdir,
-  quiet,
-  overwrite,
-  cache_dir,
-  cgaz_country = "ALL",
-  simplified = FALSE
-) {
-  filename <- basename(url)
-  # Prepare the cache directory.
-  path <- gb_hlp_cachedir(cache_dir)
-  path <- gb_hlp_cachedir(file.path(path, subdir))
-
-  # Create the destination path.
-  file_local <- file.path(path, filename)
-  file_local <- gsub("//", "/", file_local, fixed = TRUE)
-
-  fileoncache <- file.exists(file_local)
-
-  # Reuse cached files when available.
-  if (isFALSE(overwrite) && fileoncache) {
-    if (!quiet) {
-      cli::cli_alert_success("Using cached file {.file {file_local}}.")
-    }
-  } else {
-    # Download the source archive.
-    if (!quiet) {
-      cli::cli_alert_info("Downloading source archive from {.url {url}}.")
-      cli::cli_alert_info("Cache directory is {.path {path}}.")
-    }
-
-    q <- gb_hlp_request(url, quiet = quiet)
-    get <- httr2::req_perform(q, path = file_local) # nolint
-
-    # Report download errors and return `NULL`.
-    if (httr2::resp_is_error(get)) {
-      unlink(file_local, force = TRUE)
-      gb_hlp_alert_http_error(url, get)
-
-      return(NULL)
-    }
-  }
-
-  # Prepare query
-  if ("ALL" %in% cgaz_country) {
-    outsf <- sf::read_sf(file_local)
-  } else {
-    q <- gb_build_sf_filter_query(file_local, list(shapeGroup = cgaz_country))
-    outsf <- sf::read_sf(file_local, query = q)
-  }
-
-  gbnds_dev_sf_helper(outsf)
-}
-
-
-#' Build an `sf` SQL filter query
-#'
-#' @param file_local Local file path or URL to the geospatial file.
-#' @param filters A named list where names are column names and values are the
-#'   values to match.
-#' @param operator A character string used to combine filters.
-#'
-#' @return A SQL query string or `NULL` if no filters are supplied.
-#' @noRd
-gb_build_sf_filter_query <- function(file_local, filters, operator = "AND") {
-  filters <- filters[lengths(filters) != 0]
-  if (length(filters) == 0) {
+  if (httr2::resp_is_error(response)) {
+    gb_hlp_alert_http_error(manifest_url, response)
     return(NULL)
   }
 
-  layer <- gb_get_sf_layer_name(file_local)
-  where <- Map(
-    function(column, values) {
-      paste0(column, " IN (", paste0("'", values, "'", collapse = ", "), ")")
-    },
-    names(filters),
-    filters
-  )
+  filename <- paste0("geoBoundariesCGAZ_", adm_lvl, ".gpkg")
+  records <- httr2::resp_body_json(response)
+  urls <- vapply(records, function(record) {
+    if (
+      is.list(record) &&
+      is.character(record$url) &&
+      length(record$url) == 1L &&
+      !is.na(record$url) &&
+      identical(basename(record$url), filename)
+    ) {
+      return(record$url)
+    }
+    NA_character_
+  }, character(1))
+  urls <- gb_hlp_unique_values(urls)
 
-  paste0(
-    "SELECT * from \"",
-    layer,
-    "\" WHERE ",
-    paste(unlist(where), collapse = paste0(" ", operator, " "))
-  )
+  if (length(urls) != 1L) {
+    cli::cli_alert_warning(
+      "Expected one download URL for {.file {filename}}, found {length(urls)}."
+    )
+    return(NULL)
+  }
+
+  urls[[1L]]
 }
 
-gb_get_sf_layer_name <- function(file_local) {
-  layer <- sf::st_layers(file_local)
-  layer <- layer[which.max(layer$features), ]$name
+gbnds_dev_gpkg_query <- function(url, quiet, overwrite, cache_dir, country) {
+  file_local <- gb_hlp_download_file(url, "CGAZ", quiet, overwrite, cache_dir)
+  if (is.null(file_local)) {
+    return(NULL)
+  }
 
-  layer
+  layers <- sf::st_layers(file_local)
+  layer <- layers$name[[which.max(layers$features)]]
+  if ("ALL" %in% country) {
+    world <- sf::read_sf(file_local, layer = layer)
+  } else {
+    # Query the same layer and filter before loading geometries into R.
+    query <- paste0(
+      'SELECT * FROM "', gsub('"', '""', layer, fixed = TRUE), '"',
+      " WHERE shapeGroup IN (", paste0("'", country, "'", collapse = ", "), ")"
+    )
+    world <- sf::read_sf(file_local, query = query)
+  }
+
+  if (nrow(world) == 0L) {
+    return(NULL)
+  }
+  gbnds_dev_sf_helper(world)
 }
