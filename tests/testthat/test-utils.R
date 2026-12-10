@@ -209,6 +209,27 @@ test_that("shapefile selection requires exactly one matching file", {
   )
 })
 
+test_that("shapefile selection falls back to nested ZIP archives", {
+  files <- c(
+    "geoBoundaries-TST-ADM0.geojson",
+    "geoBoundaries-TST-ADM0.zip",
+    "geoBoundaries-TST-ADM0_simplified.zip"
+  )
+
+  expect_identical(
+    gb_hlp_select_shapefile(files),
+    "geoBoundaries-TST-ADM0.zip"
+  )
+  expect_identical(
+    gb_hlp_select_shapefile(files, simplified = TRUE),
+    "geoBoundaries-TST-ADM0_simplified.zip"
+  )
+  expect_identical(
+    gb_hlp_select_shapefile(c(files, "geoBoundaries-TST-ADM0.shp")),
+    "geoBoundaries-TST-ADM0.shp"
+  )
+})
+
 test_that("downloaded boundary names use UTF-8 encoding", {
   skip_on_cran()
   skip_if_offline()
