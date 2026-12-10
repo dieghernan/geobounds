@@ -33,6 +33,6 @@ Cache management functions:
 
 ``` r
 gb_detect_cache_dir()
-#> ℹ /tmp/RtmpiLEp2r/geobounds
-#> [1] "/tmp/RtmpiLEp2r/geobounds"
+#> ℹ /tmp/Rtmpgap08E/geobounds
+#> [1] "/tmp/Rtmpgap08E/geobounds"
 ```

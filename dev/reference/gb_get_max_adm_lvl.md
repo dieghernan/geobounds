@@ -99,7 +99,7 @@ all |>
 # Countries whose highest available level is ADM4.
 all |>
   filter(maxBoundaryType == 4)
-#> # A tibble: 18 × 2
+#> # A tibble: 19 × 2
 #>    boundaryISO maxBoundaryType
 #>    <chr>                 <int>
 #>  1 AUT                       4
@@ -108,16 +108,17 @@ all |>
 #>  4 CZE                       4
 #>  5 FJI                       4
 #>  6 GLP                       4
-#>  7 IRN                       4
-#>  8 ITA                       4
-#>  9 LKA                       4
-#> 10 MDG                       4
-#> 11 MTQ                       4
-#> 12 MYT                       4
-#> 13 REU                       4
-#> 14 SLB                       4
-#> 15 SLE                       4
-#> 16 SVK                       4
-#> 17 UGA                       4
-#> 18 ZAF                       4
+#>  7 IRL                       4
+#>  8 IRN                       4
+#>  9 ITA                       4
+#> 10 LKA                       4
+#> 11 MDG                       4
+#> 12 MTQ                       4
+#> 13 MYT                       4
+#> 14 REU                       4
+#> 15 SLB                       4
+#> 16 SLE                       4
+#> 17 SVK                       4
+#> 18 UGA                       4
+#> 19 ZAF                       4
 ```
