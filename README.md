@@ -23,9 +23,8 @@ developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.re
 
 > [!IMPORTANT]
 >
-> [Attribution](https://www.geoboundaries.org/#usage) is
-> required when sharing **geoBoundaries** boundaries or derived
-> products.
+> [Attribution](https://www.geoboundaries.org/#usage) is required when
+> sharing **geoBoundaries** boundaries or derived products.
 
 ## Why this package?
 
@@ -42,9 +41,10 @@ of Political Administrative Boundaries. With **geobounds**, you can:
 
 The default `gbOpen` product uses ZIP shapefile bundles. The `gbOCHA`,
 `gbSALB`, `gbOSM` and `gbNaturalEarth` products and the CGAZ global
-composites use GeoPackage downloads. The download functions return **sf**
-objects. Check the [product guidance](https://www.geoboundaries.org/api)
-for attribution and use conditions.
+composites use GeoPackage downloads. The download functions return
+**sf** objects. Check the [product
+guidance](https://www.geoboundaries.org/api) for attribution and use
+conditions.
 
 ## Installation
 

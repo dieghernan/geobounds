@@ -38,7 +38,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item William & Mary geoLab (\href{https://ror.org/03hsf0573}{ROR}) (for the geoBoundaries project) [data contributor]
+  \item William & Mary geoLab (ROR: 03hsf0573, \verb{https://ror.org/03hsf0573}) (for the geoBoundaries project) [data contributor]
 }
 
 }

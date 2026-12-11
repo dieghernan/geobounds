@@ -46,9 +46,10 @@ of Political Administrative Boundaries. With **geobounds**, you can:
 
 The default `gbOpen` product uses ZIP shapefile bundles. The `gbOCHA`,
 `gbSALB`, `gbOSM` and `gbNaturalEarth` products and the CGAZ global
-composites use GeoPackage downloads. The download functions return **sf**
-objects. Check the [product guidance](https://www.geoboundaries.org/api)
-for attribution and use conditions.
+composites use GeoPackage downloads. The download functions return
+**sf** objects. Check the [product
+guidance](https://www.geoboundaries.org/api) for attribution and use
+conditions.
 
 ## Installation
 
