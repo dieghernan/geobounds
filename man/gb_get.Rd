@@ -5,14 +5,14 @@
 \alias{gb_get}
 \title{Download individual country boundaries from \strong{geoBoundaries}}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \usage{
 gb_get(
   country,
   adm_lvl = "adm0",
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -28,21 +28,24 @@ boundaries) or the ADM level (\code{"adm0"} is the country boundary,
 \code{"adm1"} is the first level of subnational boundaries, \code{"adm2"} is the
 second level and so on). Uppercase versions (\code{"ADM1"}) and level numbers
 (\code{0}, \code{1}, \code{2}, \code{3}, \code{4}, \code{5}) are also accepted, including numbers
-supplied as text (for example, \code{"1"}).}
+supplied as text (for example, \code{"1"}). For \code{"gbOSM"}, native selectors
+such as \code{"OSM8"} and \code{"OSMUNK"} are also accepted.}
 
 \item{simplified}{A logical value. If \code{TRUE}, read simplified boundaries
-that are faster to render. Both options download the complete ZIP archive.}
+from the \code{"gbOpen"} ZIP archive. Simplification is available for
+\code{"gbOpen"} only.}
 
 \item{release_type}{A character string, one of \code{"gbOpen"} (the default),
-\code{"gbHumanitarian"} or \code{"gbAuthoritative"}. Selects a product, not a dataset
-version. \code{"gbAuthoritative"} is restricted to non-commercial use. See
-\code{vignette("metadata", package = "geobounds")} for product sources
-and licenses.}
+\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. The four
+standardized products are downloaded as GeoPackages. The retired
+\code{"gbHumanitarian"} and \code{"gbAuthoritative"} routes have archived data.
+For current data from the same providers, see \code{"gbOCHA"} and \code{"gbSALB"},
+respectively. Check each layer's license before use.}
 
 \item{quiet}{A logical value. If \code{TRUE}, suppress informational messages.}
 
 \item{overwrite}{A logical value. If \code{TRUE}, force a fresh download of the
-source \code{.zip} archive.}
+boundary file.}
 
 \item{cache_dir}{A path to a cache directory. If \code{NULL}, use the configured
 directory, or a temporary directory when none is configured. See
@@ -54,8 +57,8 @@ boundaries. Returns \code{\link[base:NULL]{NULL}} if no boundaries match the req
 or the downloads return no geometries.
 }
 \description{
-Returns individual country boundaries that reflect how countries represent
-their own boundaries, without special identification of disputed areas.
+Returns individual country boundaries as represented by the selected
+product and its source providers.
 
 Use \code{\link[=gb_get_world]{gb_get_world()}} for global composite boundaries that standardize
 disputed areas and fill gaps between borders.
@@ -72,7 +75,7 @@ These are terrestrial boundaries, not maritime boundaries. For product
 selection and mapping workflows, see
 \code{vignette("geobounds", package = "geobounds")}.
 
-This function uses current API metadata and reuses cached archives without
+This function uses current API metadata and reuses cached files without
 checking for upstream changes. Historical versions cannot be selected. See
 \code{vignette("metadata", package = "geobounds")} for cache limitations
 and provenance.
@@ -110,7 +113,7 @@ administrative boundaries." \emph{PLOS ONE}, \strong{15}(4), e0231866.
 \code{\link[=gb_get_metadata]{gb_get_metadata()}} inspects boundary metadata and licensing.
 \code{\link[=gb_get_max_adm_lvl]{gb_get_max_adm_lvl()}} checks the ADM levels available for individual
 country boundaries.
-\code{\link[=gb_set_cache_dir]{gb_set_cache_dir()}} configures where downloaded archives are cached.
+\code{\link[=gb_set_cache_dir]{gb_set_cache_dir()}} configures where downloaded files are cached.
 
 Boundary download functions:
 \code{\link{gb_get_adm}},

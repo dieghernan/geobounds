@@ -9,7 +9,7 @@
 #' [gb_get()] downloads individual country boundaries, the
 #' [ADM wrappers][gb_get_adm] select one level and [gb_get_world()] downloads
 #' global composite boundaries. [gb_get_metadata()] retrieves boundary
-#' metadata and [gb_set_cache_dir()] configures archive caching.
+#' metadata and [gb_set_cache_dir()] configures boundary file caching.
 #' See `vignette("geobounds", package = "geobounds")` for mapping workflows
 #' and `vignette("metadata", package = "geobounds")` for provenance
 #' and licensing.

@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Returns boundary metadata from the
-#' [**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+#' [**geoBoundaries** API](https://www.geoboundaries.org/api).
 #'
 #' @details
 #' This function queries `/api/current` and does not select historical versions.
@@ -15,7 +15,8 @@
 #' A [tibble][tibble::tbl_df] from \CRANpkg{tibble} with one row per matching
 #' boundary. Numeric statistics are converted to numeric values,
 #' `sourceDataUpdateDate` to [POSIXlt][base::DateTimeClasses] in GMT and
-#' `buildDate` to [Date][base::Dates]. Literal `"nan"` values become `NA`.
+#' `buildDate` to [Date][base::Dates] when present. Scalar `"nan"` values
+#' become `NA`. Nested metadata such as `artifacts` is kept in list columns.
 #'
 #' @inherit gb_get source
 #' @inherit geobounds-package references
@@ -41,11 +42,11 @@
 gb_get_metadata <- function(
   country = "all",
   adm_lvl = "all",
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative")
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
 ) {
   # Prepare inputs.
-  release_type <- match_arg_pretty(release_type)
-  adm_lvl <- assert_adm_lvl(adm_lvl)
+  release_type <- gb_hlp_release_type(release_type)
+  adm_lvl <- assert_adm_lvl(adm_lvl, allow_osm = release_type == "gbOSM")
 
   country <- gbnds_dev_country2iso(country)
 
@@ -58,21 +59,10 @@ gb_get_metadata <- function(
     sep = "/"
   )
 
-  res <- lapply(urls, gbnds_dev_meta_query)
-
-  meta_df <- dplyr::bind_rows(res)
-  dplyr::as_tibble(meta_df)
+  records <- unlist(lapply(urls, gbnds_dev_meta_query), recursive = FALSE)
+  gb_hlp_metadata_table(records)
 }
 
-#' Query one **geoBoundaries** metadata endpoint
-#'
-#' @param url A **geoBoundaries** API metadata URL.
-#'
-#' @returns
-#' A [tibble][tibble::tbl_df] from \CRANpkg{tibble} or [`NULL`][base::NULL] when
-#' the request fails.
-#'
-#' @noRd
 gbnds_dev_meta_query <- function(url) {
   q <- gb_hlp_request(url)
   resp <- httr2::req_perform(q)
@@ -84,17 +74,36 @@ gbnds_dev_meta_query <- function(url) {
     return(NULL)
   }
 
-  # Parse the metadata.
-  resp_body <- httr2::resp_body_json(resp)
-
-  # Handle single-response and multi-response API payloads.
-  if ("boundaryID" %in% names(resp_body)) {
-    tb <- dplyr::as_tibble(resp_body)
-  } else {
-    tb <- lapply(resp_body, dplyr::as_tibble)
-    tb <- dplyr::bind_rows(tb)
+  records <- httr2::resp_body_json(resp)
+  if ("boundaryID" %in% names(records)) {
+    return(list(records))
   }
-  tb[tb == "nan"] <- NA
+  records
+}
+
+gb_hlp_metadata_table <- function(records) {
+  if (length(records) == 0L) {
+    return(dplyr::tibble())
+  }
+
+  fields <- unique(unlist(lapply(records, names), use.names = FALSE))
+  columns <- lapply(fields, function(field) {
+    values <- lapply(records, \(record) record[[field]])
+    if (any(vapply(values, is.list, logical(1)))) {
+      return(values)
+    }
+    unlist(
+      lapply(values, function(value) {
+        if (is.null(value) || identical(value, "nan")) {
+          return(NA)
+        }
+        value
+      }),
+      use.names = FALSE
+    )
+  })
+  names(columns) <- fields
+  tb <- dplyr::as_tibble(columns)
   numeric_cols <- c(
     "admUnitCount",
     "meanVertices",
@@ -110,8 +119,14 @@ gbnds_dev_meta_query <- function(url) {
   tb <- gb_hlp_as_numeric(tb, numeric_cols)
 
   # Convert date fields.
-  tb$sourceDataUpdateDate <- gb_hlp_parse_api_datetime(tb$sourceDataUpdateDate)
-  tb$buildDate <- gb_hlp_parse_api_date(tb$buildDate)
+  if ("sourceDataUpdateDate" %in% names(tb)) {
+    tb$sourceDataUpdateDate <- gb_hlp_parse_api_datetime(
+      tb$sourceDataUpdateDate
+    )
+  }
+  if ("buildDate" %in% names(tb)) {
+    tb$buildDate <- gb_hlp_parse_api_date(tb$buildDate)
+  }
 
   tb
 }

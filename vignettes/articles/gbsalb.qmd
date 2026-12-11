@@ -1,8 +1,8 @@
 ---
-title: "gbHumanitarian coverage and boundary metadata"
+title: "gbSALB coverage and boundary metadata"
 description: |
-  gbHumanitarian boundaries are mirrored from UN OCHA, with sources,
-  licenses and attribution terms reported in metadata.
+  gbSALB boundaries come from UN SALB, verified through
+  in-country processes and restricted to non-commercial use.
 knitr:
   opts_chunk:
     collapse: true
@@ -19,21 +19,23 @@ knitr:
 #| label: setup
 #| include: false
 
-src <- "gbHumanitarian"
+src <- "gbSALB"
 ```
 
 ## `r src` coverage
 
 The map shows the highest available ADM level for each country in the
-**gbHumanitarian** release type.
+**gbSALB** release type.
 
-These boundaries are not covered by the package's MIT license. Check the current
-boundary metadata for the original source, license and attribution terms.
+The UN SALB terms restrict use to non-commercial purposes and require
+contributor consent for changes to geometry or source content. Include “from
+SALB Data, United Nations” and the national contributor's name in credits.
+See the [provider's citation and use guidance](https://www.geoboundaries.org/api#salb).
 
 ```{r}
-#| label: ghuman-coverage
+#| label: gbsalb-coverage
 #| echo: false
-#| fig-cap: "Highest available ADM level by country: gbHumanitarian."
+#| fig-cap: "Highest available ADM level by country: gbSALB."
 #| fig-alt: >
 #|   World choropleth map in Robinson projection. Country fill indicates the
 #|   highest available administrative level, from ADM0 (national boundaries) to
@@ -49,7 +51,9 @@ max_lvl <- gb_get_max_adm_lvl(release_type = src)
 p <- world |>
   mutate(boundaryISO = shapeGroup) |>
   left_join(max_lvl) |>
-  mutate(max_lvl = factor(maxBoundaryType, levels = 0:5))
+  mutate(max_lvl = factor(maxBoundaryType,
+    levels = 0:5
+  ))
 
 pal <- c("#0e221b", "#0f4a38", "#0b6e4f", "#719384", "#b9975a", "#936e28")
 
@@ -75,7 +79,7 @@ ggplot(p) +
   ) +
   labs(
     fill = "Highest available ADM level",
-    caption = "Source: geoBoundaries (CGAZ and gbHumanitarian metadata)"
+    caption = "Source: geoBoundaries (CGAZ and gbSALB metadata)"
   )
 ```
 
@@ -84,59 +88,31 @@ ggplot(p) +
 For field definitions, sources and licensing, see
 [the metadata vignette](metadata.html).
 
-The table lists boundary metadata and archive links for **gbHumanitarian**. Use
+The table lists boundary metadata and archive links for **gbSALB**. Use
 the filters or search box to find a country or ADM level.
 
 ```{r}
 #| label: metadata
 #| echo: false
-meta <- gb_get_metadata(release_type = src)
-meta$staticDownloadLink <- paste0(
-  '<a href="',
-  meta$staticDownloadLink,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
+meta <- gb_get_metadata(release_type = src) |>
+  select(
+    boundaryISO, boundaryName, boundaryType, boundarySource, boundaryLicense,
+    admUnitCount, gpkgDownloadURL, gjDownloadURL, staticDownloadLink
+  )
 
-meta$gjDownloadURL <- paste0(
-  '<a href="',
-  meta$gjDownloadURL,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$tjDownloadURL <- paste0(
-  '<a href="',
-  meta$tjDownloadURL,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$simplifiedGeometryGeoJSON <- paste0(
-  '<a href="',
-  meta$simplifiedGeometryGeoJSON,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$imagePreview <- paste0(
-  '<img src="',
-  meta$imagePreview,
-  '" alt="',
-  htmltools::htmlEscape(
-    paste("Boundary map preview:", meta$boundaryName, meta$boundaryType),
-    attribute = TRUE
-  ),
-  '" class="img-thumbnail mx-auto d-block">'
-)
+download_link <- function(value) {
+  htmltools::tags$a(href = value, class = "external-link", "Download")
+}
 
 library(reactable)
 reactable::reactable(
   meta,
   filterable = TRUE,
-  defaultColDef = colDef(minWidth = 200),
+  defaultColDef = colDef(minWidth = 160),
   columns = list(
-    staticDownloadLink = colDef(html = TRUE, align = "center"),
-    gjDownloadURL = colDef(html = TRUE, align = "center"),
-    tjDownloadURL = colDef(html = TRUE, align = "center"),
-    simplifiedGeometryGeoJSON = colDef(html = TRUE, align = "center"),
-    imagePreview = colDef(html = TRUE, align = "center")
+    gpkgDownloadURL = colDef(name = "GeoPackage", cell = download_link),
+    gjDownloadURL = colDef(name = "GeoJSON", cell = download_link),
+    staticDownloadLink = colDef(name = "ZIP bundle", cell = download_link)
   ),
   searchable = TRUE,
   showPageSizeOptions = TRUE,

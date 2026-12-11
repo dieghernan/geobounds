@@ -2,6 +2,7 @@
 #'
 #' @param adm_lvl An ADM level to validate.
 #' @param dict Accepted values for `adm_lvl`.
+#' @param allow_osm A logical value. Allow native OSM levels when `TRUE`.
 #' @param call The call to display in the error message.
 #'
 #' @returns
@@ -12,7 +13,8 @@
 assert_adm_lvl <- function(
   adm_lvl,
   dict = c("all", paste0("adm", 0:5), 0:5),
-  call = parent.frame()
+  call = parent.frame(),
+  allow_osm = FALSE
 ) {
   if (length(adm_lvl) > 1) {
     cli::cli_abort(
@@ -21,6 +23,9 @@ assert_adm_lvl <- function(
     )
   }
   adm_lvl_clean <- tolower(as.character(adm_lvl))
+  if (allow_osm && grepl("^osm([0-9]+|unk)$", adm_lvl_clean)) {
+    return(toupper(adm_lvl_clean))
+  }
   if (!adm_lvl_clean %in% dict) {
     cli::cli_abort(
       c(
@@ -182,9 +187,11 @@ gb_hlp_as_numeric <- function(data, cols) {
 #'
 #' @noRd
 gb_hlp_parse_api_datetime <- function(x) {
-  x <- trimws(gsub("Mon|Tue|Wed|Thu|Fri|Sat|Sun", "", x))
-  x <- gb_hlp_replace_month_abbr(x)
-  strptime(x, "%m %d %H:%M:%S %Y", tz = "GMT")
+  iso <- grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}T", x)
+  x[!iso] <- trimws(gsub("Mon|Tue|Wed|Thu|Fri|Sat|Sun", "", x[!iso]))
+  x[!iso] <- gb_hlp_replace_month_abbr(x[!iso])
+  formats <- ifelse(iso, "%Y-%m-%dT%H:%M:%OS", "%m %d %H:%M:%OS %Y")
+  strptime(x, formats, tz = "GMT")
 }
 
 #' Parse API date values
@@ -198,7 +205,10 @@ gb_hlp_parse_api_datetime <- function(x) {
 gb_hlp_parse_api_date <- function(x) {
   x <- gb_hlp_replace_month_abbr(x)
   x <- gsub(",", "", x, fixed = TRUE)
-  as.Date(x, "%m %d %Y")
+  iso <- grepl("^\\d{4}-\\d{2}-\\d{2}", x)
+  date <- as.Date(x, "%m %d %Y")
+  date[iso] <- as.Date(substr(x[iso], 1L, 10L), "%Y-%m-%d")
+  date
 }
 
 #' Replace month abbreviations with numbers
@@ -497,4 +507,24 @@ gb_abort_if_not <- function(
   }
 
   invisible(NULL)
+}
+
+
+gb_hlp_release_type <- function(release_type, call = parent.frame()) {
+  choices <- c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
+  retired <- c(gbHumanitarian = "gbOCHA", gbAuthoritative = "gbSALB")
+  if (
+    is.character(release_type) &&
+      length(release_type) == 1L &&
+      release_type %in% names(retired)
+  ) {
+    cli::cli_abort(
+      c(
+        "{.val {release_type}} is no longer served by the current API.",
+        "i" = "Use {.val {retired[[release_type]]}} for current data."
+      ),
+      call = call
+    )
+  }
+  match_arg_pretty(release_type, choices, call = call)
 }

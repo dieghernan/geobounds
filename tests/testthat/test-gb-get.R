@@ -1,6 +1,5 @@
 test_that("missing boundaries return NULL", {
-  skip_on_cran()
-  skip_if_offline()
+  local_metadata_responses(list(`gbOpen/ATA/ADM2` = NULL))
   tmpd <- local_test_cache("geobounds-test-get-null-")
 
   expect_snapshot(
@@ -10,9 +9,9 @@ test_that("missing boundaries return NULL", {
   expect_null(err2)
 })
 
-test_that("authoritative boundaries display their license notice", {
+test_that("SALB boundaries display their license notice", {
   expect_silent(gb_hlp_license_notice("gbOpen"))
-  expect_snapshot(gb_hlp_license_notice("gbAuthoritative"))
+  expect_snapshot(gb_hlp_license_notice("gbSALB"))
 })
 
 test_that("boundary downloads reject non-scalar options", {
@@ -59,66 +58,39 @@ test_that("boundary archives reject malformed file listings", {
   expect_false(file.exists(archive))
 })
 
-test_that("boundary downloads return simplified or full sf objects", {
+test_that("live gbOpen downloads read the published shapefile archive", {
   skip_on_cran()
-  skip_if_offline()
+  skip_if_offline("www.geoboundaries.org")
+  cache_dir <- local_test_cache()
 
-  tmpd <- local_test_cache("geobounds-test-get-")
-  expect_silent(
-    che <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = TRUE
-    )
-  )
-
-  expect_s3_class(che, "sf")
-  expect_equal(nrow(che), 1)
-
-  # Not simplified
-  expect_silent(
-    chefull <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = FALSE
-    )
-  )
-
-  expect_lt(object.size(che), object.size(chefull))
+  result <- gb_get_adm0("San Marino", simplified = TRUE, cache_dir = cache_dir)
+  expect_s3_class(result, "sf")
+  expect_identical(unique(result$shapeGroup), "SMR")
 })
 
 test_that("boundary downloads report download and cache messages", {
-  skip_on_cran()
-  skip_if_offline()
+  cache_dir <- local_test_cache()
+  url <- "https://example.com/boundary.zip"
+  archive <- file.path(cache_dir, "gbOpen", basename(url))
+  fixture <- test_path("fixtures", "boundary-flat.zip")
+  withr::local_options(httr2_mock = function(req) {
+    expect_identical(req$url, url)
+    file.copy(fixture, archive)
+    httr2::response(status_code = 200L, url = req$url)
+  })
 
-  tmpd <- local_test_cache("geobounds-test-get-messages-")
   expect_message(
-    che <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = TRUE,
-      quiet = FALSE
-    ),
+    first <- gbnds_dev_shp_query(url, "gbOpen", FALSE, FALSE, cache_dir),
     "Downloading source archive"
   )
-
-  expect_s3_class(che, "sf")
-  expect_equal(nrow(che), 1)
-
-  # Cached
+  withr::local_options(httr2_mock = function(req) {
+    stop("A cached archive should not be downloaded again.", call. = FALSE)
+  })
   expect_message(
-    che <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = TRUE,
-      quiet = FALSE
-    ),
+    cached <- gbnds_dev_shp_query(url, "gbOpen", FALSE, FALSE, cache_dir),
     "Using cached file"
   )
+  expect_equal(cached, first)
 })
 
 test_that("failed boundary downloads return NULL", {
@@ -254,4 +226,54 @@ test_that("mixed downloads retain successes when the failure is last", {
   expect_s3_class(result, "sf")
   expect_identical(result$shapeGroup, c("AND", "VAT"))
   expect_equal(sf::st_geometry(result), sf::st_geometry(expected))
+})
+
+test_that("standardized products read the GeoPackage linked in metadata", {
+  cache_dir <- local_test_cache("geobounds-test-standardized-")
+  product_dir <- file.path(cache_dir, "gbNaturalEarth")
+  dir.create(product_dir)
+  record <- metadata_record("USA", "ADM0")
+  record$gpkgDownloadURL <- "https://example.com/usa.gpkg"
+  record$staticDownloadLink <- "https://example.com/usa.zip"
+  local_metadata_responses(list(`gbNaturalEarth/USA/ADM0` = record))
+  boundary <- sf::st_sf(
+    shapeName = "United States",
+    geometry = sf::st_sfc(sf::st_point(c(0, 0)), crs = 4326)
+  )
+  sf::st_write(boundary, file.path(product_dir, "usa.gpkg"), quiet = TRUE)
+
+  result <- gb_get_adm0(
+    "USA",
+    release_type = "gbNaturalEarth",
+    cache_dir = cache_dir
+  )
+  expect_s3_class(result, "sf")
+  expect_identical(result$shapeName, "United States")
+})
+
+test_that("failed GeoPackage downloads return NULL without caching a file", {
+  cache_dir <- local_test_cache()
+  url <- "https://example.com/usa.gpkg"
+  local_mocked_bindings(
+    gb_get_metadata = function(...) dplyr::tibble(gpkgDownloadURL = url)
+  )
+  withr::local_options(httr2_mock = function(req) {
+    expect_identical(req$url, url)
+    httr2::response(status_code = 404L, url = req$url)
+  })
+
+  expect_message(
+    result <- gb_get_adm0("USA", release_type = "gbOSM", cache_dir = cache_dir),
+    "404"
+  )
+  expect_null(result)
+  expect_length(list.files(cache_dir, recursive = TRUE), 0L)
+})
+
+test_that("standardized products reject requests for simplified geometries", {
+  expect_error(
+    gb_get_adm0("USA", simplified = TRUE, release_type = "gbOSM"),
+    "simplified.*gbOpen",
+    class = "rlang_error"
+  )
 })

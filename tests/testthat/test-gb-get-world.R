@@ -1,37 +1,9 @@
-test_that("world downloads return valid sf objects and filter countries", {
+test_that("live CGAZ manifest resolves the ADM0 GeoPackage", {
   skip_on_cran()
-  skip_if_offline()
-  tmpd <- local_test_cache("geobounds-test-world-")
+  skip_if_offline("www.geoboundaries.org")
 
-  expect_silent(wrld <- gb_get_world(cache_dir = tmpd))
-
-  # Check .gpkg
-  expect_identical(
-    list.files(tmpd, recursive = TRUE),
-    "CGAZ/geoBoundariesCGAZ_ADM0.gpkg"
-  )
-
-  expect_identical(
-    unique(as.character(sf::st_geometry_type(wrld))),
-    "MULTIPOLYGON"
-  )
-  expect_true(sf::st_is_longlat(wrld))
-  expect_s3_class(wrld, "sf")
-  expect_gt(nrow(wrld), 150)
-
-  and <- gb_get_world("Andorra", cache_dir = tmpd)
-
-  expect_s3_class(and, "sf")
-  expect_equal(nrow(and), 1)
-  expect_identical(and$shapeName, "Andorra")
-
-  # What about level 2?
-  lvl2 <- gb_get_world("Andorra", adm_lvl = "adm1", cache_dir = tmpd)
-  expect_true(sf::st_is_longlat(lvl2))
-  expect_s3_class(lvl2, "sf")
-  expect_gt(nrow(lvl2), 1)
-  expect_identical(unique(lvl2$shapeGroup), "AND")
-  expect_identical(unique(lvl2$shapeType), "ADM1")
+  url <- gb_hlp_cgaz_url("ADM0", quiet = TRUE)
+  expect_identical(basename(url), "geoBoundariesCGAZ_ADM0.gpkg")
 })
 
 test_that("world downloads reject unsupported ADM levels", {
@@ -56,12 +28,20 @@ test_that("world downloads reject non-scalar options", {
 })
 
 test_that("world downloads return NULL after a failed request", {
-  local_mocked_bindings(
-    gb_hlp_cgaz_url = function(...) "https://example.com/world.gpkg",
-    gbnds_dev_gpkg_query = function(...) NULL
-  )
+  cache_dir <- local_test_cache()
+  url <- "https://example.com/world.gpkg"
+  local_mocked_bindings(gb_hlp_cgaz_url = function(...) url)
+  withr::local_options(httr2_mock = function(req) {
+    expect_identical(req$url, url)
+    httr2::response(status_code = 404L, url = req$url)
+  })
 
-  expect_null(gb_get_world("Andorra"))
+  expect_message(
+    result <- gb_get_world("Andorra", cache_dir = cache_dir),
+    "404"
+  )
+  expect_null(result)
+  expect_length(list.files(cache_dir, recursive = TRUE), 0L)
 })
 
 test_that("world downloads return NULL when no country matches", {

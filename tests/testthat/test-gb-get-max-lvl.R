@@ -1,24 +1,28 @@
 test_that("maximum ADM levels are returned by country and release type", {
-  skip_on_cran()
-  skip_if_offline()
+  local_metadata_responses(list(
+    `gbOpen/ALL/ALL` = list(
+      metadata_record("FRA", "ADM1"),
+      metadata_record("ITA", "ADM5"),
+      metadata_record("ESP", "ADM0")
+    ),
+    `gbOpen/ESP/ALL` = list(metadata_record("ESP", "ADM0")),
+    `gbOpen/ITA/ALL` = list(metadata_record("ITA", "ADM5")),
+    `gbOpen/FRA/ALL` = list(metadata_record("FRA", "ADM1")),
+    `gbSALB/ALL/ALL` = list(metadata_record("BDI", "ADM2"))
+  ))
+
   all <- gb_get_max_adm_lvl()
-
-  expect_identical(range(all$maxBoundaryType), c(0L, 5L))
-
-  # Another source
-  all2 <- gb_get_max_adm_lvl(release_type = "gbAuthoritative")
-  expect_lt(nrow(all2), nrow(all))
-  expect_s3_class(all, "tbl_df")
-  expect_gt(nrow(all), 190)
-
-  # Single
-  uno <- gb_get_max_adm_lvl("Spain")
-  expect_identical(nrow(uno), 1L)
-
-  # Several
-  sev <- gb_get_max_adm_lvl(c("FRA", "ITA"))
-  expect_identical(nrow(sev), 2L)
-  expect_identical(sev$boundaryISO, c("FRA", "ITA"))
+  expect_identical(all$boundaryISO, c("ESP", "FRA", "ITA"))
+  expect_identical(all$maxBoundaryType, c(0L, 1L, 5L))
+  expect_identical(gb_get_max_adm_lvl("Spain")$maxBoundaryType, 0L)
+  expect_identical(
+    gb_get_max_adm_lvl(c("ITA", "FRA"))$boundaryISO,
+    c("FRA", "ITA")
+  )
+  expect_identical(
+    gb_get_max_adm_lvl(release_type = "gbSALB")$maxBoundaryType,
+    2L
+  )
 })
 
 test_that("maximum ADM levels do not assume consecutive metadata", {
@@ -58,4 +62,18 @@ test_that("maximum ADM levels reject malformed metadata", {
   )
 
   expect_error(gb_get_max_adm_lvl("ESP"), class = "rlang_error")
+})
+
+test_that("maximum ADM levels exclude native OSM levels", {
+  local_metadata_responses(list(
+    `gbOSM/ALL/ALL` = list(
+      metadata_record("USA", "ADM2"),
+      metadata_record("USA", "OSM8"),
+      metadata_record("ESP", "OSMUNK")
+    )
+  ))
+
+  result <- gb_get_max_adm_lvl(release_type = "gbOSM")
+  expect_identical(result$boundaryISO, "USA")
+  expect_identical(result$maxBoundaryType, 2L)
 })

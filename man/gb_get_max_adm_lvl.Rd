@@ -5,12 +5,12 @@
 \alias{gb_get_max_adm_lvl}
 \title{Find the highest available ADM level}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \usage{
 gb_get_max_adm_lvl(
   country = "all",
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative")
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
 )
 }
 \arguments{
@@ -19,10 +19,11 @@ country codes. Use \code{"all"} to return boundaries for all countries. See
 also \code{\link[countrycode:countrycode]{countrycode::countrycode()}} from \CRANpkg{countrycode}.}
 
 \item{release_type}{A character string, one of \code{"gbOpen"} (the default),
-\code{"gbHumanitarian"} or \code{"gbAuthoritative"}. Selects a product, not a dataset
-version. \code{"gbAuthoritative"} is restricted to non-commercial use. See
-\code{vignette("metadata", package = "geobounds")} for product sources
-and licenses.}
+\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. The four
+standardized products are downloaded as GeoPackages. The retired
+\code{"gbHumanitarian"} and \code{"gbAuthoritative"} routes have archived data.
+For current data from the same providers, see \code{"gbOCHA"} and \code{"gbSALB"},
+respectively. Check each layer's license before use.}
 }
 \value{
 A \link[tibble:tbl_df]{tibble} from \CRANpkg{tibble} with one row per matching
@@ -33,6 +34,7 @@ and \code{maxBoundaryType} contains the highest available ADM level as an intege
 Returns a summary of selected country codes and their highest available ADM
 level in \strong{geoBoundaries}. ADM0 represents the country boundary. Use
 \code{\link[=gb_get_metadata]{gb_get_metadata()}} to list available layers in the selected release type.
+Native OSM levels are excluded from the ADM summary.
 }
 \examples{
 \dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true") || interactive()) withAutoprint(\{ # examplesIf}

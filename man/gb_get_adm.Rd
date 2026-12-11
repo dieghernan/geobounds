@@ -11,13 +11,13 @@
 \alias{gb_get_adm5}
 \title{Download country boundaries for one ADM level}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \usage{
 gb_get_adm0(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -26,7 +26,7 @@ gb_get_adm0(
 gb_get_adm1(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -35,7 +35,7 @@ gb_get_adm1(
 gb_get_adm2(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -44,7 +44,7 @@ gb_get_adm2(
 gb_get_adm3(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -53,7 +53,7 @@ gb_get_adm3(
 gb_get_adm4(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -62,7 +62,7 @@ gb_get_adm4(
 gb_get_adm5(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -74,18 +74,20 @@ country codes. Use \code{"all"} to return boundaries for all countries. See
 also \code{\link[countrycode:countrycode]{countrycode::countrycode()}} from \CRANpkg{countrycode}.}
 
 \item{simplified}{A logical value. If \code{TRUE}, read simplified boundaries
-that are faster to render. Both options download the complete ZIP archive.}
+from the \code{"gbOpen"} ZIP archive. Simplification is available for
+\code{"gbOpen"} only.}
 
 \item{release_type}{A character string, one of \code{"gbOpen"} (the default),
-\code{"gbHumanitarian"} or \code{"gbAuthoritative"}. Selects a product, not a dataset
-version. \code{"gbAuthoritative"} is restricted to non-commercial use. See
-\code{vignette("metadata", package = "geobounds")} for product sources
-and licenses.}
+\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. The four
+standardized products are downloaded as GeoPackages. The retired
+\code{"gbHumanitarian"} and \code{"gbAuthoritative"} routes have archived data.
+For current data from the same providers, see \code{"gbOCHA"} and \code{"gbSALB"},
+respectively. Check each layer's license before use.}
 
 \item{quiet}{A logical value. If \code{TRUE}, suppress informational messages.}
 
 \item{overwrite}{A logical value. If \code{TRUE}, force a fresh download of the
-source \code{.zip} archive.}
+boundary file.}
 
 \item{cache_dir}{A path to a cache directory. If \code{NULL}, use the configured
 directory, or a temporary directory when none is configured. See

@@ -7,7 +7,7 @@
 \alias{geobounds-package}
 \title{geobounds: Download Administrative Boundary Data from 'geoBoundaries'}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
@@ -23,7 +23,7 @@ administrative boundaries." \emph{PLOS ONE}, \strong{15}(4), e0231866.
 \code{\link[=gb_get]{gb_get()}} downloads individual country boundaries, the
 \link[=gb_get_adm]{ADM wrappers} select one level and \code{\link[=gb_get_world]{gb_get_world()}} downloads
 global composite boundaries. \code{\link[=gb_get_metadata]{gb_get_metadata()}} retrieves boundary
-metadata and \code{\link[=gb_set_cache_dir]{gb_set_cache_dir()}} configures archive caching.
+metadata and \code{\link[=gb_set_cache_dir]{gb_set_cache_dir()}} configures boundary file caching.
 See \code{vignette("geobounds", package = "geobounds")} for mapping workflows
 and \code{vignette("metadata", package = "geobounds")} for provenance
 and licensing.

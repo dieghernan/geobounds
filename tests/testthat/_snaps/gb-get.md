@@ -6,10 +6,10 @@
       ! Request to <https://www.geoboundaries.org/api/current/gbOpen/ATA/ADM2> failed with HTTP status `404 - Not Found`.
       ! No matching boundaries found. Returning `NULL`.
 
-# authoritative boundaries display their license notice
+# SALB boundaries display their license notice
 
     Code
-      gb_hlp_license_notice("gbAuthoritative")
+      gb_hlp_license_notice("gbSALB")
     Message
       ! UN SALB boundaries are restricted to non-commercial use.
       i Review the terms at
