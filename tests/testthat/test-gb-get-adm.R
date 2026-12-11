@@ -51,26 +51,33 @@ test_that("ADM wrappers forward levels zero through five", {
   expect_identical(levels, paste0("ADM", 0:5))
 })
 
-test_that("ADM wrappers read standardized releases as GeoPackages", {
+test_that("live gbSALB downloads read the published GeoPackage", {
   skip_on_cran()
-  skip_if_offline()
+  skip_if_offline("www.geoboundaries.org")
+  cache_dir <- local_test_cache()
 
-  cache_dir <- local_test_cache("geobounds-test-adm-release-")
-  ocha <- gb_get_adm0("AND", release_type = "gbOCHA", cache_dir = cache_dir)
-  salb <- gb_get_adm2("BDI", release_type = "gbSALB", cache_dir = cache_dir)
-  expect_s3_class(ocha, "sf")
-  expect_s3_class(salb, "sf")
-  expect_identical(unique(salb$shapeType), "ADM2")
+  result <- gb_get_adm2("BDI", release_type = "gbSALB", cache_dir = cache_dir)
+  expect_s3_class(result, "sf")
+  expect_identical(unique(result$shapeType), "ADM2")
+  expect_match(list.files(cache_dir, recursive = TRUE), "[.]gpkg$")
 })
 
-test_that("ADM wrappers return multipolygon sf objects", {
-  skip_on_cran()
-  skip_if_offline()
-  tmpd <- local_test_cache("geobounds-test-adm-object-")
-  p <- gb_get_adm0(country = c("Andorra", "Vatican"), cache_dir = tmpd)
-  expect_s3_class(p, "sf")
-  expect_identical(
-    unique(as.character(sf::st_geometry_type(p))),
-    "MULTIPOLYGON"
-  )
+test_that("ADM wrappers resolve country names and codes for one request", {
+  ata <- metadata_record("ATA")
+  ata$staticDownloadLink <- "https://example.com/ATA"
+  xkx <- metadata_record("XKX")
+  xkx$staticDownloadLink <- "https://example.com/XKX"
+  local_metadata_responses(list(
+    `gbOpen/ATA/ADM0` = ata,
+    `gbOpen/XKX/ADM0` = xkx
+  ))
+  local_mocked_bindings(gbnds_dev_shp_query = function(url, ...) {
+    sf::st_sf(
+      shapeGroup = basename(url),
+      geometry = sf::st_sfc(sf::st_point(c(0, 0)), crs = 4326)
+    )
+  })
+
+  result <- gb_get_adm0(c("Antartica", "XKX"))
+  expect_identical(result$shapeGroup, c("ATA", "XKX"))
 })

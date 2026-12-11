@@ -64,15 +64,21 @@ test_that("metadata keeps successes alongside missing boundaries", {
   expect_identical(result$boundaryType, "ADM2")
 })
 
-test_that("live metadata includes the requested country and level", {
+test_that("live metadata is available for each remaining product", {
   skip_on_cran()
-  skip_if_offline()
+  skip_if_offline("www.geoboundaries.org")
 
-  result <- gb_get_metadata("Portugal", "ADM0")
+  ocha <- gb_get_metadata("AND", "ADM0", "gbOCHA")
+  expect_identical(ocha$boundaryISO, "AND")
+  expect_match(ocha$gpkgDownloadURL, "[.]gpkg$")
 
-  expect_s3_class(result, "tbl_df")
-  expect_identical(result$boundaryISO, "PRT")
-  expect_identical(result$boundaryType, "ADM0")
+  osm <- gb_get_metadata("USA", "OSM8", "gbOSM")
+  expect_identical(osm$boundaryType, "OSM8")
+  expect_match(osm$gpkgDownloadURL, "[.]gpkg$")
+
+  natural_earth <- gb_get_metadata("USA", "ADM0", "gbNaturalEarth")
+  expect_identical(natural_earth$boundaryISO, "USA")
+  expect_match(natural_earth$gpkgDownloadURL, "[.]gpkg$")
 })
 
 test_that("standardized metadata preserves nested fields across requests", {

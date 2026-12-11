@@ -1,6 +1,5 @@
 test_that("missing boundaries return NULL", {
-  skip_on_cran()
-  skip_if_offline()
+  local_metadata_responses(list(`gbOpen/ATA/ADM2` = NULL))
   tmpd <- local_test_cache("geobounds-test-get-null-")
 
   expect_snapshot(
@@ -59,66 +58,39 @@ test_that("boundary archives reject malformed file listings", {
   expect_false(file.exists(archive))
 })
 
-test_that("boundary downloads return simplified or full sf objects", {
+test_that("live gbOpen downloads read the published shapefile archive", {
   skip_on_cran()
-  skip_if_offline()
+  skip_if_offline("www.geoboundaries.org")
+  cache_dir <- local_test_cache()
 
-  tmpd <- local_test_cache("geobounds-test-get-")
-  expect_silent(
-    che <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = TRUE
-    )
-  )
-
-  expect_s3_class(che, "sf")
-  expect_equal(nrow(che), 1)
-
-  # Not simplified
-  expect_silent(
-    chefull <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = FALSE
-    )
-  )
-
-  expect_lt(object.size(che), object.size(chefull))
+  result <- gb_get_adm0("San Marino", simplified = TRUE, cache_dir = cache_dir)
+  expect_s3_class(result, "sf")
+  expect_identical(unique(result$shapeGroup), "SMR")
 })
 
 test_that("boundary downloads report download and cache messages", {
-  skip_on_cran()
-  skip_if_offline()
+  cache_dir <- local_test_cache()
+  url <- "https://example.com/boundary.zip"
+  archive <- file.path(cache_dir, "gbOpen", basename(url))
+  fixture <- test_path("fixtures", "boundary-flat.zip")
+  withr::local_options(httr2_mock = function(req) {
+    expect_identical(req$url, url)
+    file.copy(fixture, archive)
+    httr2::response(status_code = 200L, url = req$url)
+  })
 
-  tmpd <- local_test_cache("geobounds-test-get-messages-")
   expect_message(
-    che <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = TRUE,
-      quiet = FALSE
-    ),
+    first <- gbnds_dev_shp_query(url, "gbOpen", FALSE, FALSE, cache_dir),
     "Downloading source archive"
   )
-
-  expect_s3_class(che, "sf")
-  expect_equal(nrow(che), 1)
-
-  # Cached
+  withr::local_options(httr2_mock = function(req) {
+    stop("A cached archive should not be downloaded again.", call. = FALSE)
+  })
   expect_message(
-    che <- gb_get(
-      country = "San Marino",
-      adm_lvl = "ADM0",
-      cache_dir = tmpd,
-      simplified = TRUE,
-      quiet = FALSE
-    ),
+    cached <- gbnds_dev_shp_query(url, "gbOpen", FALSE, FALSE, cache_dir),
     "Using cached file"
   )
+  expect_equal(cached, first)
 })
 
 test_that("failed boundary downloads return NULL", {

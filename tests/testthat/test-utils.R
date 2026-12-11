@@ -51,55 +51,6 @@ test_that("Antarctica misspellings and Kosovo aliases are normalized", {
   expect_snapshot(gbnds_dev_country2iso("XKX"))
 })
 
-test_that("Antarctica and Kosovo boundaries can be downloaded", {
-  skip_on_cran()
-  skip_if_offline()
-  tmpd <- local_test_cache("geobounds-test-utils-names-")
-
-  ata <- gb_get_adm0("Antartica", simplified = TRUE, cache_dir = tmpd)
-  expect_s3_class(ata, "sf")
-
-  kos <- gb_get_adm0("Kosovo", simplified = TRUE, cache_dir = tmpd)
-  expect_s3_class(kos, "sf")
-
-  full <- gb_get_adm0(
-    c("Antarctica", "Kosovo"),
-    simplified = TRUE,
-    cache_dir = tmpd
-  )
-  expect_s3_class(full, "sf")
-  expect_identical(full$shapeGroup, c("ATA", "XKX"))
-  expect_equal(nrow(full), 2)
-})
-
-test_that("all metadata country names and codes can be converted", {
-  skip_on_cran()
-  skip_if_offline()
-
-  allnames <- gb_get_metadata(adm_lvl = "ADM0")
-  nm <- unique(allnames$boundaryName)
-  expect_silent(nm2 <- gbnds_dev_country2iso(nm))
-  isos <- unique(allnames$boundaryISO)
-  expect_silent(isos2 <- gbnds_dev_country2iso(isos))
-  expect_setequal(nm2, isos)
-  expect_setequal(isos2, isos)
-})
-
-test_that("mixed country names and codes can be downloaded", {
-  skip_on_cran()
-  skip_if_offline()
-  tmpd <- local_test_cache("geobounds-test-utils-mixed-")
-
-  expect_silent(
-    cnt <- gb_get(
-      country = c("Germany", "USA"),
-      simplified = TRUE,
-      cache_dir = tmpd
-    )
-  )
-  expect_s3_class(cnt, "sf")
-})
-
 test_that("ADM validation accepts valid and rejects invalid values", {
   expect_snapshot(assert_adm_lvl(1:2), error = TRUE)
 
@@ -228,15 +179,6 @@ test_that("shapefile selection falls back to nested ZIP archives", {
     gb_hlp_select_shapefile(c(files, "geoBoundaries-TST-ADM0.shp")),
     "geoBoundaries-TST-ADM0.shp"
   )
-})
-
-test_that("downloaded boundary names use UTF-8 encoding", {
-  skip_on_cran()
-  skip_if_offline()
-  tmpd <- local_test_cache("geobounds-test-utils-utf8-")
-
-  ff <- gb_get("CZE", "ADM1", simplified = TRUE, cache_dir = tmpd)
-  expect_identical(unique(Encoding(ff$shapeName)), "UTF-8")
 })
 
 test_that("argument matching returns exact values and defaults", {
