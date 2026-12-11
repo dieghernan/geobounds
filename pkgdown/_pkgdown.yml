@@ -114,5 +114,5 @@ external-articles:
   href: https://dieghernan.github.io/202602_geobounds/
   
 redirects:
-  - ["articles/gbauthoritative.html", "articles/gbocha.html"]
-  - ["articles/gbhumanitarian.html", "articles/gbsalb.html"]
+  - ["articles/gbauthoritative.html", "articles/gbsalb.html"]
+  - ["articles/gbhumanitarian.html", "articles/             gbocha.html"]
