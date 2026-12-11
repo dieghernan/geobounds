@@ -28,12 +28,20 @@ test_that("world downloads reject non-scalar options", {
 })
 
 test_that("world downloads return NULL after a failed request", {
-  local_mocked_bindings(
-    gb_hlp_cgaz_url = function(...) "https://example.com/world.gpkg",
-    gbnds_dev_gpkg_query = function(...) NULL
-  )
+  cache_dir <- local_test_cache()
+  url <- "https://example.com/world.gpkg"
+  local_mocked_bindings(gb_hlp_cgaz_url = function(...) url)
+  withr::local_options(httr2_mock = function(req) {
+    expect_identical(req$url, url)
+    httr2::response(status_code = 404L, url = req$url)
+  })
 
-  expect_null(gb_get_world("Andorra"))
+  expect_message(
+    result <- gb_get_world("Andorra", cache_dir = cache_dir),
+    "404"
+  )
+  expect_null(result)
+  expect_length(list.files(cache_dir, recursive = TRUE), 0L)
 })
 
 test_that("world downloads return NULL when no country matches", {

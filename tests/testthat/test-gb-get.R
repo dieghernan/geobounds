@@ -251,6 +251,25 @@ test_that("standardized products read the GeoPackage linked in metadata", {
   expect_identical(result$shapeName, "United States")
 })
 
+test_that("failed GeoPackage downloads return NULL without caching a file", {
+  cache_dir <- local_test_cache()
+  url <- "https://example.com/usa.gpkg"
+  local_mocked_bindings(
+    gb_get_metadata = function(...) dplyr::tibble(gpkgDownloadURL = url)
+  )
+  withr::local_options(httr2_mock = function(req) {
+    expect_identical(req$url, url)
+    httr2::response(status_code = 404L, url = req$url)
+  })
+
+  expect_message(
+    result <- gb_get_adm0("USA", release_type = "gbOSM", cache_dir = cache_dir),
+    "404"
+  )
+  expect_null(result)
+  expect_length(list.files(cache_dir, recursive = TRUE), 0L)
+})
+
 test_that("standardized products reject requests for simplified geometries", {
   expect_error(
     gb_get_adm0("USA", simplified = TRUE, release_type = "gbOSM"),

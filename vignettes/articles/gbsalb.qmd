@@ -27,13 +27,13 @@ src <- "gbSALB"
 The map shows the highest available ADM level for each country in the
 **gbSALB** release type.
 
-These UN SALB boundaries are not covered by the package's MIT license and are
-restricted to non-commercial use. Review the [SALB terms of
-use](https://salb.un.org/sites/default/files/wysiwyg_uploads/docs_uploads/TermsOfUseSALB2021.pdf)
-before reuse.
+The UN SALB terms restrict use to non-commercial purposes and require
+contributor consent for changes to geometry or source content. Include “from
+SALB Data, United Nations” and the national contributor's name in credits.
+See the [provider's citation and use guidance](https://www.geoboundaries.org/api#salb).
 
 ```{r}
-#| label: gautho-coverage
+#| label: gbsalb-coverage
 #| echo: false
 #| fig-cap: "Highest available ADM level by country: gbSALB."
 #| fig-alt: >

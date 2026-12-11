@@ -6,7 +6,7 @@
 \alias{gb_get_meta}
 \title{Retrieve boundary metadata from \strong{geoBoundaries}}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \usage{
 gb_get_metadata(
@@ -44,7 +44,7 @@ become \code{NA}. Nested metadata such as \code{artifacts} is kept in list colum
 }
 \description{
 Returns boundary metadata from the
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \details{
 This function queries \verb{/api/current} and does not select historical versions.

@@ -25,18 +25,30 @@ dedications. It must not be assumed that every gbOpen boundary is licensed only
 under CC BY 4.0. Attribution and share-alike requirements depend on the
 individual boundary.
 
-The gbHumanitarian release is mirrored from UN OCHA. Its licensing may change
-and must be checked in the current boundary metadata.
+gbOCHA provides UN OCHA Common Operational Datasets from the Humanitarian
+Data Exchange (HDX). Consult the original HDX record and layer-specific
+sourceTerms for licensing and provider attribution.
 
-The gbAuthoritative release is mirrored from the UN Second Administrative
-Level Boundaries (SALB) programme. SALB data may be used only for
-non-commercial purposes:
-<https://salb.un.org/sites/default/files/wysiwyg_uploads/docs_uploads/TermsOfUseSALB2021.pdf>
+gbSALB provides nationally validated boundaries from the UN Second
+Administrative Level Boundaries programme. The SALB terms restrict use to
+non-commercial purposes and require contributor consent for changes to
+geometry or source content. Include “from SALB Data, United Nations” and
+the national contributor's name in credits.
+<https://www.geoboundaries.org/api#salb>
+
+gbOSM uses the OpenStreetMap US Layercake boundary extract under the Open
+Database License (ODbL) 1.0. Credit OpenStreetMap contributors and follow
+the ODbL share-alike terms for publicly shared adapted databases.
+<https://www.geoboundaries.org/api#osm>
+
+gbNaturalEarth uses Natural Earth's public-domain 1:10 million-scale
+boundary data. The provider's suggested credit is “Made with Natural Earth”.
+<https://www.geoboundaries.org/api#natural-earth>
 
 Comprehensive Global Administrative Zones (CGAZ) and figures included with
-this package are derived from geoBoundaries data. They are not relicensed
-under the package's MIT License. Follow the citation and use information
-included in the downloaded CGAZ archive and on the geoBoundaries website.
+this package are derived from geoBoundaries data and remain subject to the
+applicable data terms. Follow the CGAZ citation and attribution guidance.
+<https://www.geoboundaries.org/globalDownloads>
 
 Always acknowledge geoBoundaries when sharing data or derived products. Consult
 the boundary metadata for any additional source attribution, license link,
@@ -52,8 +64,8 @@ administrative boundaries. PLOS ONE 15(4): e0231866.
 See also:
 
 - geoBoundaries usage guidance:
-  <https://www.geoboundaries.org/index.html#usage>
+  <https://www.geoboundaries.org/#usage>
 - geoBoundaries API and metadata:
-  <https://www.geoboundaries.org/api.html>
+  <https://www.geoboundaries.org/api>
 - Creative Commons attribution practices:
   <https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution>

@@ -11,7 +11,7 @@
 \alias{gb_get_adm5}
 \title{Download country boundaries for one ADM level}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \usage{
 gb_get_adm0(

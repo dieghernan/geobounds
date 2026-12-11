@@ -5,7 +5,7 @@
 \alias{gb_get_max_adm_lvl}
 \title{Find the highest available ADM level}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \usage{
 gb_get_max_adm_lvl(

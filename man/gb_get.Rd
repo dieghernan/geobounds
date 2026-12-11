@@ -5,7 +5,7 @@
 \alias{gb_get}
 \title{Download individual country boundaries from \strong{geoBoundaries}}
 \source{
-\href{https://www.geoboundaries.org/api.html}{\strong{geoBoundaries} API}.
+\href{https://www.geoboundaries.org/api}{\strong{geoBoundaries} API}.
 }
 \usage{
 gb_get(

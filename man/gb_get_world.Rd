@@ -8,7 +8,7 @@
 \source{
 \itemize{
 \item \strong{geoBoundaries} global downloads:
-\url{https://www.geoboundaries.org/globalDownloads.html}.
+\url{https://www.geoboundaries.org/globalDownloads}.
 \item CGAZ release files:
 \url{https://www.geoboundaries.org/data/current/files.json}.
 }
@@ -51,8 +51,8 @@ or the downloads return no geometries.
 Returns global composite boundaries for the requested ADM level. Boundaries
 are clipped to international borders, with gaps between borders filled.
 
-Always acknowledge \strong{geoBoundaries} and follow the terms in the
-CGAZ release.
+Acknowledge \strong{geoBoundaries} and follow the attribution guidance on the
+\href{https://www.geoboundaries.org/globalDownloads}{CGAZ download page}.
 }
 \details{
 CGAZ uses extensive simplification and standardizes disputed areas. See
@@ -82,7 +82,7 @@ administrative boundaries." \emph{PLOS ONE}, \strong{15}(4), e0231866.
 }
 \seealso{
 \code{\link[=gb_get]{gb_get()}} downloads individual country boundaries instead of CGAZ layers.
-\code{\link[=gb_set_cache_dir]{gb_set_cache_dir()}} configures where downloaded archives are cached.
+\code{\link[=gb_set_cache_dir]{gb_set_cache_dir()}} configures where downloaded files are cached.
 See \code{vignette("geobounds", package = "geobounds")} for a comparison
 of individual country boundaries and global composites.
 

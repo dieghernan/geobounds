@@ -31,7 +31,7 @@ These boundaries are not covered by the package's MIT license. Check the current
 boundary metadata for the original source, license and attribution terms.
 
 ```{r}
-#| label: ghuman-coverage
+#| label: gbocha-coverage
 #| echo: false
 #| fig-cap: "Highest available ADM level by country: gbOCHA."
 #| fig-alt: >

@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Returns boundary metadata from the
-#' [**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+#' [**geoBoundaries** API](https://www.geoboundaries.org/api).
 #'
 #' @details
 #' This function queries `/api/current` and does not select historical versions.

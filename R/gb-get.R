@@ -56,7 +56,7 @@
 #' or the downloads return no geometries.
 #'
 #' @source
-#' [**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+#' [**geoBoundaries** API](https://www.geoboundaries.org/api).
 #'
 #' @inherit geobounds-package references
 #'
@@ -207,8 +207,6 @@ gb_hlp_license_notice <- function(source) {
 #' @param subdir The cache subdirectory for the archive.
 #' @inheritParams gb_get quiet overwrite
 #' @param cache_dir A path to a cache directory.
-#' @param cgaz_country A character vector of country codes to keep for CGAZ
-#'   boundaries.
 #' @param simplified A logical value. If `TRUE`, read simplified boundaries.
 #'
 #' @returns
@@ -222,7 +220,6 @@ gbnds_dev_shp_query <- function(
   quiet,
   overwrite,
   cache_dir,
-  cgaz_country = "ALL",
   simplified = FALSE
 ) {
   file_local <- gb_hlp_download_file(url, subdir, quiet, overwrite, cache_dir)
@@ -242,12 +239,7 @@ gbnds_dev_shp_query <- function(
   if (grepl("[.]zip$", shp_end, ignore.case = TRUE)) {
     shp_read <- paste0("/vsizip/", shp_read)
   }
-  outsf <- sf::read_sf(shp_read)
-
-  if (subdir == "CGAZ" && !("ALL" %in% cgaz_country)) {
-    outsf <- outsf[outsf$shapeGroup %in% cgaz_country, ]
-  }
-  gbnds_dev_sf_helper(outsf)
+  gbnds_dev_sf_helper(sf::read_sf(shp_read))
 }
 
 gb_hlp_download_file <- function(url, subdir, quiet, overwrite, cache_dir) {

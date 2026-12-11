@@ -4,8 +4,8 @@
 #' Returns global composite boundaries for the requested ADM level. Boundaries
 #' are clipped to international borders, with gaps between borders filled.
 #'
-#' Always acknowledge **geoBoundaries** and follow the terms in the
-#' CGAZ release.
+#' Acknowledge **geoBoundaries** and follow the attribution guidance on the
+#' [CGAZ download page](https://www.geoboundaries.org/globalDownloads).
 #'
 #' @details
 #' CGAZ uses extensive simplification and standardizes disputed areas. See
@@ -29,7 +29,7 @@
 #'
 #' @source
 #' - **geoBoundaries** global downloads:
-#'   <https://www.geoboundaries.org/globalDownloads.html>.
+#'   <https://www.geoboundaries.org/globalDownloads>.
 #' - CGAZ release files:
 #'   <https://www.geoboundaries.org/data/current/files.json>.
 #'
@@ -37,7 +37,7 @@
 #'
 #' @seealso
 #' [gb_get()] downloads individual country boundaries instead of CGAZ layers.
-#' [gb_set_cache_dir()] configures where downloaded archives are cached.
+#' [gb_set_cache_dir()] configures where downloaded files are cached.
 #' See `vignette("geobounds", package = "geobounds")` for a comparison
 #' of individual country boundaries and global composites.
 #'

@@ -104,10 +104,11 @@ meta |>
 ```
 
 `boundaryISO` identifies the country with an ISO 3166-1 alpha-3 code.
-`boundaryType` identifies the ADM level and `boundaryCanonical` gives its local
-designation, when known. `boundaryID` identifies the layer using its country
-code, level and an identifier derived from metadata and geometry. It can change
-when the underlying data change.
+`boundaryType` identifies the layer level. For **gbOSM**, a native selector such
+as `OSM8` retains the source's administrative level, whose meaning varies by
+country. `boundaryCanonical` gives the local designation when available.
+`boundaryID` identifies the layer within the product. Its format varies by
+product and the ID can change with the underlying data.
 
 A layer identifier is different from a unit identifier. Downloaded geometries
 commonly include `shapeID` for individual features, `shapeName` for their names,
@@ -130,14 +131,17 @@ meta |>
 
 `boundaryYearRepresented` is the year or range of years represented by the
 boundaries. It remains text because a layer can represent a range.
-`sourceDataUpdateDate` records integration of source information into the
-repository and is parsed as `POSIXlt` in GMT. `buildDate` records the build date
-and is parsed as `Date`.
+When available, `sourceDataUpdateDate` is parsed as `POSIXlt` in GMT and
+`buildDate` as `Date`. Their meaning depends on the product. For **gbSALB**,
+`sourceDataUpdateDate` is the upstream portal item's modification date and
+`validity` describes the boundary's reference period. For **gbOSM**,
+`validity.start.value` records the source snapshot date when
+`validity.kind` is `OpenStreetMap source snapshot`.
 
-The `/api/current` endpoint does not imply that boundaries represent the current
-year. Choose data using their represented period, not their download date alone.
+Choose data by the boundary's documented reference period. The current API
+serves the latest published release, which can include older boundaries.
 
-The package replaces the literal string `"nan"` with `NA`. Empty text may remain
+For scalar fields, the package replaces the literal string `"nan"` with `NA`. Empty text may remain
 in character fields. Missing values or values that cannot be parsed in converted
 numeric or date fields may become `NA`. Unknown metadata do not establish that a boundary
 has no source or no licensing requirements.
@@ -177,10 +181,12 @@ figures. Read the installed copy with:
 file.show(system.file("COPYRIGHTS", package = "geobounds"))
 ```
 
-See the [official usage
-guidance](https://www.geoboundaries.org/index.html#usage) and [repository
-license](https://github.com/wmgeolab/geoBoundaries/blob/main/LICENSE) for the
-provider's terms.
+See the [official attribution guidance](https://www.geoboundaries.org/#usage)
+and the [product-specific terms](https://www.geoboundaries.org/api#product-details)
+for citation and use requirements. For **gbOCHA**, check the original HDX
+record and `sourceTerms`. For **gbSALB**, credit the United Nations and the
+national contributor. The SALB terms restrict use to non-commercial purposes
+and require contributor consent for changes to geometry or source content.
 
 ## Choose a download format
 
@@ -225,7 +231,7 @@ summarize boundary complexity, area fields use square kilometers and perimeter
 fields use kilometers. These columns are converted from API strings to numeric
 values by the package.
 
-The [API documentation](https://www.geoboundaries.org/api.html) describes area
+The [API documentation](https://www.geoboundaries.org/api) describes area
 statistics as based on an EASE-GRID 2 projection and perimeter statistics as
 based on a World Equidistant Cylindrical projection. These are provider
 summaries, not measurements recalculated by **geobounds**.
@@ -279,8 +285,9 @@ removes the `id` column from CGAZ output when present.
 
 `gb_get_metadata()` queries `/api/current`. `gb_get()` uses the boundary files
 linked by those metadata and `gb_get_world()` finds CGAZ GeoPackages in the
-current file manifest. Historical versions are available from the provider's
-release catalog.
+current file manifest. In the [release catalog](https://www.geoboundaries.org/api#archive),
+`current` and `nightly` can change. Choose a numbered archive when the provider
+offers one. Standardized product snapshots may expire.
 
 The cache reuses downloaded files by file name without validating their source URL,
 commit or `boundaryID`. Current metadata can therefore describe a different
@@ -298,13 +305,12 @@ writeLines(meta$staticDownloadLink, "sri-lanka-adm1-source-url.txt")
 ```
 
 Historical datasets are available through the provider's [archival access
-resources](https://www.geoboundaries.org/api.html).
+resources](https://www.geoboundaries.org/api).
 
 ## Metadata field reference
 
-- `boundaryID`: The ID for this layer. It combines the ISO code, boundary type
-  and a unique identifier generated from the input metadata and geometry. This
-  only changes if the underlying boundary changes.
+- `boundaryID`: The provider's identifier for the layer. The format depends on
+  the product.
 - `boundaryName`: The name of the country represented by the layer.
 - `boundaryISO`: The ISO 3166-1 alpha-3 code for the country.
 - `boundaryYearRepresented`: The year or range of years in `"START to END"`
@@ -319,8 +325,10 @@ resources](https://www.geoboundaries.org/api.html).
 - `licenseDetail`: Notes about the license.
 - `licenseSource`: The URL of the original source's license information,
   distinct from the source data URL in `boundarySourceURL`.
-- `sourceDataUpdateDate`: The date the source information was integrated into
-  the **geoBoundaries** repository.
+- `sourceDataUpdateDate`: Source update date when published. Its meaning depends
+  on the product.
+- `validity`: Product-specific reference period or source snapshot information.
+- `releasedAt`: The publication timestamp where the product provides it.
 - `buildDate`: The date the source boundary was most recently standardized and
   built into a **geoBoundaries** release.
 - `Continent`: The continent the country is associated with.
@@ -352,7 +360,12 @@ resources](https://www.geoboundaries.org/api.html).
   measured in square kilometers and based on an EASE-GRID 2 projection.
 - `staticDownloadLink`: The static download link for the aggregate ZIP file
   containing all boundary information.
-- `gjDownloadURL`: The static download link for the GeoJSON.
+- `gpkgDownloadURL`: The direct link to the standardized GeoPackage.
+- `gjDownloadURL`: The direct link to the GeoJSON.
+- `artifacts`: A list of published files, with roles, URLs and checksums where
+  available.
+- `standardizedFields`: The shared field names in standardized exports. Source
+  attributes follow these fields, and the field dictionary records any renames.
 - `tjDownloadURL`: The static download link for the TopoJSON.
 - `imagePreview`: The static download link for an automatically rendered PNG
   image of the layer.
