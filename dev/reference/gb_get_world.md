@@ -5,7 +5,7 @@ Boundaries are clipped to international borders, with gaps between
 borders filled.
 
 Always acknowledge **geoBoundaries** and follow the terms in the CGAZ
-archive.
+release.
 
 ## Usage
 
@@ -25,16 +25,15 @@ gb_get_world(
   <https://www.geoboundaries.org/globalDownloads.html>.
 
 - CGAZ release files:
-  <https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/CGAZ>.
+  <https://www.geoboundaries.org/data/current/files.json>.
 
 ## Arguments
 
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 codes. Use
-  `"all"` to return all countries. The complete global layer is
-  downloaded and read before filtering, so country selection does not
-  reduce the initial download size or the memory needed to read it.
+  `"all"` to return all countries. The complete GeoPackage is
+  downloaded, and country selection is applied when reading the layer.
 
 - adm_lvl:
 
@@ -50,8 +49,7 @@ gb_get_world(
 
 - overwrite:
 
-  A logical value. If `TRUE`, force a fresh download of the source
-  `.zip` archive.
+  A logical value. If `TRUE`, force a fresh download of the GeoPackage.
 
 - cache_dir:
 
@@ -70,8 +68,8 @@ boundaries match the request or the downloads return no geometries.
 
 CGAZ uses extensive simplification and standardizes disputed areas. See
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/geobounds.md)
-for product differences. Archives come from the repository's `main`
-branch and historical versions cannot be selected. See
+for product differences. GeoPackages come from the current
+**geoBoundaries** file manifest. See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
 for provenance.
 

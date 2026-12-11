@@ -66,6 +66,8 @@
 <ul><li>Minimum required <strong>R</strong> version is now 4.2.0.</li>
 <li>
 <code><a href="../reference/gb_get.html">gb_get()</a></code> and the <code>gb_get_adm*()</code> wrappers now read the boundary archives that <strong>geoBoundaries</strong> has built since November 2026, which hold each shapefile in a nested ZIP archive instead of at the top level (<a href="https://github.com/dieghernan/geobounds/issues/20" class="external-link">#20</a>).</li>
+<li>
+<code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> now reads CGAZ GeoPackages from the <strong>geoBoundaries</strong> file manifest and filters the selected countries when reading the layer (<a href="https://github.com/dieghernan/geobounds/issues/23" class="external-link">#23</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.1" id="geobounds-101">geobounds 1.0.1<a class="anchor" aria-label="anchor" href="#geobounds-101"></a></h2><p class="text-muted">CRAN release: 2026-09-05</p>

@@ -8,6 +8,10 @@
   **geoBoundaries** has built since November 2026, which hold each
   shapefile in a nested ZIP archive instead of at the top level
   ([\#20](https://github.com/dieghernan/geobounds/issues/20)).
+- [`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md)
+  now reads CGAZ GeoPackages from the **geoBoundaries** file manifest
+  and filters the selected countries when reading the layer
+  ([\#23](https://github.com/dieghernan/geobounds/issues/23)).
 
 ## geobounds 1.0.1
 
