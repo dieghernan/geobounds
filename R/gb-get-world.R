@@ -118,18 +118,22 @@ gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
 
   filename <- paste0("geoBoundariesCGAZ_", adm_lvl, ".gpkg")
   records <- httr2::resp_body_json(response)
-  urls <- vapply(records, function(record) {
-    if (
-      is.list(record) &&
-      is.character(record$url) &&
-      length(record$url) == 1L &&
-      !is.na(record$url) &&
-      identical(basename(record$url), filename)
-    ) {
-      return(record$url)
-    }
-    NA_character_
-  }, character(1))
+  urls <- vapply(
+    records,
+    function(record) {
+      if (
+        is.list(record) &&
+          is.character(record$url) &&
+          length(record$url) == 1L &&
+          !is.na(record$url) &&
+          identical(basename(record$url), filename)
+      ) {
+        return(record$url)
+      }
+      NA_character_
+    },
+    character(1)
+  )
   urls <- gb_hlp_unique_values(urls)
 
   if (length(urls) != 1L) {
@@ -155,8 +159,12 @@ gbnds_dev_gpkg_query <- function(url, quiet, overwrite, cache_dir, country) {
   } else {
     # Query the same layer and filter before loading geometries into R.
     query <- paste0(
-      'SELECT * FROM "', gsub('"', '""', layer, fixed = TRUE), '"',
-      " WHERE shapeGroup IN (", paste0("'", country, "'", collapse = ", "), ")"
+      'SELECT * FROM "',
+      gsub('"', '""', layer, fixed = TRUE),
+      '"',
+      " WHERE shapeGroup IN (",
+      paste0("'", country, "'", collapse = ", "),
+      ")"
     )
     world <- sf::read_sf(file_local, query = query)
   }
