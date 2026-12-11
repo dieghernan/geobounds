@@ -42,7 +42,8 @@ for field definitions and provenance.
 
 ## Manage the cache
 
-Configure, locate or clear the archive cache. See [Boundary
+Configure, locate or clear the cache for downloaded boundary files. See
+[Boundary
 metadata](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
 for cache limitations and reproducible workflows.
 

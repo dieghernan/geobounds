@@ -3,7 +3,8 @@
 ## gbSALB coverage
 
 The map shows the highest available ADM level for each country in the
-**gbSALB** release type.
+**gbSALB** product. Current coverage includes ADM1 and ADM2 where
+available.
 
 The UN SALB terms restrict use to non-commercial purposes and require
 contributor consent for changes to geometry or source content. Include
@@ -12,10 +13,9 @@ credits. See the [provider’s citation and use
 guidance](https://www.geoboundaries.org/api#salb).
 
 ![World choropleth map in Robinson projection. Country fill indicates
-the highest available administrative level, from ADM0 (national
-boundaries) to ADM5 (finer subdivisions). Gray countries have no
-matching level in the metadata, and higher levels indicate finer
-available subdivisions.](gbsalb_files/figure-html/gbsalb-coverage-1.png)
+the highest available UN SALB level, ADM1 or ADM2. Gray countries have
+no matching level in the
+metadata.](gbsalb_files/figure-html/gbsalb-coverage-1.png)
 
 Highest available ADM level by country: gbSALB.
 

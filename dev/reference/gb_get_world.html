@@ -100,8 +100,8 @@ are clipped to international borders, with gaps between borders filled.</p>
 
 <dl><dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
 <dd><p>A character vector of country names or ISO 3166-1 alpha-3
-codes. Use <code>"all"</code> to return all countries. The complete GeoPackage is
-downloaded, and country selection is applied when reading the layer.</p></dd>
+codes. Use <code>"all"</code> to return all countries. Any download transfers the
+complete GeoPackage. Country selection is applied when reading the layer.</p></dd>
 
 
 <dt id="arg-adm-lvl">adm_lvl<a class="anchor" aria-label="anchor" href="#arg-adm-lvl"></a></dt>
@@ -130,15 +130,15 @@ directory, or a temporary directory when none is configured. See
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An <a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a> object from <a href="https://CRAN.R-project.org/package=sf" class="external-link"><span class="pkg">sf</span></a> containing the requested
-boundaries. Returns <code><a href="https://rdrr.io/r/base/NULL.html" class="external-link">NULL</a></code> if no boundaries match the request
-or the downloads return no geometries.</p>
+boundaries, or <code><a href="https://rdrr.io/r/base/NULL.html" class="external-link">NULL</a></code> if no matching features are returned.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>CGAZ uses extensive simplification and standardizes disputed areas. See
+    <p>CGAZ uses extensive simplification and follows U.S. Department of State
+definitions for disputed areas. It is published with formal releases of
+<strong>geoBoundaries</strong>. Downloads use the current file manifest. Cached
+GeoPackages can be read offline unless <code>overwrite = TRUE</code>. See
 <code><a href="../articles/geobounds.html">vignette("geobounds", package = "geobounds")</a></code> for product differences.
-GeoPackages come from the current <strong>geoBoundaries</strong> file manifest. Cached
-GeoPackages can be read offline unless <code>overwrite = TRUE</code>.
 See <code><a href="../articles/metadata.html">vignette("metadata", package = "geobounds")</a></code> for provenance.</p>
     </div>
     <div class="section level2">

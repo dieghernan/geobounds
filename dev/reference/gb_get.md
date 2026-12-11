@@ -46,14 +46,14 @@ gb_get(
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 country
-  codes. Use `"all"` to return boundaries for all countries. See also
+  codes. Use `"all"` to include all countries. See also
   [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
   from [countrycode](https://CRAN.R-project.org/package=countrycode).
 
 - adm_lvl:
 
-  ADM level. Accepted values are `"all"` (all available boundaries) or
-  the ADM level (`"adm0"` is the country boundary, `"adm1"` is the first
+  ADM level. Accepted values are `"all"` (all available levels) or the
+  ADM level (`"adm0"` is the country boundary, `"adm1"` is the first
   level of subnational boundaries, `"adm2"` is the second level and so
   on). Uppercase versions (`"ADM1"`) and level numbers (`0`, `1`, `2`,
   `3`, `4`, `5`) are also accepted, including numbers supplied as text
@@ -69,11 +69,11 @@ gb_get(
 - release_type:
 
   A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
-  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four standardized
-  products are downloaded as GeoPackages. The retired `"gbHumanitarian"`
-  and `"gbAuthoritative"` routes have archived data. For current data
-  from the same providers, see `"gbOCHA"` and `"gbSALB"`, respectively.
-  Check each layer's license before use.
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. Use `"gbOCHA"` or
+  `"gbSALB"` for current data from the providers of the retired
+  `"gbHumanitarian"` and `"gbAuthoritative"` products, respectively. For
+  earlier datasets, see the provider's [release
+  archive](https://www.geoboundaries.org/api#archive).
 
 - quiet:
 
@@ -95,7 +95,8 @@ gb_get(
 An [sf](https://r-spatial.github.io/sf/reference/sf.html) object from
 [sf](https://CRAN.R-project.org/package=sf) containing the requested
 boundaries. Returns [`NULL`](https://rdrr.io/r/base/NULL.html) if no
-boundaries match the request or the downloads return no geometries.
+matching features are returned. Some products can include features with
+empty geometries.
 
 ## Details
 
@@ -108,6 +109,15 @@ checking for upstream changes. Historical versions cannot be selected.
 See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
 for cache limitations and provenance.
+
+The `"gbOpen"` product is read from ZIP shapefile bundles. The other
+supported products are read from their standardized GeoPackages.
+
+For `"gbSALB"`, the terms restrict use to non-commercial purposes and
+require contributor consent to change geometry or source content. See
+the [SALB terms and citation
+guidance](https://www.geoboundaries.org/api#salb). Credit the United
+Nations and the national contributor.
 
 ## References
 

@@ -209,7 +209,7 @@
 <p>The package’s MIT license covers its code, not downloaded data. Consult the metadata and acknowledge <strong>geoBoundaries</strong> when sharing boundaries or derived products. Individual layers can have additional attribution or other terms. The package’s <code>COPYRIGHTS</code> file explains the distinction between software, data and figures. Read the installed copy with:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"COPYRIGHTS"</span>, package <span class="op">=</span> <span class="st">"geobounds"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>See the <a href="https://www.geoboundaries.org/#usage" class="external-link">official attribution guidance</a> and the <a href="https://www.geoboundaries.org/api#product-details" class="external-link">product-specific terms</a> for citation and use requirements. For <strong>gbOCHA</strong>, check the original HDX record and <code>sourceTerms</code>. For <strong>gbSALB</strong>, credit the United Nations and the national contributor. The SALB terms restrict use to non-commercial purposes and require contributor consent for changes to geometry or source content.</p>
+<p>See the <a href="https://www.geoboundaries.org/#usage" class="external-link">official attribution guidance</a> and the <a href="https://www.geoboundaries.org/api#product-details" class="external-link">product-specific terms</a> for citation and use requirements. For <strong>gbOCHA</strong>, check the original HDX record and <code>sourceTerms</code>. For <strong>gbSALB</strong>, credit the United Nations and the national contributor. The <a href="https://www.un.org/geospatial/sites/default/files/wysiwyg_uploads/docs_uploads/SALB_DataSpecifications.pdf#page=33" class="external-link">UN SALB terms</a> restrict use to non-commercial purposes and require contributor consent for changes to geometry or source content.</p>
 </section><section class="level2"><h2 id="choose-a-download-format">Choose a download format<a class="anchor" aria-label="anchor" href="#choose-a-download-format"></a>
 </h2>
 <p>The metadata provide several links for the same layer:</p>
@@ -225,31 +225,36 @@
 <tbody>
 <tr class="odd">
 <td><code>staticDownloadLink</code></td>
-<td>ZIP archive containing boundary files and supporting information.</td>
+<td>ZIP with boundary files and supporting information, including the standardized bundle for standardized products.</td>
 </tr>
 <tr class="even">
 <td><code>gpkgDownloadURL</code></td>
 <td>GeoPackage geometry for the four standardized products.</td>
 </tr>
 <tr class="odd">
+<td><code>sourceDownloadURL</code></td>
+<td>Original or upstream source artifact, where available. Its format varies by product.</td>
+</tr>
+<tr class="even">
 <td><code>gjDownloadURL</code></td>
 <td>GeoJSON geometry.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>tjDownloadURL</code></td>
 <td>TopoJSON geometry.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>simplifiedGeometryGeoJSON</code></td>
 <td>Simplified GeoJSON geometry.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>imagePreview</code></td>
 <td>Rendered PNG preview of the layer.</td>
 </tr>
 </tbody>
 </table>
 <p>For <strong>gbOpen</strong>, <code><a href="../reference/gb_get.html">gb_get()</a></code> reads a shapefile from the ZIP archive. <code>simplified = TRUE</code> selects the simplified shapefile in that archive and downloads the same ZIP. The four standardized products are read from <code>gpkgDownloadURL</code> and provide full-resolution boundaries.</p>
+<p>For standardized products, <code>schemaURL</code> and <code>fieldDictionaryURL</code> describe the exported fields and how attributes from the source were retained or renamed.</p>
 </section><section class="level2"><h2 id="interpret-layer-statistics">Interpret layer statistics<a class="anchor" aria-label="anchor" href="#interpret-layer-statistics"></a>
 </h2>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -296,12 +301,13 @@
 <span><span class="co">#&gt; 3 Central Province  LKA        ADM1      LKA-ADM1-997318… 2017                  </span></span>
 <span><span class="co">#&gt; # ℹ abbreviated name: ¹​boundaryYearRepresented</span></span></code></pre></div>
 <p>The layer metadata repeat for each unit in that layer. Joining several ADM levels by country alone can multiply rows, so include the level in the join key. Check key uniqueness and unmatched rows in your own workflow.</p>
-<p>CGAZ is a separate global composite product. Inspect its attributes and identifiers independently, rather than assuming that feature identifiers or names match individual country layers. Where present, <code>shapeGroup</code> and <code>shapeType</code> can support joins with country-level metadata, but those joins attach contextual information rather than establish CGAZ provenance. The package removes the <code>id</code> column from CGAZ output when present.</p>
+<p>Some builds include parent identifiers such as <code>ADM0_ID</code> and <code>ADM1_ID</code>. Where present, join those identifiers to <code>shapeID</code> in the corresponding parent layer for the same product and release. See the <a href="https://www.geoboundaries.org/api#hierarchy" class="external-link">API hierarchy documentation</a> for availability and how parents are assigned.</p>
+<p>CGAZ is a separate global composite product. Check its attributes for the release you are using. Where present, <code>shapeGroup</code> and <code>shapeType</code> can support joins with country-level metadata for context. Use the CGAZ manifest to document the provenance of the composite. The package removes the <code>id</code> column from CGAZ output when present.</p>
 </section><section class="level2"><h2 id="preserve-data-provenance">Preserve data provenance<a class="anchor" aria-label="anchor" href="#preserve-data-provenance"></a>
 </h2>
-<p><code><a href="../reference/gb_get_metadata.html">gb_get_metadata()</a></code> queries <code>/api/current</code>. <code><a href="../reference/gb_get.html">gb_get()</a></code> uses the boundary files linked by those metadata and <code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> finds CGAZ GeoPackages in the current file manifest. In the <a href="https://www.geoboundaries.org/api#archive" class="external-link">release catalog</a>, <code>current</code> and <code>nightly</code> can change. Choose a numbered archive when the provider offers one. Standardized product snapshots may expire.</p>
-<p>The cache reuses downloaded files by file name without validating their source URL, commit or <code>boundaryID</code>. Current metadata can therefore describe a different version from cached geometry. <code>overwrite = TRUE</code> requests a fresh download, but does not pin future requests to that version.</p>
-<p>For reproducible work, retain the exact downloaded files, their matching metadata and download URLs. Record the retrieval date and the source commit when available. Saving metadata alone does not preserve the geometries:</p>
+<p><code><a href="../reference/gb_get_metadata.html">gb_get_metadata()</a></code> queries <code>/api/current</code>. <code><a href="../reference/gb_get.html">gb_get()</a></code> uses the file URLs in those metadata. <code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> consults the current file manifest when it needs to download a CGAZ GeoPackage. A valid cached copy can be read offline with <code>overwrite = FALSE</code>.</p>
+<p>The cache reuses files by name. Current metadata can therefore describe a different version from cached geometry. <code>overwrite = TRUE</code> requests a fresh download. For historical data, select a numbered release directly in the <a href="https://www.geoboundaries.org/api#archive" class="external-link">provider’s release catalog</a>. Standardized product snapshots may expire.</p>
+<p>For reproducible work, save the exact download with its matching metadata, URL and retrieval date. Record the release or snapshot identifier when available. Use the checksum for the exact downloaded file when the provider publishes one, as in the <a href="https://www.geoboundaries.org/data/current/files.json" class="external-link">CGAZ manifest</a>. For this example, keep the ZIP alongside the saved metadata and URL.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></span><span class="op">(</span><span class="va">meta</span>, <span class="st">"sri-lanka-adm1-metadata.rds"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="va">meta</span><span class="op">$</span><span class="va">staticDownloadLink</span>, <span class="st">"sri-lanka-adm1-source-url.txt"</span><span class="op">)</span></span></code></pre></div>
@@ -338,6 +344,10 @@
 <li>
 <code>releasedAt</code>: The publication timestamp where the product provides it.</li>
 <li>
+<code>productReleaseId</code> and <code>snapshotId</code>: Identifiers for the product release and snapshot, where available.</li>
+<li>
+<code>sourceSHA256</code>: The checksum for the upstream source artifact, where available.</li>
+<li>
 <code>buildDate</code>: The date the source boundary was most recently standardized and built into a <strong>geoBoundaries</strong> release.</li>
 <li>
 <code>Continent</code>: The continent the country is associated with.</li>
@@ -368,7 +378,9 @@
 <li>
 <code>maxAreaSqKM</code>: The maximum area of an administrative unit in the layer, measured in square kilometers and based on an EASE-GRID 2 projection.</li>
 <li>
-<code>staticDownloadLink</code>: The static download link for the aggregate ZIP file containing all boundary information.</li>
+<code>staticDownloadLink</code>: The ZIP with boundary files and supporting information. For standardized products, this is the standardized bundle.</li>
+<li>
+<code>sourceDownloadURL</code>: The original or upstream source artifact, where available. For example, a <strong>gbOSM</strong> record can link to Parquet.</li>
 <li>
 <code>gpkgDownloadURL</code>: The direct link to the standardized GeoPackage.</li>
 <li>
@@ -377,6 +389,8 @@
 <code>artifacts</code>: A list of published files, with roles, URLs and checksums where available.</li>
 <li>
 <code>standardizedFields</code>: The shared field names in standardized exports. Source attributes follow these fields, and the field dictionary records any renames.</li>
+<li>
+<code>schemaURL</code> and <code>fieldDictionaryURL</code>: Links describing the exported schema and its fields, where available.</li>
 <li>
 <code>tjDownloadURL</code>: The static download link for the TopoJSON.</li>
 <li>

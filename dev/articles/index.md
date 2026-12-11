@@ -13,7 +13,7 @@ administrative levels and spatial analysis workflows.
 ### Work with metadata
 
 Interpret metadata fields and check availability, licensing and
-provenance. Learn how cached archives affect reproducible workflows.
+provenance. Learn how cached files affect reproducible workflows.
 
 - [Explore and interpret boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/metadata.md):

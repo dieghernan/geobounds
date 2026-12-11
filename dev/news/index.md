@@ -3,6 +3,8 @@
 ## geobounds (development version)
 
 - Minimum required **R** version is now 4.2.0.
+- Empty ADM and zero-length product selectors now report which argument
+  needs a value.
 - [`gb_get()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get.md)
   and the `gb_get_adm*()` wrappers now read the boundary archives that
   **geoBoundaries** has built since November 2026, which hold each

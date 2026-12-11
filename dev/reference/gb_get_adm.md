@@ -87,7 +87,7 @@ gb_get_adm5(
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 country
-  codes. Use `"all"` to return boundaries for all countries. See also
+  codes. Use `"all"` to include all countries. See also
   [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
   from [countrycode](https://CRAN.R-project.org/package=countrycode).
 
@@ -100,11 +100,11 @@ gb_get_adm5(
 - release_type:
 
   A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
-  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four standardized
-  products are downloaded as GeoPackages. The retired `"gbHumanitarian"`
-  and `"gbAuthoritative"` routes have archived data. For current data
-  from the same providers, see `"gbOCHA"` and `"gbSALB"`, respectively.
-  Check each layer's license before use.
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. Use `"gbOCHA"` or
+  `"gbSALB"` for current data from the providers of the retired
+  `"gbHumanitarian"` and `"gbAuthoritative"` products, respectively. For
+  earlier datasets, see the provider's [release
+  archive](https://www.geoboundaries.org/api#archive).
 
 - quiet:
 
@@ -126,7 +126,8 @@ gb_get_adm5(
 An [sf](https://r-spatial.github.io/sf/reference/sf.html) object from
 [sf](https://CRAN.R-project.org/package=sf) containing the requested
 boundaries. Returns [`NULL`](https://rdrr.io/r/base/NULL.html) if no
-boundaries match the request or the downloads return no geometries.
+matching features are returned. Some products can include features with
+empty geometries.
 
 ## References
 

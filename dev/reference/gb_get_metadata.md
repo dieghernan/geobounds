@@ -22,14 +22,14 @@ gb_get_metadata(
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 country
-  codes. Use `"all"` to return boundaries for all countries. See also
+  codes. Use `"all"` to include all countries. See also
   [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
   from [countrycode](https://CRAN.R-project.org/package=countrycode).
 
 - adm_lvl:
 
-  ADM level. Accepted values are `"all"` (all available boundaries) or
-  the ADM level (`"adm0"` is the country boundary, `"adm1"` is the first
+  ADM level. Accepted values are `"all"` (all available levels) or the
+  ADM level (`"adm0"` is the country boundary, `"adm1"` is the first
   level of subnational boundaries, `"adm2"` is the second level and so
   on). Uppercase versions (`"ADM1"`) and level numbers (`0`, `1`, `2`,
   `3`, `4`, `5`) are also accepted, including numbers supplied as text
@@ -39,11 +39,11 @@ gb_get_metadata(
 - release_type:
 
   A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
-  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four standardized
-  products are downloaded as GeoPackages. The retired `"gbHumanitarian"`
-  and `"gbAuthoritative"` routes have archived data. For current data
-  from the same providers, see `"gbOCHA"` and `"gbSALB"`, respectively.
-  Check each layer's license before use.
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. Use `"gbOCHA"` or
+  `"gbSALB"` for current data from the providers of the retired
+  `"gbHumanitarian"` and `"gbAuthoritative"` products, respectively. For
+  earlier datasets, see the provider's [release
+  archive](https://www.geoboundaries.org/api#archive).
 
 ## Value
 
@@ -54,7 +54,9 @@ values, `sourceDataUpdateDate` to
 [POSIXlt](https://rdrr.io/r/base/DateTimeClasses.html) in GMT and
 `buildDate` to [Date](https://rdrr.io/r/base/Dates.html) when present.
 Scalar `"nan"` values become `NA`. Nested metadata such as `artifacts`
-is kept in list columns.
+is kept in list columns. If some requests return HTTP errors, the result
+includes records from successful requests. If no records are returned,
+the result is an empty tibble with no columns.
 
 ## Details
 

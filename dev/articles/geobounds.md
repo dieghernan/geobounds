@@ -86,10 +86,11 @@ require coastal and island boundaries to exclude state-claimed waters.
 These data should not be interpreted as maritime boundaries or used to
 delineate territorial seas or exclusive economic zones.
 
-The **geoBoundaries** API provides [individual country
-boundaries](https://www.geoboundaries.org/countryDownloads.html) that
-reflect how countries represent their own boundaries, without special
-identification of disputed areas.
+The [**gbOpen** country
+files](https://www.geoboundaries.org/countryDownloads) aim to represent
+boundaries as countries represent them, without demarcating disputed
+areas. Other products follow their source providers’ conventions. For
+example, **gbNaturalEarth** uses Natural Earth’s default de facto view.
 
 Download individual country boundaries with
 [`gb_get()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get.md)
@@ -145,10 +146,10 @@ boundaries in three important ways:
 3.  Gaps between borders are filled.
 
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md)
-downloads CGAZ GeoPackages for ADM0, ADM1 and ADM2 from the current
-formal release. Follow the [CGAZ citation
-guidance](https://www.geoboundaries.org/globalDownloads) when sharing
-the data or derived figures.
+uses CGAZ GeoPackages for ADM0, ADM1 and ADM2 from the current formal
+release. Nightly country builds do not include CGAZ. Follow the [CGAZ
+citation guidance](https://www.geoboundaries.org/globalDownloads) when
+sharing the data or derived figures.
 
 ``` r
 
@@ -186,9 +187,10 @@ gb_get_adm1("Sri Lanka", cache_dir = "boundary-cache")
 ```
 
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md)
-downloads the complete GeoPackage. When you select countries, it applies
-the filter while reading the layer and loads only the matching features
-into **R**.
+can read a cached GeoPackage offline. It downloads the complete file
+when the requested layer is missing from the cache or
+`overwrite = TRUE`. Country selection filters the layer during reading
+and loads only matching features into **R**.
 
 For cache freshness, historical versions and preserving data provenance,
 see [the metadata

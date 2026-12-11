@@ -134,17 +134,17 @@ Important
 </p>
 </div>
 </div>
-<p>The default <code>gbOpen</code> product uses ZIP shapefile bundles. The <code>gbOCHA</code>, <code>gbSALB</code>, <code>gbOSM</code> and <code>gbNaturalEarth</code> products and the CGAZ global composites use GeoPackage downloads. The download functions return <strong>sf</strong> objects. Check the <a href="https://www.geoboundaries.org/api" class="external-link">product guidance</a> for attribution and use conditions.</p>
+<p>The download functions return <strong>sf</strong> objects. The default <code>gbOpen</code> product uses ZIP shapefile bundles. The development version also downloads GeoPackages for <code>gbOCHA</code>, <code>gbSALB</code>, <code>gbOSM</code>, <code>gbNaturalEarth</code> and CGAZ global composites. Check the <a href="https://www.geoboundaries.org/api" class="external-link">product guidance</a> for attribution and use conditions.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install <strong>geobounds</strong> from <a href="https://CRAN.R-project.org/package=geobounds" class="external-link"><strong>CRAN</strong></a>:</p>
+<p>Install the published version of <strong>geobounds</strong> from <a href="https://CRAN.R-project.org/package=geobounds" class="external-link"><strong>CRAN</strong></a>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"geobounds"</span><span class="op">)</span></span></code></pre></div>
 <div class="pkgdown-devel">
 <p>Check the documentation for the development version at <a href="https://dieghernan.github.io/geobounds/dev/" class="uri">https://dieghernan.github.io/geobounds/dev/</a></p>
-<p>You can install the development version of <strong>geobounds</strong> with:</p>
+<p>For the GeoPackage workflow described above, install the development version of <strong>geobounds</strong> from GitHub or <strong>r-universe</strong>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"dieghernan/geobounds"</span><span class="op">)</span></span></code></pre></div>
@@ -205,8 +205,8 @@ Important
 <li>Articles on <strong>geoBoundaries</strong> release types:
 <ul>
 <li><a href="https://dieghernan.github.io/geobounds/articles/gbopen.html">gbOpen</a></li>
-<li><a href="https://dieghernan.github.io/geobounds/articles/gbocha.html">gbOCHA</a></li>
-<li><a href="https://dieghernan.github.io/geobounds/articles/gbsalb.html">gbSALB</a></li>
+<li><a href="https://dieghernan.github.io/geobounds/dev/articles/gbocha.html">gbOCHA</a></li>
+<li><a href="https://dieghernan.github.io/geobounds/dev/articles/gbsalb.html">gbSALB</a></li>
 </ul>
 </li>
 <li>Explore the <strong>geoBoundaries</strong> homepage: <a href="https://www.geoboundaries.org/" class="external-link uri">https://www.geoboundaries.org/</a>

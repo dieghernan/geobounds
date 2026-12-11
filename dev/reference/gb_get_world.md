@@ -32,8 +32,8 @@ gb_get_world(
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 codes. Use
-  `"all"` to return all countries. The complete GeoPackage is
-  downloaded, and country selection is applied when reading the layer.
+  `"all"` to return all countries. Any download transfers the complete
+  GeoPackage. Country selection is applied when reading the layer.
 
 - adm_lvl:
 
@@ -61,16 +61,17 @@ gb_get_world(
 
 An [sf](https://r-spatial.github.io/sf/reference/sf.html) object from
 [sf](https://CRAN.R-project.org/package=sf) containing the requested
-boundaries. Returns [`NULL`](https://rdrr.io/r/base/NULL.html) if no
-boundaries match the request or the downloads return no geometries.
+boundaries, or [`NULL`](https://rdrr.io/r/base/NULL.html) if no matching
+features are returned.
 
 ## Details
 
-CGAZ uses extensive simplification and standardizes disputed areas. See
+CGAZ uses extensive simplification and follows U.S. Department of State
+definitions for disputed areas. It is published with formal releases of
+**geoBoundaries**. Downloads use the current file manifest. Cached
+GeoPackages can be read offline unless `overwrite = TRUE`. See
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/geobounds.md)
-for product differences. GeoPackages come from the current
-**geoBoundaries** file manifest. Cached GeoPackages can be read offline
-unless `overwrite = TRUE`. See
+for product differences. See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
 for provenance.
 

@@ -1,6 +1,6 @@
 # Clear the [geobounds](https://CRAN.R-project.org/package=geobounds) cache directory
 
-**Use this function with caution**. It clears cached archives and
+**Use this function with caution**. It clears cached files and
 configuration by deleting the
 [geobounds](https://CRAN.R-project.org/package=geobounds) configuration
 directory returned by
@@ -64,20 +64,20 @@ Cache management functions:
 
 # \dontrun{
 my_cache <- gb_detect_cache_dir()
-#> ℹ /tmp/Rtmpvt69iM/geobounds
+#> ℹ /tmp/RtmpTZaoE9/geobounds
 # Set an example cache directory.
 ex <- file.path(tempdir(), "example", "cache")
 gb_set_cache_dir(ex, quiet = TRUE)
 
 gb_clear_cache(quiet = FALSE)
-#> ✔ Deleted the geobounds cache directory /tmp/Rtmpvt69iM/example/cache.
+#> ✔ Deleted the geobounds cache directory /tmp/RtmpTZaoE9/example/cache.
 
 # Restore the initial cache.
 gb_set_cache_dir(my_cache)
-#> ✔ geobounds cache directory is /tmp/Rtmpvt69iM/geobounds.
+#> ✔ geobounds cache directory is /tmp/RtmpTZaoE9/geobounds.
 #> ℹ To use this cache directory in future sessions, call `gb_set_cache_dir()` with `install = TRUE`.
 identical(my_cache, gb_detect_cache_dir())
-#> ℹ /tmp/Rtmpvt69iM/geobounds
+#> ℹ /tmp/RtmpTZaoE9/geobounds
 #> [1] TRUE
 # }
 ```
