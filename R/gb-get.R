@@ -300,7 +300,7 @@ gb_hlp_read_boundary <- function(path, url, quiet, overwrite, read_file) {
 
   boundary <- read_file(download)
   if (!suppressWarnings(file.rename(download, path))) {
-    cli::cli_abort("Could not save the boundary file to {.file {path}}.")
+    cli::cli_abort("Could not save the boundary file to {.file {path}}.") # nocov
   }
   boundary
 }
