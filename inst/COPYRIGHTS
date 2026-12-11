@@ -41,6 +41,10 @@ Database License (ODbL) 1.0. Credit OpenStreetMap contributors and follow
 the ODbL share-alike terms for publicly shared adapted databases.
 <https://www.geoboundaries.org/api#osm>
 
+The Andorra parish map in the OpenStreetMap vignette uses the gbOSM OSM7
+layer. © OpenStreetMap contributors (ODbL 1.0), via geoBoundaries.
+<https://www.openstreetmap.org/copyright>
+
 gbNaturalEarth uses Natural Earth's public-domain 1:10 million-scale
 boundary data. The provider's suggested credit is “Made with Natural Earth”.
 <https://www.geoboundaries.org/api#natural-earth>

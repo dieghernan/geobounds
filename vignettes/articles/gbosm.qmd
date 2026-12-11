@@ -1,0 +1,51 @@
+---
+title: "gbOSM coverage and boundary metadata"
+description: "Find selectors and native levels in the OpenStreetMap product"
+---
+
+**gbOSM** uses administrative boundaries from the OpenStreetMap US
+Layercake extract. For a worked example with the parishes of Andorra, see
+[Choose OpenStreetMap administrative levels](osm.html).
+
+## Available layers
+
+The table lists published selectors by country. Search for a country or
+selector, such as `OSM7`. The selector is the value to pass to `gb_get()`
+as `adm_lvl`. The native level is the OpenStreetMap `admin_level` reported
+by the source. Its meaning varies by country.
+
+```{r}
+#| echo: false
+library(geobounds)
+library(dplyr)
+
+gb_get_metadata(release_type = "gbOSM") |>
+  select(
+    boundaryISO, boundaryName, boundaryType, osmAdminLevel, admUnitCount
+  ) |>
+  reactable::reactable(
+    searchable = TRUE,
+    filterable = TRUE,
+    defaultPageSize = 10,
+    columns = list(
+      boundaryISO = reactable::colDef(name = "Country code"),
+      boundaryName = reactable::colDef(name = "Country"),
+      boundaryType = reactable::colDef(name = "Selector"),
+      osmAdminLevel = reactable::colDef(name = "Native level"),
+      admUnitCount = reactable::colDef(name = "Units")
+    )
+  )
+```
+
+Use `gb_get_max_osm_lvl()` for a summary of the highest numeric native level
+by country. Consult the [OpenStreetMap conventions by
+country](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#Country_specific_values_of_the_key_admin_level=*)
+when comparing layers.
+
+## Source and attribution
+
+Record the country, selector and source snapshot date. Credit
+[OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and
+acknowledge geoBoundaries. See the [product
+documentation](https://www.geoboundaries.org/api#osm) for formats and use
+conditions.

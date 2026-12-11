@@ -71,3 +71,4 @@
 ^\.codex$
 ^\.codex/
 ^vignettes/metadata\.qmd\.orig$
+^vignettes/osm\.qmd\.orig$

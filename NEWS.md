@@ -6,6 +6,7 @@
 - `gb_get()` and its ADM wrappers now download GeoPackages for `gbOCHA`, `gbSALB`, `gbOSM` and `gbNaturalEarth`. The retired `gbHumanitarian` and `gbAuthoritative` values provide migration guidance (#22).
 - `gb_get()` and its ADM wrappers preserve cached files when a refresh fails and retain UTF-8 field names across locales.
 - `gb_get_max_adm_lvl()` excludes native OSM levels from the ADM summary.
+- `gb_get_max_osm_lvl()` summarizes the highest native OpenStreetMap administrative level published for each country in `gbOSM`.
 - `gb_get_metadata()` preserves nested product metadata in list columns and parses ISO 8601 dates.
 - `gb_get_world()` now reads CGAZ GeoPackages from the **geoBoundaries** file manifest and filters the selected countries when reading the layer (#23).
 - `gb_get_world()` can read cached GeoPackages offline and preserves them if a refresh fails.

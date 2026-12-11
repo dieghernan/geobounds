@@ -62,6 +62,7 @@ See \code{vignette("metadata", package = "geobounds")} for availability
 and metadata fields.
 
 Metadata and licensing functions:
+\code{\link[=gb_get_max_osm_lvl]{gb_get_max_osm_lvl()}},
 \code{\link[=gb_get_metadata]{gb_get_metadata()}}
 }
 \concept{metadata}

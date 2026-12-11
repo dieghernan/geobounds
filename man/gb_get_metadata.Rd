@@ -76,6 +76,7 @@ This metadata describes individual country boundaries, not the CGAZ layers
 returned by \code{\link[=gb_get_world]{gb_get_world()}}.
 
 Metadata and licensing functions:
-\code{\link[=gb_get_max_adm_lvl]{gb_get_max_adm_lvl()}}
+\code{\link[=gb_get_max_adm_lvl]{gb_get_max_adm_lvl()}},
+\code{\link[=gb_get_max_osm_lvl]{gb_get_max_osm_lvl()}}
 }
 \concept{metadata}
