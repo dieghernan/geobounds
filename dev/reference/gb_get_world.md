@@ -69,7 +69,8 @@ boundaries match the request or the downloads return no geometries.
 CGAZ uses extensive simplification and standardizes disputed areas. See
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/geobounds.md)
 for product differences. GeoPackages come from the current
-**geoBoundaries** file manifest. See
+**geoBoundaries** file manifest. Cached GeoPackages can be read offline
+unless `overwrite = TRUE`. See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
 for provenance.
 

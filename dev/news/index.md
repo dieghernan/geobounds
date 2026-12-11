@@ -13,6 +13,9 @@
   `gbOSM` and `gbNaturalEarth`. The retired `gbHumanitarian` and
   `gbAuthoritative` values provide migration guidance
   ([\#22](https://github.com/dieghernan/geobounds/issues/22)).
+- [`gb_get()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get.md)
+  and its ADM wrappers preserve cached files when a refresh fails and
+  retain UTF-8 field names across locales.
 - [`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_adm_lvl.md)
   excludes native OSM levels from the ADM summary.
 - [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_metadata.md)
@@ -22,6 +25,9 @@
   now reads CGAZ GeoPackages from the **geoBoundaries** file manifest
   and filters the selected countries when reading the layer
   ([\#23](https://github.com/dieghernan/geobounds/issues/23)).
+- [`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md)
+  can read cached GeoPackages offline and preserves them if a refresh
+  fails.
 
 ## geobounds 1.0.1
 

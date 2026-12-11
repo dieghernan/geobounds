@@ -48,5 +48,8 @@ Authors:
 
 Other contributors:
 
+- Claudio Fronterre ([ORCID](https://orcid.org/0000-0001-6723-9727))
+  \[contributor\]
+
 - William & Mary geoLab (ROR: 03hsf0573, `https://ror.org/03hsf0573`)
   (for the geoBoundaries project) \[data contributor\]
