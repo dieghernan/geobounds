@@ -28,24 +28,88 @@ ADM level. The source version and scale describe the Natural Earth input.
 library(geobounds)
 library(dplyr)
 
-gb_get_metadata(release_type = "gbNaturalEarth") |>
-  select(
-    boundaryISO, boundaryName, boundaryType, admUnitCount,
-    naturalEarthVersion, mapScale
-  ) |>
-  reactable::reactable(
-    searchable = TRUE,
-    filterable = TRUE,
-    defaultPageSize = 10,
-    columns = list(
-      boundaryISO = reactable::colDef(name = "Country code"),
-      boundaryName = reactable::colDef(name = "Country"),
-      boundaryType = reactable::colDef(name = "ADM level"),
-      admUnitCount = reactable::colDef(name = "Units"),
-      naturalEarthVersion = reactable::colDef(name = "Source version"),
-      mapScale = reactable::colDef(name = "Scale")
-    )
-  )
+meta <- gb_get_metadata(release_type = "gbNaturalEarth") |>
+  select(!where(is.list))
+
+
+meta$boundarySourceURL <- paste0(
+  '<a href="', meta$boundarySourceURL,
+  '" class="external-link">Link</i></a>'
+)
+meta$sourceURL <- paste0(
+  '<a href="', meta$sourceURL,
+  '" class="external-link">Link</i></a>'
+)
+
+meta$metadataURL <- paste0(
+  '<a href="', meta$metadataURL,
+  '" class="external-link">Link</i></a>'
+)
+
+meta$schemaURL <- paste0(
+  '<a href="', meta$schemaURL,
+  '" class="external-link">Link</i></a>'
+)
+
+meta$manifestURL <- paste0(
+  '<a href="', meta$manifestURL,
+  '" class="external-link">Link</i></a>'
+)
+
+meta$licenseSource <- paste0(
+  '<a href="', meta$licenseSource,
+  '" class="external-link">Link</i></a>'
+)
+meta$fieldDictionaryURL <- paste0(
+  '<a href="', meta$fieldDictionaryURL,
+  '" class="external-link">Link</i></a>'
+)
+
+meta$staticDownloadLink <- paste0(
+  '<a href="', meta$staticDownloadLink,
+  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
+)
+
+meta$gjDownloadURL <- paste0(
+  '<a href="', meta$gjDownloadURL,
+  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
+)
+
+
+meta$gpkgDownloadURL <- paste0(
+  '<a href="', meta$gpkgDownloadURL,
+  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
+)
+
+meta$sourceDownloadURL <- paste0(
+  '<a href="', meta$sourceDownloadURL,
+  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
+)
+
+
+library(reactable)
+reactable::reactable(meta,
+  filterable = TRUE,
+  columns = list(
+    boundarySourceURL = colDef(html = TRUE, align = "center"),
+    sourceURL = colDef(html = TRUE, align = "center"),
+    licenseSource = colDef(html = TRUE, align = "center"),
+    metadataURL = colDef(html = TRUE, align = "center"),
+    staticDownloadLink = colDef(html = TRUE, align = "center"),
+    schemaURL = colDef(html = TRUE, align = "center"),
+    manifestURL = colDef(html = TRUE, align = "center"),
+    gjDownloadURL = colDef(html = TRUE, align = "center"),
+    gpkgDownloadURL = colDef(html = TRUE, align = "center"),
+    fieldDictionaryURL = colDef(html = TRUE, align = "center"),
+    sourceDownloadURL = colDef(html = TRUE, align = "center")
+  ),
+  searchable = TRUE,
+  showPageSizeOptions = TRUE,
+  paginationType = "jump",
+  defaultPageSize = 5,
+  pageSizeOptions = c(5, 10, 25, 50, 100),
+  elementId = "gbNaturalEarth"
+)
 ```
 
 ## Download a layer

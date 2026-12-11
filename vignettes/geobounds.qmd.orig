@@ -76,7 +76,8 @@ have fewer vertices and are faster to render. Select them with
 
 ```{r}
 #| label: norway
-#| crop: true
+#| fig-height: 5
+#| fig-width: 8
 #| fig-cap: "Comparison between full-resolution and simplified boundaries."
 #| fig-alt: >
 #|   Two maps of Norway arranged side by side, with longitude and latitude
