@@ -71,21 +71,24 @@ test_that("live gbOpen downloads read the published shapefile archive", {
 test_that("boundary downloads report download and cache messages", {
   cache_dir <- local_test_cache()
   url <- "https://example.com/boundary.zip"
-  archive <- file.path(cache_dir, "gbOpen", basename(url))
   fixture <- test_path("fixtures", "boundary-flat.zip")
-  withr::local_options(httr2_mock = function(req) {
-    expect_identical(req$url, url)
-    file.copy(fixture, archive)
-    httr2::response(status_code = 200L, url = req$url)
-  })
+  local_mocked_bindings(
+    gb_hlp_download_to_path = function(request, path) {
+      expect_identical(request$url, url)
+      file.copy(fixture, path)
+      httr2::response(status_code = 200L, url = request$url)
+    }
+  )
 
   expect_message(
     first <- gbnds_dev_shp_query(url, "gbOpen", FALSE, FALSE, cache_dir),
     "Downloading source archive"
   )
-  withr::local_options(httr2_mock = function(req) {
-    stop("A cached archive should not be downloaded again.", call. = FALSE)
-  })
+  local_mocked_bindings(
+    gb_hlp_download_to_path = function(...) {
+      stop("A cached archive should not be downloaded again.", call. = FALSE)
+    }
+  )
   expect_message(
     cached <- gbnds_dev_shp_query(url, "gbOpen", FALSE, FALSE, cache_dir),
     "Using cached file"
@@ -106,12 +109,13 @@ test_that("failed boundary downloads return NULL", {
   expect_null(result)
 })
 
-test_that("failed HTTP downloads remove the archive and preserve other files", {
+test_that("a failed refresh preserves the cached boundary archive", {
   cache_dir <- local_test_cache("geobounds-test-http-failure-")
   release_dir <- file.path(cache_dir, "gbOpen")
   dir.create(release_dir)
   archive <- file.path(release_dir, "boundary.zip")
-  writeLines("old archive", archive)
+  file.copy(test_path("fixtures", "boundary-flat.zip"), archive)
+  checksum <- tools::md5sum(archive)
   sentinel <- file.path(release_dir, "other.zip")
   writeLines("keep", sentinel)
   withr::local_options(
@@ -136,8 +140,15 @@ test_that("failed HTTP downloads remove the archive and preserve other files", {
   )
 
   expect_null(result)
-  expect_false(file.exists(archive))
+  expect_identical(tools::md5sum(archive), checksum)
   expect_identical(readLines(sentinel), "keep")
+  expect_setequal(
+    list.files(release_dir, all.files = TRUE, no.. = TRUE),
+    c(
+      "boundary.zip",
+      "other.zip"
+    )
+  )
 })
 
 test_that("boundary archives are read with top-level or nested shapefiles", {

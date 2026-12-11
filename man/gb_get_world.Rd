@@ -57,7 +57,8 @@ Acknowledge \strong{geoBoundaries} and follow the attribution guidance on the
 \details{
 CGAZ uses extensive simplification and standardizes disputed areas. See
 \code{vignette("geobounds", package = "geobounds")} for product differences.
-GeoPackages come from the current \strong{geoBoundaries} file manifest.
+GeoPackages come from the current \strong{geoBoundaries} file manifest. Cached
+GeoPackages can be read offline unless \code{overwrite = TRUE}.
 See \code{vignette("metadata", package = "geobounds")} for provenance.
 }
 \examples{

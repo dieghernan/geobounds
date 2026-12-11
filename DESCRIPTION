@@ -4,6 +4,8 @@ Version: 1.0.1.9000
 Authors@R: c(
     person("Diego", "Hernangómez", , "diego.hernangomezherrero@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-8457-4658")),
+    person("Claudio", "Fronterre", role = "ctb",
+           comment = c(ORCID = "0000-0001-6723-9727")),
     person("William & Mary geoLab", role = "dtc",
            comment = c(ROR = "03hsf0573", "for the geoBoundaries project"))
   )

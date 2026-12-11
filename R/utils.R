@@ -333,43 +333,20 @@ gbnds_dev_sf_helper <- function(data_sf) {
   }
   # End adapted code.
 
-  # Convert names and character columns to UTF-8.
-  names <- names(data_sf)
   g <- sf::st_geometry(data_sf)
   # Cast polygon geometries to multipolygons.
-
   geomtype <- sf::st_geometry_type(g)
 
   if (any(geomtype == "POLYGON")) {
     g <- sf::st_cast(g, "MULTIPOLYGON")
   }
 
-  which_geom <- which(vapply(
-    data_sf,
-    function(f) {
-      inherits(f, "sfc")
-    },
-    TRUE
-  ))
+  geometry_name <- attr(data_sf, "sf_column")
+  Encoding(geometry_name) <- "UTF-8"
+  columns <- set_utf8(sf::st_drop_geometry(data_sf))
+  columns[[geometry_name]] <- g
 
-  nm <- names(which_geom)
-
-  data_utf8 <- as.data.frame(
-    set_utf8(sf::st_drop_geometry(data_sf)),
-    stringsAsFactors = FALSE
-  )
-  data_utf8 <- dplyr::as_tibble(data_utf8)
-
-  # Regenerate the simple features object with the corrected encoding.
-  data_sf <- sf::st_as_sf(data_utf8, g)
-
-  # Restore the original geometry column name.
-  newnames <- names(data_sf)
-  newnames[newnames == "g"] <- nm
-  colnames(data_sf) <- newnames
-  data_sf <- sf::st_set_geometry(data_sf, nm)
-
-  data_sf
+  sf::st_as_sf(dplyr::as_tibble(columns), sf_column_name = geometry_name)
 }
 
 #' Match an argument with a clear error message

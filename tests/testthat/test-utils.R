@@ -268,6 +268,7 @@ test_that("sf helper casts polygon geometries to multipolygons", {
 })
 
 test_that("sf standardization preserves text, attributes and geometry", {
+  withr::local_locale(c(LC_CTYPE = "C"))
   polygon <- sf::st_polygon(list(rbind(
     c(0, 0),
     c(1, 0),

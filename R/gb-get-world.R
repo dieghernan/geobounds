@@ -10,7 +10,8 @@
 #' @details
 #' CGAZ uses extensive simplification and standardizes disputed areas. See
 #' `vignette("geobounds", package = "geobounds")` for product differences.
-#' GeoPackages come from the current **geoBoundaries** file manifest.
+#' GeoPackages come from the current **geoBoundaries** file manifest. Cached
+#' GeoPackages can be read offline unless `overwrite = TRUE`.
 #' See `vignette("metadata", package = "geobounds")` for provenance.
 #'
 #' @inheritParams gb_get quiet cache_dir
@@ -84,12 +85,14 @@ gb_get_world <- function(
 
   country <- gbnds_dev_country2iso(country)
 
-  url <- gb_hlp_cgaz_url(adm_lvl, quiet)
-  if (is.null(url)) {
-    return(NULL)
-  }
-
-  world <- gbnds_dev_gpkg_query(url, quiet, overwrite, cache_dir, country)
+  path <- gb_hlp_boundary_path(gb_hlp_cgaz_filename(adm_lvl), "CGAZ", cache_dir)
+  world <- gb_hlp_read_boundary(
+    path,
+    gb_hlp_cgaz_url(adm_lvl, quiet),
+    quiet,
+    overwrite,
+    \(file) gb_hlp_read_gpkg(file, country)
+  )
 
   if (is.null(world) || nrow(world) == 0L) {
     return(NULL)
@@ -107,6 +110,10 @@ gb_get_world <- function(
 #' @export
 gb_get_cgaz <- gb_get_world
 
+gb_hlp_cgaz_filename <- function(adm_lvl) {
+  paste0("geoBoundariesCGAZ_", adm_lvl, ".gpkg")
+}
+
 gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
   manifest_url <- "https://www.geoboundaries.org/data/current/files.json"
   response <- httr2::req_perform(gb_hlp_request(manifest_url, quiet = quiet))
@@ -116,7 +123,7 @@ gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
     return(NULL)
   }
 
-  filename <- paste0("geoBoundariesCGAZ_", adm_lvl, ".gpkg")
+  filename <- gb_hlp_cgaz_filename(adm_lvl)
   records <- httr2::resp_body_json(response)
   urls <- vapply(
     records,
@@ -146,31 +153,20 @@ gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
   urls[[1L]]
 }
 
-gbnds_dev_gpkg_query <- function(url, quiet, overwrite, cache_dir, country) {
-  file_local <- gb_hlp_download_file(url, "CGAZ", quiet, overwrite, cache_dir)
-  if (is.null(file_local)) {
-    return(NULL)
-  }
-
-  layers <- sf::st_layers(file_local)
+gb_hlp_read_cgaz <- function(path, country) {
+  layers <- sf::st_layers(path)
   layer <- layers$name[[which.max(layers$features)]]
   if ("ALL" %in% country) {
-    world <- sf::read_sf(file_local, layer = layer)
-  } else {
-    # Query the same layer and filter before loading geometries into R.
-    query <- paste0(
-      'SELECT * FROM "',
-      gsub('"', '""', layer, fixed = TRUE),
-      '"',
-      " WHERE shapeGroup IN (",
-      paste0("'", country, "'", collapse = ", "),
-      ")"
-    )
-    world <- sf::read_sf(file_local, query = query)
+    return(sf::read_sf(path, layer = layer))
   }
 
-  if (nrow(world) == 0L) {
-    return(NULL)
-  }
-  gbnds_dev_sf_helper(world)
+  # Query the same layer and filter before loading geometries into R.
+  query <- paste0(
+    'SELECT * FROM "',
+    gsub('"', '""', layer, fixed = TRUE),
+    '" WHERE shapeGroup IN (',
+    paste0("'", country, "'", collapse = ", "),
+    ")"
+  )
+  sf::read_sf(path, query = query)
 }

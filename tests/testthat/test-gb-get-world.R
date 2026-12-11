@@ -44,19 +44,6 @@ test_that("world downloads return NULL after a failed request", {
   expect_length(list.files(cache_dir, recursive = TRUE), 0L)
 })
 
-test_that("world downloads return NULL when no country matches", {
-  empty_world <- sf::st_sf(
-    shapeGroup = character(),
-    geometry = sf::st_sfc(crs = 4326)
-  )
-  local_mocked_bindings(
-    gb_hlp_cgaz_url = function(...) "https://example.com/world.gpkg",
-    gbnds_dev_gpkg_query = function(...) empty_world
-  )
-
-  expect_null(gb_get_world("Andorra"))
-})
-
 test_that("world downloads report a manifest HTTP error", {
   withr::local_options(httr2_mock = function(req) {
     httr2::response(status_code = 404L, url = req$url)
@@ -96,7 +83,7 @@ test_that("world downloads select one exact GeoPackage from the manifest", {
   expect_null(result)
 })
 
-test_that("world downloads filter a cached GeoPackage by country", {
+test_that("world boundaries filter a cached GeoPackage offline", {
   cache_dir <- local_test_cache("geobounds-test-world-gpkg-")
   dir.create(file.path(cache_dir, "CGAZ"))
   filename <- "geoBoundariesCGAZ_ADM0.gpkg"
@@ -106,9 +93,12 @@ test_that("world downloads filter a cached GeoPackage by country", {
     geometry = sf::st_sfc(polygon, polygon, polygon, crs = 4326)
   )
   sf::st_write(world, file.path(cache_dir, "CGAZ", filename), quiet = TRUE)
-  local_mocked_bindings(
-    gb_hlp_cgaz_url = function(...) paste0("https://example.com/", filename)
-  )
+  withr::local_options(httr2_mock = function(...) {
+    stop(
+      "Reading a cached GeoPackage must not contact the server.",
+      call. = FALSE
+    )
+  })
 
   expect_identical(
     gb_get_world(cache_dir = cache_dir)$shapeGroup,
@@ -119,4 +109,80 @@ test_that("world downloads filter a cached GeoPackage by country", {
     c("AND", "ESP")
   )
   expect_null(gb_get_world("France", cache_dir = cache_dir))
+})
+
+test_that("world boundaries remove an unreadable cached GeoPackage", {
+  cache_dir <- local_test_cache()
+  dir.create(file.path(cache_dir, "CGAZ"))
+  filename <- "geoBoundariesCGAZ_ADM0.gpkg"
+  path <- file.path(cache_dir, "CGAZ", filename)
+  writeLines("not a GeoPackage", path)
+  boundary <- sf::st_sf(
+    shapeGroup = "AND",
+    geometry = sf::st_sfc(sf::st_point(c(0, 0)), crs = 4326)
+  )
+  fixture <- withr::local_tempfile(fileext = ".gpkg")
+  sf::st_write(boundary, fixture, quiet = TRUE)
+  local_mocked_bindings(
+    gb_hlp_cgaz_url = function(...) paste0("https://example.com/", filename),
+    gb_hlp_download_to_path = function(request, path) {
+      file.copy(fixture, path)
+      httr2::response(status_code = 200L, url = request$url)
+    }
+  )
+
+  expect_error(
+    gb_get_world("Andorra", cache_dir = cache_dir),
+    "was removed",
+    class = "rlang_error"
+  )
+  expect_false(file.exists(path))
+  expect_identical(
+    gb_get_world("Andorra", cache_dir = cache_dir)$shapeGroup,
+    "AND"
+  )
+  expect_identical(list.files(dirname(path)), filename)
+})
+
+test_that("world refreshes replace the cache only with a readable GeoPackage", {
+  cache_dir <- local_test_cache()
+  cgaz_dir <- file.path(cache_dir, "CGAZ")
+  dir.create(cgaz_dir)
+  filename <- "geoBoundariesCGAZ_ADM0.gpkg"
+  path <- file.path(cgaz_dir, filename)
+  boundary <- sf::st_sf(
+    shapeGroup = "AND",
+    geometry = sf::st_sfc(sf::st_point(c(0, 0)), crs = 4326)
+  )
+  sf::st_write(boundary, path, quiet = TRUE)
+  checksum <- tools::md5sum(path)
+  local_mocked_bindings(
+    gb_hlp_cgaz_url = function(...) paste0("https://example.com/", filename),
+    gb_hlp_download_to_path = function(request, path) {
+      writeLines("not a GeoPackage", path)
+      httr2::response(status_code = 200L, url = request$url)
+    }
+  )
+
+  expect_error(
+    gb_get_world(overwrite = TRUE, cache_dir = cache_dir),
+    "was removed",
+    class = "rlang_error"
+  )
+  expect_identical(tools::md5sum(path), checksum)
+
+  local_mocked_bindings(
+    gb_hlp_download_to_path = function(request, path) {
+      boundary$shapeGroup <- "ESP"
+      sf::st_write(boundary, path, quiet = TRUE)
+      httr2::response(status_code = 200L, url = request$url)
+    }
+  )
+  refreshed <- gb_get_world(overwrite = TRUE, cache_dir = cache_dir)
+  expect_identical(refreshed$shapeGroup, "ESP")
+  expect_identical(sf::read_sf(path)$shapeGroup, "ESP")
+  expect_identical(
+    list.files(cgaz_dir, all.files = TRUE, no.. = TRUE),
+    filename
+  )
 })

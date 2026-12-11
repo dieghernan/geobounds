@@ -160,11 +160,8 @@ gb_get <- function(
   } else {
     urls <- gb_hlp_unique_values(meta_df$gpkgDownloadURL)
     res_sf <- lapply(urls, function(url) {
-      file <- gb_hlp_download_file(url, source, quiet, overwrite, cache_dir)
-      if (is.null(file)) {
-        return(NULL)
-      }
-      gbnds_dev_sf_helper(sf::read_sf(file))
+      path <- gb_hlp_boundary_path(basename(url), source, cache_dir)
+      gb_hlp_read_boundary(path, url, quiet, overwrite, gb_hlp_read_gpkg)
     })
   }
 
@@ -222,11 +219,17 @@ gbnds_dev_shp_query <- function(
   cache_dir,
   simplified = FALSE
 ) {
-  file_local <- gb_hlp_download_file(url, subdir, quiet, overwrite, cache_dir)
-  if (is.null(file_local)) {
-    return(NULL)
-  }
+  path <- gb_hlp_boundary_path(basename(url), subdir, cache_dir)
+  gb_hlp_read_boundary(
+    path,
+    url,
+    quiet,
+    overwrite,
+    \(file) gb_hlp_read_shapefile(file, simplified)
+  )
+}
 
+gb_hlp_read_shapefile <- function(file_local, simplified) {
   # Select the requested shapefile from the archive.
   shp_zip <- gb_hlp_list_archive(file_local)
   shp_end <- gb_hlp_select_shapefile(shp_zip$Name, simplified = simplified)
@@ -242,43 +245,88 @@ gbnds_dev_shp_query <- function(
   gbnds_dev_sf_helper(sf::read_sf(shp_read))
 }
 
-gb_hlp_download_file <- function(url, subdir, quiet, overwrite, cache_dir) {
-  filename <- basename(url)
-  # Prepare the cache directory.
-  path <- gb_hlp_cachedir(cache_dir)
-  path <- gb_hlp_cachedir(file.path(path, subdir))
+gb_hlp_read_gpkg <- function(path, country = NULL) {
+  data <- tryCatch(
+    if (is.null(country)) {
+      sf::read_sf(path)
+    } else {
+      gb_hlp_read_cgaz(path, country)
+    },
+    error = \(cnd) gb_hlp_abort_invalid_boundary(path, "GeoPackage", cnd)
+  )
+  gbnds_dev_sf_helper(data)
+}
 
-  # Create the destination path.
-  file_local <- file.path(path, filename)
-  file_local <- gsub("//", "/", file_local, fixed = TRUE)
+gb_hlp_boundary_path <- function(filename, subdir, cache_dir) {
+  file.path(gb_hlp_cachedir(cache_dir), subdir, filename)
+}
 
-  fileoncache <- file.exists(file_local)
-
-  # Reuse cached files when available.
-  if (isFALSE(overwrite) && fileoncache) {
+gb_hlp_read_boundary <- function(path, url, quiet, overwrite, read_file) {
+  if (!overwrite && file.exists(path)) {
     if (!quiet) {
-      cli::cli_alert_success("Using cached file {.file {file_local}}.")
+      cli::cli_alert_success("Using cached file {.file {path}}.")
     }
-  } else {
-    # Download the boundary file.
-    if (!quiet) {
-      cli::cli_alert_info("Downloading source archive from {.url {url}}.")
-      cli::cli_alert_info("Cache directory is {.path {path}}.")
-    }
-
-    q <- gb_hlp_request(url, quiet = quiet)
-    get <- httr2::req_perform(q, path = file_local) # nolint
-
-    # Report download errors and return `NULL`.
-    if (httr2::resp_is_error(get)) {
-      unlink(file_local, force = TRUE)
-      gb_hlp_alert_http_error(url, get)
-
-      return(NULL)
-    }
+    return(read_file(path))
   }
 
-  file_local
+  # Resolve the source URL only when a download is needed.
+  if (is.null(url)) {
+    return(NULL)
+  }
+
+  cache_dir <- gb_hlp_cachedir(dirname(path))
+  if (!quiet) {
+    cli::cli_alert_info("Downloading source archive from {.url {url}}.")
+    cli::cli_alert_info("Cache directory is {.path {cache_dir}}.")
+  }
+
+  # Read the complete download before replacing an existing cached file.
+  download_dir <- gb_hlp_cachedir(tempfile(".download-", tmpdir = cache_dir))
+  on.exit(unlink(download_dir, recursive = TRUE), add = TRUE)
+  download <- file.path(download_dir, basename(path))
+  response <- gb_hlp_download_to_path(gb_hlp_request(url, quiet), download)
+  if (httr2::resp_is_error(response)) {
+    gb_hlp_alert_http_error(url, response)
+    return(NULL)
+  }
+
+  boundary <- read_file(download)
+  if (!suppressWarnings(file.rename(download, path))) {
+    cli::cli_abort("Could not save the boundary file to {.file {path}}.")
+  }
+  boundary
+}
+
+gb_hlp_download_to_path <- function(request, path) {
+  httr2::req_perform(request, path = path)
+}
+
+gb_hlp_abort_invalid_boundary <- function(
+  path,
+  type,
+  cnd = NULL,
+  call = parent.frame()
+) {
+  status <- gb_hlp_unlink(path, recursive = FALSE, force = TRUE)
+  if (!identical(status, 0L) || file.exists(path)) {
+    cli::cli_abort(
+      c(
+        "Invalid {type} {.file {path}} could not be removed.",
+        "i" = "Delete the file manually before retrying the request."
+      ),
+      call = call,
+      parent = cnd
+    )
+  }
+
+  cli::cli_abort(
+    c(
+      "Invalid {type} {.file {path}} was removed.",
+      "i" = "Retry the request to download a fresh copy."
+    ),
+    call = call,
+    parent = cnd
+  )
 }
 
 #' List a boundary archive or remove it when invalid
@@ -291,27 +339,8 @@ gb_hlp_download_file <- function(url, subdir, quiet, overwrite, cache_dir) {
 #'
 #' @noRd
 gb_hlp_list_archive <- function(path, call = parent.frame()) {
-  invalid_archive <- function(cnd = NULL) {
-    status <- gb_hlp_unlink(path, recursive = FALSE, force = TRUE)
-    if (!identical(status, 0L) || file.exists(path)) {
-      cli::cli_abort(
-        c(
-          "Invalid boundary archive {.file {path}} could not be removed.",
-          "i" = "Delete the file manually before retrying the request."
-        ),
-        call = call,
-        parent = cnd
-      )
-    }
-
-    cli::cli_abort(
-      c(
-        "Boundary archive {.file {path}} is invalid and was removed.",
-        "i" = "Retry the request to download a fresh copy."
-      ),
-      call = call,
-      parent = cnd
-    )
+  invalid_archive <- \(cnd = NULL) {
+    gb_hlp_abort_invalid_boundary(path, "boundary archive", cnd, call)
   }
 
   archive <- tryCatch(
