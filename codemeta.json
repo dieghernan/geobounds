@@ -32,6 +32,12 @@
   ],
   "contributor": [
     {
+      "@type": "Person",
+      "givenName": "Claudio",
+      "familyName": "Fronterre",
+      "@id": "https://orcid.org/0000-0001-6723-9727"
+    },
+    {
       "@type": "Organization",
       "name": "William & Mary geoLab"
     }
@@ -222,7 +228,7 @@
     "SystemRequirements": null
   },
   "keywords": ["administrative-boundaries", "api", "geoboundaries", "r", "r-package", "spatial-data", "cran", "cran-r"],
-  "fileSize": "467.397KB",
+  "fileSize": "472.203KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",

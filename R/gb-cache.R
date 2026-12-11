@@ -6,19 +6,19 @@
 #'
 #' @details
 #' By default, when no `cache_dir` is set, \CRANpkg{geobounds} uses a directory
-#' inside [base::tempdir()]. Cached archives in this directory are removed when
+#' inside [base::tempdir()]. Cached files in this directory are removed when
 #' the \R session ends. To reuse a cache directory across \R sessions, use
 #' `gb_set_cache_dir(cache_dir = "a/path/here", install = TRUE)`. This saves the
 #' directory in the user configuration path returned by
 #' [tools::R_user_dir()].
 #'
-#' Cached archives are reused without checking for upstream changes. See
+#' Cached files are reused without checking for upstream changes. See
 #' `vignette("metadata", package = "geobounds")` for cache limitations
 #' and provenance.
 #'
 #' @inheritParams gb_get quiet
 #' @param cache_dir A path to a cache directory. If `NULL`, the function stores
-#'   cached archives in a temporary directory. See [base::tempdir()].
+#'   cached files in a temporary directory. See [base::tempdir()].
 #' @param install A logical value. If `TRUE`, save the cache directory for use
 #'   in future sessions. Defaults to `FALSE`. If `cache_dir` is `NULL`, this
 #'   parameter is set to `FALSE` automatically.
@@ -41,7 +41,7 @@
 #'
 #' @seealso
 #' [gb_get()] and [gb_get_world()] use the configured cache directory for
-#' downloaded boundary archives.
+#' downloaded boundary files.
 #' [tools::R_user_dir()] identifies standard locations for user-specific files.
 #'
 #' @family cache
@@ -185,7 +185,7 @@ gb_detect_cache_dir <- function(x = NULL) {
 #' Clear the \CRANpkg{geobounds} cache directory
 #'
 #' @description
-#' **Use this function with caution**. It clears cached archives and
+#' **Use this function with caution**. It clears cached files and
 #' configuration by deleting the \CRANpkg{geobounds} configuration directory
 #' returned by [tools::R_user_dir()], deleting the active cache directory and
 #' clearing the `GEOBOUNDS_CACHE_DIR` environment variable. See

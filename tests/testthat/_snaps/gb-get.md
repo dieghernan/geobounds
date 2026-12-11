@@ -13,6 +13,6 @@
     Message
       ! UN SALB boundaries are restricted to non-commercial use.
       i Review the terms at
-        <https://salb.un.org/sites/default/files/wysiwyg_uploads/docs_uploads/TermsOfUseSALB2021.pdf>
+        <https://www.un.org/geospatial/sites/default/files/wysiwyg_uploads/docs_uploads/SALB_DataSpecifications.pdf#page=33>
         before reusing the boundaries.
 

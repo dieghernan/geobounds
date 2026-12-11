@@ -27,6 +27,15 @@ test_that("world downloads reject non-scalar options", {
   )
 })
 
+test_that("world downloads reject a missing ADM selector", {
+  expect_error(
+    gb_get_world(adm_lvl = NULL),
+    "Supply a single `adm_lvl` value.",
+    fixed = TRUE,
+    class = "rlang_error"
+  )
+})
+
 test_that("world downloads return NULL after a failed request", {
   cache_dir <- local_test_cache()
   url <- "https://example.com/world.gpkg"
@@ -45,18 +54,20 @@ test_that("world downloads return NULL after a failed request", {
 })
 
 test_that("world downloads report a manifest HTTP error", {
+  cache_dir <- local_test_cache()
   withr::local_options(httr2_mock = function(req) {
     httr2::response(status_code = 404L, url = req$url)
   })
 
   expect_message(
-    result <- gb_get_world(),
+    result <- gb_get_world(cache_dir = cache_dir),
     "404"
   )
   expect_null(result)
 })
 
 test_that("world downloads select one exact GeoPackage from the manifest", {
+  cache_dir <- local_test_cache()
   url <- "https://example.com/CGAZ/geoBoundariesCGAZ_ADM1.gpkg"
   records <- list(
     list(path = "CGAZ/geoBoundariesCGAZ_ADM1.gpkg", url = url),
@@ -75,11 +86,17 @@ test_that("world downloads select one exact GeoPackage from the manifest", {
   })
 
   expect_identical(gb_hlp_cgaz_url("ADM1", TRUE), url)
-  expect_message(result <- gb_get_world(adm_lvl = "ADM2"), "found 0")
+  expect_message(
+    result <- gb_get_world(adm_lvl = "ADM2", cache_dir = cache_dir),
+    "found 0"
+  )
   expect_null(result)
 
   records[[2]]$url <- sub("example.com", "example.org", url, fixed = TRUE)
-  expect_message(result <- gb_get_world(adm_lvl = "ADM1"), "found 2")
+  expect_message(
+    result <- gb_get_world(adm_lvl = "ADM1", cache_dir = cache_dir),
+    "found 2"
+  )
   expect_null(result)
 })
 

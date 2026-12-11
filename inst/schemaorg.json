@@ -7,10 +7,18 @@
         "id": "https://orcid.org/0000-0001-8457-4658"
       },
       "codeRepository": "https://github.com/dieghernan/geobounds",
-      "contributor": {
-        "type": "Organization",
-        "name": "William & Mary geoLab"
-      },
+      "contributor": [
+        {
+          "id": "https://orcid.org/0000-0001-6723-9727",
+          "type": "Person",
+          "familyName": "Fronterre",
+          "givenName": "Claudio"
+        },
+        {
+          "type": "Organization",
+          "name": "William & Mary geoLab"
+        }
+      ],
       "copyrightHolder": {
         "id": "https://orcid.org/0000-0001-8457-4658",
         "type": "Person",

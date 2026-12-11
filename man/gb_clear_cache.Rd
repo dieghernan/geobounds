@@ -21,7 +21,7 @@ directory and all its contents.}
 side effects.
 }
 \description{
-\strong{Use this function with caution}. It clears cached archives and
+\strong{Use this function with caution}. It clears cached files and
 configuration by deleting the \CRANpkg{geobounds} configuration directory
 returned by \code{\link[tools:R_user_dir]{tools::R_user_dir()}}, deleting the active cache directory and
 clearing the \code{GEOBOUNDS_CACHE_DIR} environment variable. See

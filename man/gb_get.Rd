@@ -20,11 +20,11 @@ gb_get(
 }
 \arguments{
 \item{country}{A character vector of country names or ISO 3166-1 alpha-3
-country codes. Use \code{"all"} to return boundaries for all countries. See
+country codes. Use \code{"all"} to include all countries. See
 also \code{\link[countrycode:countrycode]{countrycode::countrycode()}} from \CRANpkg{countrycode}.}
 
 \item{adm_lvl}{ADM level. Accepted values are \code{"all"} (all available
-boundaries) or the ADM level (\code{"adm0"} is the country boundary,
+levels) or the ADM level (\code{"adm0"} is the country boundary,
 \code{"adm1"} is the first level of subnational boundaries, \code{"adm2"} is the
 second level and so on). Uppercase versions (\code{"ADM1"}) and level numbers
 (\code{0}, \code{1}, \code{2}, \code{3}, \code{4}, \code{5}) are also accepted, including numbers
@@ -36,11 +36,11 @@ from the \code{"gbOpen"} ZIP archive. Simplification is available for
 \code{"gbOpen"} only.}
 
 \item{release_type}{A character string, one of \code{"gbOpen"} (the default),
-\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. The four
-standardized products are downloaded as GeoPackages. The retired
-\code{"gbHumanitarian"} and \code{"gbAuthoritative"} routes have archived data.
-For current data from the same providers, see \code{"gbOCHA"} and \code{"gbSALB"},
-respectively. Check each layer's license before use.}
+\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. Use
+\code{"gbOCHA"} or \code{"gbSALB"} for current data from the providers of the
+retired \code{"gbHumanitarian"} and \code{"gbAuthoritative"} products, respectively.
+For earlier datasets, see the provider's
+\href{https://www.geoboundaries.org/api#archive}{release archive}.}
 
 \item{quiet}{A logical value. If \code{TRUE}, suppress informational messages.}
 
@@ -53,8 +53,8 @@ directory, or a temporary directory when none is configured. See
 }
 \value{
 An \link[sf:st_sf]{sf} object from \CRANpkg{sf} containing the requested
-boundaries. Returns \code{\link[base:NULL]{NULL}} if no boundaries match the request
-or the downloads return no geometries.
+boundaries. Returns \code{\link[base:NULL]{NULL}} if no matching features are
+returned. Some products can include features with empty geometries.
 }
 \description{
 Returns individual country boundaries as represented by the selected
@@ -79,6 +79,14 @@ This function uses current API metadata and reuses cached files without
 checking for upstream changes. Historical versions cannot be selected. See
 \code{vignette("metadata", package = "geobounds")} for cache limitations
 and provenance.
+
+The \code{"gbOpen"} product is read from ZIP shapefile bundles. The other
+supported products are read from their standardized GeoPackages.
+
+For \code{"gbSALB"}, the terms restrict use to non-commercial purposes and
+require contributor consent to change geometry or source content. See the
+\href{https://www.geoboundaries.org/api#salb}{SALB terms and citation guidance}.
+Credit the United Nations and the national contributor.
 }
 \examples{
 \dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true") || interactive()) withAutoprint(\{ # examplesIf}

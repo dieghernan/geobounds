@@ -159,8 +159,10 @@ See the [official attribution guidance](https://www.geoboundaries.org/#usage)
 and the [product-specific terms](https://www.geoboundaries.org/api#product-details)
 for citation and use requirements. For **gbOCHA**, check the original HDX
 record and `sourceTerms`. For **gbSALB**, credit the United Nations and the
-national contributor. The SALB terms restrict use to non-commercial purposes
-and require contributor consent for changes to geometry or source content.
+national contributor. The
+[UN SALB terms](https://www.un.org/geospatial/sites/default/files/wysiwyg_uploads/docs_uploads/SALB_DataSpecifications.pdf#page=33)
+restrict use to non-commercial purposes and require contributor consent for
+changes to geometry or source content.
 
 ## Choose a download format
 
@@ -168,8 +170,9 @@ The metadata provide several links for the same layer:
 
 | Field | Content |
 |----------------------------------------|----------------------------------------|
-| `staticDownloadLink` | ZIP archive containing boundary files and supporting information. |
+| `staticDownloadLink` | ZIP with boundary files and supporting information, including the standardized bundle for standardized products. |
 | `gpkgDownloadURL` | GeoPackage geometry for the four standardized products. |
+| `sourceDownloadURL` | Original or upstream source artifact, where available. Its format varies by product. |
 | `gjDownloadURL` | GeoJSON geometry. |
 | `tjDownloadURL` | TopoJSON geometry. |
 | `simplifiedGeometryGeoJSON` | Simplified GeoJSON geometry. |
@@ -179,6 +182,9 @@ For **gbOpen**, `gb_get()` reads a shapefile from the ZIP archive.
 `simplified = TRUE` selects the simplified shapefile in that archive and
 downloads the same ZIP. The four standardized products are read from
 `gpkgDownloadURL` and provide full-resolution boundaries.
+
+For standardized products, `schemaURL` and `fieldDictionaryURL` describe the
+exported fields and how attributes from the source were retained or renamed.
 
 ## Interpret layer statistics
 
@@ -227,29 +233,37 @@ The layer metadata repeat for each unit in that layer. Joining several ADM
 levels by country alone can multiply rows, so include the level in the join key.
 Check key uniqueness and unmatched rows in your own workflow.
 
-CGAZ is a separate global composite product. Inspect its attributes and
-identifiers independently, rather than assuming that feature identifiers or
-names match individual country layers. Where present, `shapeGroup` and
-`shapeType` can support joins with country-level metadata, but those joins
-attach contextual information rather than establish CGAZ provenance. The package
-removes the `id` column from CGAZ output when present.
+Some builds include parent identifiers such as `ADM0_ID` and `ADM1_ID`. Where
+present, join those identifiers to `shapeID` in the corresponding parent layer
+for the same product and release. See the [API hierarchy
+documentation](https://www.geoboundaries.org/api#hierarchy) for availability
+and how parents are assigned.
+
+CGAZ is a separate global composite product. Check its attributes for the
+release you are using. Where present, `shapeGroup` and `shapeType` can support
+joins with country-level metadata for context. Use the CGAZ manifest to
+document the provenance of the composite. The package removes the `id` column
+from CGAZ output when present.
 
 ## Preserve data provenance
 
-`gb_get_metadata()` queries `/api/current`. `gb_get()` uses the boundary files
-linked by those metadata and `gb_get_world()` finds CGAZ GeoPackages in the
-current file manifest. In the [release catalog](https://www.geoboundaries.org/api#archive),
-`current` and `nightly` can change. Choose a numbered archive when the provider
-offers one. Standardized product snapshots may expire.
+`gb_get_metadata()` queries `/api/current`. `gb_get()` uses the file URLs in
+those metadata. `gb_get_world()` consults the current file manifest when it
+needs to download a CGAZ GeoPackage. A valid cached copy can be read offline
+with `overwrite = FALSE`.
 
-The cache reuses downloaded files by file name without validating their source URL,
-commit or `boundaryID`. Current metadata can therefore describe a different
-version from cached geometry. `overwrite = TRUE` requests a fresh download, but
-does not pin future requests to that version.
+The cache reuses files by name. Current metadata can therefore describe a
+different version from cached geometry. `overwrite = TRUE` requests a fresh
+download. For historical data, select a numbered release directly in the
+[provider's release catalog](https://www.geoboundaries.org/api#archive).
+Standardized product snapshots may expire.
 
-For reproducible work, retain the exact downloaded files, their matching
-metadata and download URLs. Record the retrieval date and the source commit when
-available. Saving metadata alone does not preserve the geometries:
+For reproducible work, save the exact download with its matching metadata,
+URL and retrieval date. Record the release or snapshot identifier when
+available. Use the checksum for the exact downloaded file when the provider
+publishes one, as in the
+[CGAZ manifest](https://www.geoboundaries.org/data/current/files.json).
+For this example, keep the ZIP alongside the saved metadata and URL.
 
 ```{r}
 #| eval: false
@@ -282,6 +296,10 @@ resources](https://www.geoboundaries.org/api).
   on the product.
 - `validity`: Product-specific reference period or source snapshot information.
 - `releasedAt`: The publication timestamp where the product provides it.
+- `productReleaseId` and `snapshotId`: Identifiers for the product release and
+  snapshot, where available.
+- `sourceSHA256`: The checksum for the upstream source artifact, where
+  available.
 - `buildDate`: The date the source boundary was most recently standardized and
   built into a **geoBoundaries** release.
 - `Continent`: The continent the country is associated with.
@@ -311,14 +329,18 @@ resources](https://www.geoboundaries.org/api).
   measured in square kilometers and based on an EASE-GRID 2 projection.
 - `maxAreaSqKM`: The maximum area of an administrative unit in the layer,
   measured in square kilometers and based on an EASE-GRID 2 projection.
-- `staticDownloadLink`: The static download link for the aggregate ZIP file
-  containing all boundary information.
+- `staticDownloadLink`: The ZIP with boundary files and supporting
+  information. For standardized products, this is the standardized bundle.
+- `sourceDownloadURL`: The original or upstream source artifact, where
+  available. For example, a **gbOSM** record can link to Parquet.
 - `gpkgDownloadURL`: The direct link to the standardized GeoPackage.
 - `gjDownloadURL`: The direct link to the GeoJSON.
 - `artifacts`: A list of published files, with roles, URLs and checksums where
   available.
 - `standardizedFields`: The shared field names in standardized exports. Source
   attributes follow these fields, and the field dictionary records any renames.
+- `schemaURL` and `fieldDictionaryURL`: Links describing the exported schema
+  and its fields, where available.
 - `tjDownloadURL`: The static download link for the TopoJSON.
 - `imagePreview`: The static download link for an automatically rendered PNG
   image of the layer.

@@ -17,6 +17,9 @@
 #' `sourceDataUpdateDate` to [POSIXlt][base::DateTimeClasses] in GMT and
 #' `buildDate` to [Date][base::Dates] when present. Scalar `"nan"` values
 #' become `NA`. Nested metadata such as `artifacts` is kept in list columns.
+#' If some requests return HTTP errors, the result includes records from
+#' successful requests. If no records are returned, the result is an empty
+#' tibble with no columns.
 #'
 #' @inherit gb_get source
 #' @inherit geobounds-package references

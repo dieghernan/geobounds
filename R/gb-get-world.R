@@ -8,25 +8,28 @@
 #' [CGAZ download page](https://www.geoboundaries.org/globalDownloads).
 #'
 #' @details
-#' CGAZ uses extensive simplification and standardizes disputed areas. See
+#' CGAZ uses extensive simplification and follows U.S. Department of State
+#' definitions for disputed areas. It is published with formal releases of
+#' **geoBoundaries**. Downloads use the current file manifest. Cached
+#' GeoPackages can be read offline unless `overwrite = TRUE`. See
 #' `vignette("geobounds", package = "geobounds")` for product differences.
-#' GeoPackages come from the current **geoBoundaries** file manifest. Cached
-#' GeoPackages can be read offline unless `overwrite = TRUE`.
 #' See `vignette("metadata", package = "geobounds")` for provenance.
 #'
 #' @inheritParams gb_get quiet cache_dir
 #' @param overwrite A logical value. If `TRUE`, force a fresh download of the
 #'   GeoPackage.
 #' @param country A character vector of country names or ISO 3166-1 alpha-3
-#'   codes. Use `"all"` to return all countries. The complete GeoPackage is
-#'   downloaded, and country selection is applied when reading the layer.
+#'   codes. Use `"all"` to return all countries. Any download transfers the
+#'   complete GeoPackage. Country selection is applied when reading the layer.
 #' @param adm_lvl ADM level. Accepted values are levels 0, 1 and 2 (`"adm0"` is
 #'   the country boundary, `"adm1"` is the first level of subnational
 #'   boundaries and `"adm2"` is the second level). Uppercase versions
 #'   (`"ADM1"`) and level numbers (`0`, `1`, `2`) are also accepted, including
 #'   numbers supplied as text (for example, `"1"`).
 #'
-#' @inherit gb_get return
+#' @returns
+#' An [sf][sf::st_sf] object from \CRANpkg{sf} containing the requested
+#' boundaries, or [`NULL`][base::NULL] if no matching features are returned.
 #'
 #' @source
 #' - **geoBoundaries** global downloads:

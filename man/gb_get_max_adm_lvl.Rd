@@ -15,15 +15,15 @@ gb_get_max_adm_lvl(
 }
 \arguments{
 \item{country}{A character vector of country names or ISO 3166-1 alpha-3
-country codes. Use \code{"all"} to return boundaries for all countries. See
+country codes. Use \code{"all"} to include all countries. See
 also \code{\link[countrycode:countrycode]{countrycode::countrycode()}} from \CRANpkg{countrycode}.}
 
 \item{release_type}{A character string, one of \code{"gbOpen"} (the default),
-\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. The four
-standardized products are downloaded as GeoPackages. The retired
-\code{"gbHumanitarian"} and \code{"gbAuthoritative"} routes have archived data.
-For current data from the same providers, see \code{"gbOCHA"} and \code{"gbSALB"},
-respectively. Check each layer's license before use.}
+\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. Use
+\code{"gbOCHA"} or \code{"gbSALB"} for current data from the providers of the
+retired \code{"gbHumanitarian"} and \code{"gbAuthoritative"} products, respectively.
+For earlier datasets, see the provider's
+\href{https://www.geoboundaries.org/api#archive}{release archive}.}
 }
 \value{
 A \link[tibble:tbl_df]{tibble} from \CRANpkg{tibble} with one row per matching

@@ -1,6 +1,7 @@
 # geobounds (development version)
 
 - Minimum required **R** version is now 4.2.0.
+- Empty ADM and zero-length product selectors now report which argument needs a value.
 - `gb_get()` and the `gb_get_adm*()` wrappers now read the boundary archives that **geoBoundaries** has built since November 2026, which hold each shapefile in a nested ZIP archive instead of at the top level (#20).
 - `gb_get()` and its ADM wrappers now download GeoPackages for `gbOCHA`, `gbSALB`, `gbOSM` and `gbNaturalEarth`. The retired `gbHumanitarian` and `gbAuthoritative` values provide migration guidance (#22).
 - `gb_get()` and its ADM wrappers preserve cached files when a refresh fails and retain UTF-8 field names across locales.

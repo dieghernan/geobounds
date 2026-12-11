@@ -82,7 +82,7 @@ test_that("boundary downloads report download and cache messages", {
 
   expect_message(
     first <- gbnds_dev_shp_query(url, "gbOpen", FALSE, FALSE, cache_dir),
-    "Downloading source archive"
+    "Downloading boundary file"
   )
   local_mocked_bindings(
     gb_hlp_download_to_path = function(...) {

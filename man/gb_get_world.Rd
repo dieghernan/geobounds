@@ -24,8 +24,8 @@ gb_get_world(
 }
 \arguments{
 \item{country}{A character vector of country names or ISO 3166-1 alpha-3
-codes. Use \code{"all"} to return all countries. The complete GeoPackage is
-downloaded, and country selection is applied when reading the layer.}
+codes. Use \code{"all"} to return all countries. Any download transfers the
+complete GeoPackage. Country selection is applied when reading the layer.}
 
 \item{adm_lvl}{ADM level. Accepted values are levels 0, 1 and 2 (\code{"adm0"} is
 the country boundary, \code{"adm1"} is the first level of subnational
@@ -44,8 +44,7 @@ directory, or a temporary directory when none is configured. See
 }
 \value{
 An \link[sf:st_sf]{sf} object from \CRANpkg{sf} containing the requested
-boundaries. Returns \code{\link[base:NULL]{NULL}} if no boundaries match the request
-or the downloads return no geometries.
+boundaries, or \code{\link[base:NULL]{NULL}} if no matching features are returned.
 }
 \description{
 Returns global composite boundaries for the requested ADM level. Boundaries
@@ -55,10 +54,11 @@ Acknowledge \strong{geoBoundaries} and follow the attribution guidance on the
 \href{https://www.geoboundaries.org/globalDownloads}{CGAZ download page}.
 }
 \details{
-CGAZ uses extensive simplification and standardizes disputed areas. See
+CGAZ uses extensive simplification and follows U.S. Department of State
+definitions for disputed areas. It is published with formal releases of
+\strong{geoBoundaries}. Downloads use the current file manifest. Cached
+GeoPackages can be read offline unless \code{overwrite = TRUE}. See
 \code{vignette("geobounds", package = "geobounds")} for product differences.
-GeoPackages come from the current \strong{geoBoundaries} file manifest. Cached
-GeoPackages can be read offline unless \code{overwrite = TRUE}.
 See \code{vignette("metadata", package = "geobounds")} for provenance.
 }
 \examples{

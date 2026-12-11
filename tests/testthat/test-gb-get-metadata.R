@@ -120,3 +120,18 @@ test_that("retired product names offer migration guidance before requesting", {
     class = "rlang_error"
   )
 })
+
+test_that("metadata rejects empty level and product selectors", {
+  expect_error(
+    gb_get_metadata(adm_lvl = character(), release_type = "gbOSM"),
+    "Supply a single `adm_lvl` value.",
+    fixed = TRUE,
+    class = "rlang_error"
+  )
+  expect_error(
+    gb_get_metadata(release_type = character()),
+    "Supply a single `release_type` value.",
+    fixed = TRUE,
+    class = "rlang_error"
+  )
+})

@@ -14,7 +14,7 @@ gb_set_cache_dir(
 }
 \arguments{
 \item{cache_dir}{A path to a cache directory. If \code{NULL}, the function stores
-cached archives in a temporary directory. See \code{\link[base:tempdir]{base::tempdir()}}.}
+cached files in a temporary directory. See \code{\link[base:tempdir]{base::tempdir()}}.}
 
 \item{overwrite}{A logical value. If \code{TRUE}, replace a cache directory
 already saved in the configuration file.}
@@ -35,13 +35,13 @@ Use \code{\link[=gb_detect_cache_dir]{gb_detect_cache_dir()}} to find the active
 }
 \details{
 By default, when no \code{cache_dir} is set, \CRANpkg{geobounds} uses a directory
-inside \code{\link[base:tempdir]{base::tempdir()}}. Cached archives in this directory are removed when
+inside \code{\link[base:tempdir]{base::tempdir()}}. Cached files in this directory are removed when
 the \R session ends. To reuse a cache directory across \R sessions, use
 \code{gb_set_cache_dir(cache_dir = "a/path/here", install = TRUE)}. This saves the
 directory in the user configuration path returned by
 \code{\link[tools:R_user_dir]{tools::R_user_dir()}}.
 
-Cached archives are reused without checking for upstream changes. See
+Cached files are reused without checking for upstream changes. See
 \code{vignette("metadata", package = "geobounds")} for cache limitations
 and provenance.
 }
@@ -80,7 +80,7 @@ gb_detect_cache_dir()
 }
 \seealso{
 \code{\link[=gb_get]{gb_get()}} and \code{\link[=gb_get_world]{gb_get_world()}} use the configured cache directory for
-downloaded boundary archives.
+downloaded boundary files.
 \code{\link[tools:R_user_dir]{tools::R_user_dir()}} identifies standard locations for user-specific files.
 
 Cache management functions:

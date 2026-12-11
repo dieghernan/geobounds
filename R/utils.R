@@ -16,6 +16,9 @@ assert_adm_lvl <- function(
   call = parent.frame(),
   allow_osm = FALSE
 ) {
+  if (length(adm_lvl) == 0L) {
+    cli::cli_abort("Supply a single {.arg adm_lvl} value.", call = call)
+  }
   if (length(adm_lvl) > 1) {
     cli::cli_abort(
       "Use a single {.arg adm_lvl} value. You supplied {.val {adm_lvl}}.",
@@ -378,6 +381,10 @@ match_arg_pretty <- function(arg, choices, call = parent.frame()) {
 
   arg <- as.character(arg)
 
+  if (length(arg) == 0L) {
+    cli::cli_abort("Supply a single {.arg {arg_name}} value.", call = call)
+  }
+
   if (identical(arg, choices)) {
     return(arg[1])
   }
@@ -485,7 +492,6 @@ gb_abort_if_not <- function(
 
   invisible(NULL)
 }
-
 
 gb_hlp_release_type <- function(release_type, call = parent.frame()) {
   choices <- c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")

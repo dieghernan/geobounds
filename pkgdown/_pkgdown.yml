@@ -65,7 +65,7 @@ reference:
   - has_concept("metadata")
 - title: Manage the cache
   desc: >
-    Configure, locate or clear the archive cache.
+    Configure, locate or clear the cache for downloaded boundary files.
     See [Boundary metadata](../articles/metadata.html) for cache limitations
     and reproducible workflows.
 - contents:
@@ -88,7 +88,7 @@ articles:
   navbar: Metadata
   desc: >
     Interpret metadata fields and check availability, licensing and provenance.
-    Learn how cached archives affect reproducible workflows.
+    Learn how cached files affect reproducible workflows.
   contents:
   - metadata
 - title: Explore release coverage
