@@ -36,7 +36,7 @@ meta |>
 #> $ boundaryName      <chr> "Sri Lanka"
 #> $ boundaryISO       <chr> "LKA"
 #> $ boundaryType      <chr> "ADM1"
-#> $ boundaryCanonical <chr> "Unknown"
+#> $ boundaryCanonical <chr> ""
 #> $ admUnitCount      <dbl> 9
 ```
 
@@ -58,7 +58,7 @@ levels |>
 #> Columns: 4
 #> $ boundaryISO       <chr> "LKA", "LKA", "LKA", "LKA", "LKA"
 #> $ boundaryType      <chr> "ADM0", "ADM1", "ADM2", "ADM3", "ADM4"
-#> $ boundaryCanonical <chr> "Unknown", "Unknown", "Unknown", "Divisional Secreta…
+#> $ boundaryCanonical <chr> "gbOpen", "", "", "Divisional Secretariat", "Grama N…
 #> $ admUnitCount      <dbl> 1, 9, 25, 330, 14044
 
 gb_get_max_adm_lvl("Sri Lanka")
@@ -94,7 +94,7 @@ meta |>
 #> $ boundaryID        <chr> "LKA-ADM1-99731895"
 #> $ boundaryISO       <chr> "LKA"
 #> $ boundaryType      <chr> "ADM1"
-#> $ boundaryCanonical <chr> "Unknown"
+#> $ boundaryCanonical <chr> ""
 ```
 
 `boundaryISO` identifies the country with an ISO 3166-1 alpha-3 code.
@@ -122,7 +122,7 @@ meta |>
 #> Columns: 3
 #> $ boundaryYearRepresented <chr> "2017"
 #> $ sourceDataUpdateDate    <dttm> 2023-01-19 07:31:04
-#> $ buildDate               <date> 2023-12-12
+#> $ buildDate               <date> 2026-11-02
 ```
 
 `boundaryYearRepresented` is the year or range of years represented by
@@ -157,10 +157,10 @@ meta |>
 #> Rows: 1
 #> Columns: 5
 #> $ boundarySource    <chr> "OpenStreetMap, Wambacher"
-#> $ boundarySourceURL <chr> "wambachers-osm.website/boundaries/"
+#> $ boundarySourceURL <chr> "https://wambachers-osm.website/boundaries/"
 #> $ boundaryLicense   <chr> "Open Data Commons Open Database License 1.0"
 #> $ licenseDetail     <chr> "Open Data Commons Open Database License 1.0"
-#> $ licenseSource     <chr> "www.openstreetmap.org/copyright"
+#> $ licenseSource     <chr> "https://www.openstreetmap.org/copyright"
 ```
 
 `boundarySource` names the source providers and `boundarySourceURL`

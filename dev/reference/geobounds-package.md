@@ -48,5 +48,5 @@ Authors:
 
 Other contributors:
 
-- William & Mary geoLab ([ROR](https://ror.org/03hsf0573)) (for the
-  geoBoundaries project) \[data contributor\]
+- William & Mary geoLab (ROR: 03hsf0573, `https://ror.org/03hsf0573`)
+  (for the geoBoundaries project) \[data contributor\]

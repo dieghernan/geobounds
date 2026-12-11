@@ -136,7 +136,7 @@
 <span><span class="co">#&gt; $ boundaryName      &lt;chr&gt; "Sri Lanka"</span></span>
 <span><span class="co">#&gt; $ boundaryISO       &lt;chr&gt; "LKA"</span></span>
 <span><span class="co">#&gt; $ boundaryType      &lt;chr&gt; "ADM1"</span></span>
-<span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; "Unknown"</span></span>
+<span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; ""</span></span>
 <span><span class="co">#&gt; $ admUnitCount      &lt;dbl&gt; 9</span></span></code></pre></div>
 <p>Use <code>country = "all"</code> or <code>adm_lvl = "all"</code> to query all available countries or levels. Use <code>release_type</code> to query another product.</p>
 <p>These results are precomputed. Availability and metadata may change when you run the examples against the current API.</p>
@@ -151,7 +151,7 @@
 <span><span class="co">#&gt; Columns: 4</span></span>
 <span><span class="co">#&gt; $ boundaryISO       &lt;chr&gt; "LKA", "LKA", "LKA", "LKA", "LKA"</span></span>
 <span><span class="co">#&gt; $ boundaryType      &lt;chr&gt; "ADM0", "ADM1", "ADM2", "ADM3", "ADM4"</span></span>
-<span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; "Unknown", "Unknown", "Unknown", "Divisional Secreta…</span></span>
+<span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; "gbOpen", "", "", "Divisional Secretariat", "Grama N…</span></span>
 <span><span class="co">#&gt; $ admUnitCount      &lt;dbl&gt; 1, 9, 25, 330, 14044</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/gb_get_max_adm_lvl.html">gb_get_max_adm_lvl</a></span><span class="op">(</span><span class="st">"Sri Lanka"</span><span class="op">)</span></span>
@@ -172,7 +172,7 @@
 <span><span class="co">#&gt; $ boundaryID        &lt;chr&gt; "LKA-ADM1-99731895"</span></span>
 <span><span class="co">#&gt; $ boundaryISO       &lt;chr&gt; "LKA"</span></span>
 <span><span class="co">#&gt; $ boundaryType      &lt;chr&gt; "ADM1"</span></span>
-<span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; "Unknown"</span></span></code></pre></div>
+<span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; ""</span></span></code></pre></div>
 <p><code>boundaryISO</code> identifies the country with an ISO 3166-1 alpha-3 code. <code>boundaryType</code> identifies the layer level. For <strong>gbOSM</strong>, a native selector such as <code>OSM8</code> retains the source’s administrative level, whose meaning varies by country. <code>boundaryCanonical</code> gives the local designation when available. <code>boundaryID</code> identifies the layer within the product. Its format varies by product and the ID can change with the underlying data.</p>
 <p>A layer identifier is different from a unit identifier. Downloaded geometries commonly include <code>shapeID</code> for individual features, <code>shapeName</code> for their names, <code>shapeGroup</code> for the country code and <code>shapeType</code> for the ADM level. Inspect the returned columns before using them as join keys.</p>
 </section><section class="level2"><h2 id="interpret-dates-and-missing-values">Interpret dates and missing values<a class="anchor" aria-label="anchor" href="#interpret-dates-and-missing-values"></a>
@@ -185,7 +185,7 @@
 <span><span class="co">#&gt; Columns: 3</span></span>
 <span><span class="co">#&gt; $ boundaryYearRepresented &lt;chr&gt; "2017"</span></span>
 <span><span class="co">#&gt; $ sourceDataUpdateDate    &lt;dttm&gt; 2023-01-19 07:31:04</span></span>
-<span><span class="co">#&gt; $ buildDate               &lt;date&gt; 2023-12-12</span></span></code></pre></div>
+<span><span class="co">#&gt; $ buildDate               &lt;date&gt; 2026-11-02</span></span></code></pre></div>
 <p><code>boundaryYearRepresented</code> is the year or range of years represented by the boundaries. It remains text because a layer can represent a range. When available, <code>sourceDataUpdateDate</code> is parsed as <code>POSIXlt</code> in GMT and <code>buildDate</code> as <code>Date</code>. Their meaning depends on the product. For <strong>gbSALB</strong>, <code>sourceDataUpdateDate</code> is the upstream portal item’s modification date and <code>validity</code> describes the boundary’s reference period. For <strong>gbOSM</strong>, <code>validity.start.value</code> records the source snapshot date when <code>validity.kind</code> is <code>OpenStreetMap source snapshot</code>.</p>
 <p>Choose data by the boundary’s documented reference period. The current API serves the latest published release, which can include older boundaries.</p>
 <p>For scalar fields, the package replaces the literal string <code>"nan"</code> with <code>NA</code>. Empty text may remain in character fields. Missing values or values that cannot be parsed in converted numeric or date fields may become <code>NA</code>. Unknown metadata do not establish that a boundary has no source or no licensing requirements.</p>
@@ -201,10 +201,10 @@
 <span><span class="co">#&gt; Rows: 1</span></span>
 <span><span class="co">#&gt; Columns: 5</span></span>
 <span><span class="co">#&gt; $ boundarySource    &lt;chr&gt; "OpenStreetMap, Wambacher"</span></span>
-<span><span class="co">#&gt; $ boundarySourceURL &lt;chr&gt; "wambachers-osm.website/boundaries/"</span></span>
+<span><span class="co">#&gt; $ boundarySourceURL &lt;chr&gt; "https://wambachers-osm.website/boundaries/"</span></span>
 <span><span class="co">#&gt; $ boundaryLicense   &lt;chr&gt; "Open Data Commons Open Database License 1.0"</span></span>
 <span><span class="co">#&gt; $ licenseDetail     &lt;chr&gt; "Open Data Commons Open Database License 1.0"</span></span>
-<span><span class="co">#&gt; $ licenseSource     &lt;chr&gt; "www.openstreetmap.org/copyright"</span></span></code></pre></div>
+<span><span class="co">#&gt; $ licenseSource     &lt;chr&gt; "https://www.openstreetmap.org/copyright"</span></span></code></pre></div>
 <p><code>boundarySource</code> names the source providers and <code>boundarySourceURL</code> links to the source data. <code>boundaryLicense</code> names the original license, <code>licenseDetail</code> supplies additional notes and <code>licenseSource</code> links to the source’s license information.</p>
 <p>The package’s MIT license covers its code, not downloaded data. Consult the metadata and acknowledge <strong>geoBoundaries</strong> when sharing boundaries or derived products. Individual layers can have additional attribution or other terms. The package’s <code>COPYRIGHTS</code> file explains the distinction between software, data and figures. Read the installed copy with:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
