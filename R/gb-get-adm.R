@@ -57,7 +57,7 @@
 gb_get_adm0 <- function(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -78,7 +78,7 @@ gb_get_adm0 <- function(
 gb_get_adm1 <- function(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -99,7 +99,7 @@ gb_get_adm1 <- function(
 gb_get_adm2 <- function(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -120,7 +120,7 @@ gb_get_adm2 <- function(
 gb_get_adm3 <- function(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -141,7 +141,7 @@ gb_get_adm3 <- function(
 gb_get_adm4 <- function(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -162,7 +162,7 @@ gb_get_adm4 <- function(
 gb_get_adm5 <- function(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL

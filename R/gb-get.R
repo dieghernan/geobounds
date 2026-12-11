@@ -1,8 +1,8 @@
 #' Download individual country boundaries from **geoBoundaries**
 #'
 #' @description
-#' Returns individual country boundaries that reflect how countries represent
-#' their own boundaries, without special identification of disputed areas.
+#' Returns individual country boundaries as represented by the selected
+#' product and its source providers.
 #'
 #' Use [gb_get_world()] for global composite boundaries that standardize
 #' disputed areas and fill gaps between borders.
@@ -19,7 +19,7 @@
 #' selection and mapping workflows, see
 #' `vignette("geobounds", package = "geobounds")`.
 #'
-#' This function uses current API metadata and reuses cached archives without
+#' This function uses current API metadata and reuses cached files without
 #' checking for upstream changes. Historical versions cannot be selected. See
 #' `vignette("metadata", package = "geobounds")` for cache limitations
 #' and provenance.
@@ -32,17 +32,20 @@
 #'   `"adm1"` is the first level of subnational boundaries, `"adm2"` is the
 #'   second level and so on). Uppercase versions (`"ADM1"`) and level numbers
 #'   (`0`, `1`, `2`, `3`, `4`, `5`) are also accepted, including numbers
-#'   supplied as text (for example, `"1"`).
+#'   supplied as text (for example, `"1"`). For `"gbOSM"`, native selectors
+#'   such as `"OSM8"` and `"OSMUNK"` are also accepted.
 #' @param simplified A logical value. If `TRUE`, read simplified boundaries
-#'   that are faster to render. Both options download the complete ZIP archive.
+#'   from the `"gbOpen"` ZIP archive. Simplification is available for
+#'   `"gbOpen"` only.
 #' @param release_type A character string, one of `"gbOpen"` (the default),
-#'   `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a dataset
-#'   version. `"gbAuthoritative"` is restricted to non-commercial use. See
-#'   `vignette("metadata", package = "geobounds")` for product sources
-#'   and licenses.
+#'   `"gbOCHA"`, `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four
+#'   standardized products are downloaded as GeoPackages. The retired
+#'   `"gbHumanitarian"` and `"gbAuthoritative"` routes have archived data.
+#'   For current data from the same providers, see `"gbOCHA"` and `"gbSALB"`,
+#'   respectively. Check each layer's license before use.
 #' @param quiet A logical value. If `TRUE`, suppress informational messages.
 #' @param overwrite A logical value. If `TRUE`, force a fresh download of the
-#'   source `.zip` archive.
+#'   boundary file.
 #' @param cache_dir A path to a cache directory. If `NULL`, use the configured
 #'   directory, or a temporary directory when none is configured. See
 #'   [gb_set_cache_dir()].
@@ -61,7 +64,7 @@
 #' [gb_get_metadata()] inspects boundary metadata and licensing.
 #' [gb_get_max_adm_lvl()] checks the ADM levels available for individual
 #' country boundaries.
-#' [gb_set_cache_dir()] configures where downloaded archives are cached.
+#' [gb_set_cache_dir()] configures where downloaded files are cached.
 #'
 #' @family api
 #'
@@ -94,14 +97,14 @@ gb_get <- function(
   country,
   adm_lvl = "adm0",
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
 ) {
   # Prepare input parameters.
-  source <- match_arg_pretty(release_type)
-  adm_lvl <- assert_adm_lvl(adm_lvl)
+  source <- gb_hlp_release_type(release_type)
+  adm_lvl <- assert_adm_lvl(adm_lvl, allow_osm = source == "gbOSM")
   valid_cache_dir <- is.null(cache_dir)
   if (!valid_cache_dir) {
     valid_cache_dir <- is.character(cache_dir) &&
@@ -120,13 +123,18 @@ gb_get <- function(
     "{.arg cache_dir} must be NULL or nonempty text, not NA." = valid_cache_dir
   )
 
+  gb_abort_if_not(
+    "{.arg simplified} is only supported for {.str gbOpen}." = !simplified ||
+      source == "gbOpen"
+  )
+
   country <- gbnds_dev_country2iso(country)
   gb_hlp_license_notice(source)
 
   meta_df <- gb_get_metadata(
     country = country,
     adm_lvl = adm_lvl,
-    release_type = release_type
+    release_type = source
   )
 
   if (nrow(meta_df) == 0) {
@@ -136,19 +144,29 @@ gb_get <- function(
     return(NULL)
   }
 
-  url_bound <- gb_hlp_unique_values(meta_df$staticDownloadLink)
-
-  # Download and combine boundaries.
-  res_sf <- lapply(url_bound, function(x) {
-    gbnds_dev_shp_query(
-      url = x,
-      subdir = source,
-      quiet = quiet,
-      overwrite = overwrite,
-      cache_dir = cache_dir,
-      simplified = simplified
-    )
-  })
+  # The GeoPackages are ready to read. gbOpen still publishes ZIP archives.
+  if (source == "gbOpen") {
+    urls <- gb_hlp_unique_values(meta_df$staticDownloadLink)
+    res_sf <- lapply(urls, function(url) {
+      gbnds_dev_shp_query(
+        url,
+        source,
+        quiet,
+        overwrite,
+        cache_dir,
+        simplified = simplified
+      )
+    })
+  } else {
+    urls <- gb_hlp_unique_values(meta_df$gpkgDownloadURL)
+    res_sf <- lapply(urls, function(url) {
+      file <- gb_hlp_download_file(url, source, quiet, overwrite, cache_dir)
+      if (is.null(file)) {
+        return(NULL)
+      }
+      gbnds_dev_sf_helper(sf::read_sf(file))
+    })
+  }
 
   meta_sf <- dplyr::bind_rows(res_sf)
   if (nrow(meta_sf) == 0L) {
@@ -166,7 +184,7 @@ gb_get <- function(
 #'
 #' @noRd
 gb_hlp_license_notice <- function(source) {
-  if (!identical(source, "gbAuthoritative")) {
+  if (!identical(source, "gbSALB")) {
     return(invisible())
   }
 

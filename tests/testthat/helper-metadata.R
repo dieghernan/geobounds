@@ -28,7 +28,11 @@ local_metadata_responses <- function(responses, env = parent.frame()) {
         status_code = if (is.null(payload)) 404L else 200L,
         url = req$url,
         headers = list(`content-type` = "application/json"),
-        body = charToRaw(jsonlite::toJSON(payload, auto_unbox = TRUE))
+        body = charToRaw(jsonlite::toJSON(
+          payload,
+          auto_unbox = TRUE,
+          null = "null"
+        ))
       )
     },
     .local_envir = env

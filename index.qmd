@@ -143,8 +143,8 @@ ggplot(sri_lanka_adm3) +
   <https://dieghernan.github.io/geobounds/>
 - Articles on **geoBoundaries** release types:
   - [gbOpen](https://dieghernan.github.io/geobounds/articles/gbopen.html)
-  - [gbHumanitarian](https://dieghernan.github.io/geobounds/articles/gbhumanitarian.html)
-  - [gbAuthoritative](https://dieghernan.github.io/geobounds/articles/gbauthoritative.html)
+  - [gbOCHA](https://dieghernan.github.io/geobounds/articles/gbhumanitarian.html)
+  - [gbSALB](https://dieghernan.github.io/geobounds/articles/gbauthoritative.html)
 - Explore the **geoBoundaries** homepage: <https://www.geoboundaries.org/>
 - Read the original paper describing the **geoBoundaries** dataset
   [@10.1371/journal.pone.0231866].

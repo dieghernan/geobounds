@@ -6,7 +6,7 @@ test_that("maximum ADM levels are returned by country and release type", {
   expect_identical(range(all$maxBoundaryType), c(0L, 5L))
 
   # Another source
-  all2 <- gb_get_max_adm_lvl(release_type = "gbAuthoritative")
+  all2 <- gb_get_max_adm_lvl(release_type = "gbSALB")
   expect_lt(nrow(all2), nrow(all))
   expect_s3_class(all, "tbl_df")
   expect_gt(nrow(all), 190)
@@ -58,4 +58,18 @@ test_that("maximum ADM levels reject malformed metadata", {
   )
 
   expect_error(gb_get_max_adm_lvl("ESP"), class = "rlang_error")
+})
+
+test_that("maximum ADM levels exclude native OSM levels", {
+  local_metadata_responses(list(
+    `gbOSM/ALL/ALL` = list(
+      metadata_record("USA", "ADM2"),
+      metadata_record("USA", "OSM8"),
+      metadata_record("ESP", "OSMUNK")
+    )
+  ))
+
+  result <- gb_get_max_adm_lvl(release_type = "gbOSM")
+  expect_identical(result$boundaryISO, "USA")
+  expect_identical(result$maxBoundaryType, 2L)
 })

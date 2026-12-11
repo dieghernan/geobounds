@@ -95,7 +95,7 @@ articles:
   navbar: Release coverage
   desc: >
     Browse country coverage, available ADM levels and metadata for
-    **gbOpen**, **gbHumanitarian** and **gbAuthoritative**.
+    **gbOpen**, **gbOCHA** and **gbSALB**.
   contents:
   # Include future release coverage articles following the same naming pattern.
   - starts_with("articles/gb")

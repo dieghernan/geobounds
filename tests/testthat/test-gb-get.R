@@ -10,9 +10,9 @@ test_that("missing boundaries return NULL", {
   expect_null(err2)
 })
 
-test_that("authoritative boundaries display their license notice", {
+test_that("SALB boundaries display their license notice", {
   expect_silent(gb_hlp_license_notice("gbOpen"))
-  expect_snapshot(gb_hlp_license_notice("gbAuthoritative"))
+  expect_snapshot(gb_hlp_license_notice("gbSALB"))
 })
 
 test_that("boundary downloads reject non-scalar options", {
@@ -254,4 +254,35 @@ test_that("mixed downloads retain successes when the failure is last", {
   expect_s3_class(result, "sf")
   expect_identical(result$shapeGroup, c("AND", "VAT"))
   expect_equal(sf::st_geometry(result), sf::st_geometry(expected))
+})
+
+test_that("standardized products read the GeoPackage linked in metadata", {
+  cache_dir <- local_test_cache("geobounds-test-standardized-")
+  product_dir <- file.path(cache_dir, "gbNaturalEarth")
+  dir.create(product_dir)
+  record <- metadata_record("USA", "ADM0")
+  record$gpkgDownloadURL <- "https://example.com/usa.gpkg"
+  record$staticDownloadLink <- "https://example.com/usa.zip"
+  local_metadata_responses(list(`gbNaturalEarth/USA/ADM0` = record))
+  boundary <- sf::st_sf(
+    shapeName = "United States",
+    geometry = sf::st_sfc(sf::st_point(c(0, 0)), crs = 4326)
+  )
+  sf::st_write(boundary, file.path(product_dir, "usa.gpkg"), quiet = TRUE)
+
+  result <- gb_get_adm0(
+    "USA",
+    release_type = "gbNaturalEarth",
+    cache_dir = cache_dir
+  )
+  expect_s3_class(result, "sf")
+  expect_identical(result$shapeName, "United States")
+})
+
+test_that("standardized products reject requests for simplified geometries", {
+  expect_error(
+    gb_get_adm0("USA", simplified = TRUE, release_type = "gbOSM"),
+    "simplified.*gbOpen",
+    class = "rlang_error"
+  )
 })

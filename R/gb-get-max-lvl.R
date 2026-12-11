@@ -4,6 +4,7 @@
 #' Returns a summary of selected country codes and their highest available ADM
 #' level in **geoBoundaries**. ADM0 represents the country boundary. Use
 #' [gb_get_metadata()] to list available layers in the selected release type.
+#' Native OSM levels are excluded from the ADM summary.
 #'
 #' @inheritParams gb_get country release_type
 #'
@@ -39,15 +40,20 @@
 #'   filter(maxBoundaryType == 4)
 gb_get_max_adm_lvl <- function(
   country = "all",
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative")
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
 ) {
-  release_type <- match_arg_pretty(release_type)
+  release_type <- gb_hlp_release_type(release_type)
   country <- gbnds_dev_country2iso(country)
   df <- gb_get_metadata(
     country = country,
     adm_lvl = "all",
     release_type = release_type
   )
+
+  if (release_type == "gbOSM" && is.character(df$boundaryType)) {
+    native_osm <- grepl("^OSM([0-9]+|UNK)$", df$boundaryType)
+    df <- df[!native_osm, ]
+  }
 
   if (nrow(df) == 0L) {
     return(dplyr::tibble(

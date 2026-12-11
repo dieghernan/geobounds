@@ -12,7 +12,7 @@
 gb_get_metadata(
   country = "all",
   adm_lvl = "all",
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative")
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
 )
 }
 \arguments{
@@ -25,19 +25,22 @@ boundaries) or the ADM level (\code{"adm0"} is the country boundary,
 \code{"adm1"} is the first level of subnational boundaries, \code{"adm2"} is the
 second level and so on). Uppercase versions (\code{"ADM1"}) and level numbers
 (\code{0}, \code{1}, \code{2}, \code{3}, \code{4}, \code{5}) are also accepted, including numbers
-supplied as text (for example, \code{"1"}).}
+supplied as text (for example, \code{"1"}). For \code{"gbOSM"}, native selectors
+such as \code{"OSM8"} and \code{"OSMUNK"} are also accepted.}
 
 \item{release_type}{A character string, one of \code{"gbOpen"} (the default),
-\code{"gbHumanitarian"} or \code{"gbAuthoritative"}. Selects a product, not a dataset
-version. \code{"gbAuthoritative"} is restricted to non-commercial use. See
-\code{vignette("metadata", package = "geobounds")} for product sources
-and licenses.}
+\code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. The four
+standardized products are downloaded as GeoPackages. The retired
+\code{"gbHumanitarian"} and \code{"gbAuthoritative"} routes have archived data.
+For current data from the same providers, see \code{"gbOCHA"} and \code{"gbSALB"},
+respectively. Check each layer's license before use.}
 }
 \value{
 A \link[tibble:tbl_df]{tibble} from \CRANpkg{tibble} with one row per matching
 boundary. Numeric statistics are converted to numeric values,
 \code{sourceDataUpdateDate} to \link[base:DateTimeClasses]{POSIXlt} in GMT and
-\code{buildDate} to \link[base:Dates]{Date}. Literal \code{"nan"} values become \code{NA}.
+\code{buildDate} to \link[base:Dates]{Date} when present. Scalar \code{"nan"} values
+become \code{NA}. Nested metadata such as \code{artifacts} is kept in list columns.
 }
 \description{
 Returns boundary metadata from the

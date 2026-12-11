@@ -30,10 +30,12 @@ options(width = 80, tibble.width = 80)
 ## Choose a release type
 
 **gbOpen** is the default product and contains openly licensed boundaries.
-**gbHumanitarian** mirrors UN OCHA boundaries, whose source licenses and
-conditions should be checked. **gbAuthoritative** mirrors UN SALB boundaries,
-verified through in-country processes and restricted to non-commercial use. Use
-`release_type` to select a product, not a historical version.
+**gbOCHA** provides humanitarian boundaries from UN OCHA. **gbSALB** provides
+nationally validated UN SALB boundaries for non-commercial use. **gbOSM**
+draws on OpenStreetMap US Layercake, and **gbNaturalEarth** provides Natural Earth
+boundaries at 1:10 million scale. The four standardized products are
+downloaded as GeoPackages. Use `release_type` to select the product and check
+the layer metadata for source terms and attribution.
 
 ## Query boundary metadata
 
@@ -161,15 +163,16 @@ The metadata provide several links for the same layer:
 | Field | Content |
 |----------------------------------------|----------------------------------------|
 | `staticDownloadLink` | ZIP archive containing boundary files and supporting information. |
+| `gpkgDownloadURL` | GeoPackage geometry for the four standardized products. |
 | `gjDownloadURL` | GeoJSON geometry. |
 | `tjDownloadURL` | TopoJSON geometry. |
 | `simplifiedGeometryGeoJSON` | Simplified GeoJSON geometry. |
 | `imagePreview` | Rendered PNG preview of the layer. |
 
-`gb_get()` downloads the ZIP archive and reads a shapefile from it.
-`simplified = TRUE` selects the simplified shapefile in that archive, so it
-reduces geometric detail and rendering cost without reducing the initial ZIP
-download. The direct links can be used outside the package's download workflow.
+For **gbOpen**, `gb_get()` reads a shapefile from the ZIP archive.
+`simplified = TRUE` selects the simplified shapefile in that archive and
+downloads the same ZIP. The four standardized products are read from
+`gpkgDownloadURL` and provide full-resolution boundaries.
 
 ## Interpret layer statistics
 
@@ -227,17 +230,17 @@ removes the `id` column from CGAZ output when present.
 
 ## Preserve data provenance
 
-`gb_get_metadata()` queries `/api/current`. `gb_get()` uses the archives linked
-by those metadata and `gb_get_world()` downloads CGAZ from the repository's
-`main` branch. These functions do not support selecting a historical version or
-commit.
+`gb_get_metadata()` queries `/api/current`. `gb_get()` uses the boundary files
+linked by those metadata and `gb_get_world()` finds CGAZ GeoPackages in the
+current file manifest. Historical versions are available from the provider's
+release catalog.
 
-The cache reuses archives by file name without validating their source URL,
+The cache reuses downloaded files by file name without validating their source URL,
 commit or `boundaryID`. Current metadata can therefore describe a different
 version from cached geometry. `overwrite = TRUE` requests a fresh download, but
 does not pin future requests to that version.
 
-For reproducible work, retain the exact downloaded archives, their matching
+For reproducible work, retain the exact downloaded files, their matching
 metadata and download URLs. Record the retrieval date and the source commit when
 available. Saving metadata alone does not preserve the geometries:
 

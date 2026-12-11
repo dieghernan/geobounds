@@ -30,10 +30,10 @@ test_that("metadata combines multiple countries and administrative levels", {
 
 test_that("metadata selects the release and level for all countries", {
   local_metadata_responses(list(
-    `gbHumanitarian/ALL/ADM1` = list(metadata_record("PRT", "ADM1"))
+    `gbOCHA/ALL/ADM1` = list(metadata_record("PRT", "ADM1"))
   ))
 
-  result <- gb_get_metadata(c("all", "Spain"), "adm1", "gbHumanitarian")
+  result <- gb_get_metadata(c("all", "Spain"), "adm1", "gbOCHA")
 
   expect_identical(result$boundaryISO, "PRT")
   expect_identical(result$boundaryType, "ADM1")
@@ -73,4 +73,44 @@ test_that("live metadata includes the requested country and level", {
   expect_s3_class(result, "tbl_df")
   expect_identical(result$boundaryISO, "PRT")
   expect_identical(result$boundaryType, "ADM0")
+})
+
+test_that("standardized metadata preserves nested fields across requests", {
+  record <- metadata_record("USA", "OSM8")
+  record["boundaryCanonical"] <- list(NULL)
+  record$displayFields <- list(name = "displayName")
+  record$artifacts <- list(
+    list(role = "geopackage", url = "https://example.com/usa.gpkg"),
+    list(role = "geojson", url = "https://example.com/usa.geojson")
+  )
+  record$buildDate <- "2026-12-09T11:00:03Z"
+  record$sourceDataUpdateDate <- "2022-04-15T09:13:30Z"
+  local_metadata_responses(list(
+    `gbOSM/USA/OSM8` = record,
+    `gbOSM/ESP/OSM8` = list(metadata_record("ESP", "OSM8"))
+  ))
+
+  result <- gb_get_metadata(c("USA", "ESP"), "osm8", "gbOSM")
+  expect_identical(result$boundaryISO, c("USA", "ESP"))
+  expect_identical(result$artifacts, list(record$artifacts, NULL))
+  expect_identical(result$displayFields, list(record$displayFields, NULL))
+  expect_identical(result$boundaryCanonical, c(NA, NA))
+  expect_identical(result$buildDate, as.Date(c("2026-12-09", "2023-01-03")))
+  expect_identical(
+    format(result$sourceDataUpdateDate, "%Y-%m-%d %H:%M:%S"),
+    c("2022-04-15 09:13:30", "2023-01-02 03:04:05")
+  )
+})
+
+test_that("retired product names offer migration guidance before requesting", {
+  expect_error(
+    gb_get_metadata(release_type = "gbHumanitarian"),
+    "gbOCHA",
+    class = "rlang_error"
+  )
+  expect_error(
+    gb_get_metadata(release_type = "gbAuthoritative"),
+    "gbSALB",
+    class = "rlang_error"
+  )
 })

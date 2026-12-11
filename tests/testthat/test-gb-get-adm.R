@@ -22,7 +22,7 @@ test_that("ADM wrappers forward levels zero through five", {
   forwarded <- gb_get_adm0(
     country = "ESP",
     simplified = TRUE,
-    release_type = "gbHumanitarian",
+    release_type = "gbOCHA",
     quiet = FALSE,
     overwrite = TRUE,
     cache_dir = "cache"
@@ -31,7 +31,7 @@ test_that("ADM wrappers forward levels zero through five", {
     forwarded,
     list(
       country = "ESP",
-      release_type = "gbHumanitarian",
+      release_type = "gbOCHA",
       adm_lvl = "ADM0",
       simplified = TRUE,
       quiet = FALSE,
@@ -51,35 +51,16 @@ test_that("ADM wrappers forward levels zero through five", {
   expect_identical(levels, paste0("ADM", 0:5))
 })
 
-test_that("ADM wrappers support humanitarian and authoritative releases", {
+test_that("ADM wrappers read standardized releases as GeoPackages", {
   skip_on_cran()
   skip_if_offline()
-  skip("TODO: Remove as these dists are deprecated")
 
-  tmpd <- local_test_cache("geobounds-test-adm-release-")
-  iso <- gb_get_metadata(release_type = "gbHumanitarian", adm_lvl = "adm0") |>
-    dplyr::slice_head(n = 1) |>
-    dplyr::pull(boundaryISO)
-
-  res <- gb_get_adm0(
-    iso,
-    simplified = TRUE,
-    release_type = "gbHumanitarian",
-    cache_dir = tmpd
-  )
-  expect_s3_class(res, "sf")
-
-  iso <- gb_get_metadata(release_type = "gbAuthoritative", adm_lvl = "adm0") |>
-    dplyr::slice_head(n = 1) |>
-    dplyr::pull(boundaryISO)
-
-  res <- gb_get_adm0(
-    iso,
-    simplified = TRUE,
-    release_type = "gbAuthoritative",
-    cache_dir = tmpd
-  )
-  expect_s3_class(res, "sf")
+  cache_dir <- local_test_cache("geobounds-test-adm-release-")
+  ocha <- gb_get_adm0("AND", release_type = "gbOCHA", cache_dir = cache_dir)
+  salb <- gb_get_adm2("BDI", release_type = "gbSALB", cache_dir = cache_dir)
+  expect_s3_class(ocha, "sf")
+  expect_s3_class(salb, "sf")
+  expect_identical(unique(salb$shapeType), "ADM2")
 })
 
 test_that("ADM wrappers return multipolygon sf objects", {

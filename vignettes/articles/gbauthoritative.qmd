@@ -1,7 +1,7 @@
 ---
-title: "gbAuthoritative coverage and boundary metadata"
+title: "gbSALB coverage and boundary metadata"
 description: |
-  gbAuthoritative boundaries are mirrored from UN SALB, verified through
+  gbSALB boundaries come from UN SALB, verified through
   in-country processes and restricted to non-commercial use.
 knitr:
   opts_chunk:
@@ -19,13 +19,13 @@ knitr:
 #| label: setup
 #| include: false
 
-src <- "gbAuthoritative"
+src <- "gbSALB"
 ```
 
 ## `r src` coverage
 
 The map shows the highest available ADM level for each country in the
-**gbAuthoritative** release type.
+**gbSALB** release type.
 
 These UN SALB boundaries are not covered by the package's MIT license and are
 restricted to non-commercial use. Review the [SALB terms of
@@ -35,7 +35,7 @@ before reuse.
 ```{r}
 #| label: gautho-coverage
 #| echo: false
-#| fig-cap: "Highest available ADM level by country: gbAuthoritative."
+#| fig-cap: "Highest available ADM level by country: gbSALB."
 #| fig-alt: >
 #|   World choropleth map in Robinson projection. Country fill indicates the
 #|   highest available administrative level, from ADM0 (national boundaries) to
@@ -79,7 +79,7 @@ ggplot(p) +
   ) +
   labs(
     fill = "Highest available ADM level",
-    caption = "Source: geoBoundaries (CGAZ and gbAuthoritative metadata)"
+    caption = "Source: geoBoundaries (CGAZ and gbSALB metadata)"
   )
 ```
 
@@ -88,53 +88,31 @@ ggplot(p) +
 For field definitions, sources and licensing, see
 [the metadata vignette](metadata.html).
 
-The table lists boundary metadata and archive links for **gbAuthoritative**. Use
+The table lists boundary metadata and archive links for **gbSALB**. Use
 the filters or search box to find a country or ADM level.
 
 ```{r}
 #| label: metadata
 #| echo: false
-meta <- gb_get_metadata(release_type = src)
-meta$staticDownloadLink <- paste0(
-  '<a href="', meta$staticDownloadLink,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
+meta <- gb_get_metadata(release_type = src) |>
+  select(
+    boundaryISO, boundaryName, boundaryType, boundarySource, boundaryLicense,
+    admUnitCount, gpkgDownloadURL, gjDownloadURL, staticDownloadLink
+  )
 
-meta$gjDownloadURL <- paste0(
-  '<a href="', meta$gjDownloadURL,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$tjDownloadURL <- paste0(
-  '<a href="', meta$tjDownloadURL,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$simplifiedGeometryGeoJSON <- paste0(
-  '<a href="', meta$simplifiedGeometryGeoJSON,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$imagePreview <- paste0(
-  '<img src="', meta$imagePreview,
-  '" alt="',
-  htmltools::htmlEscape(
-    paste("Boundary map preview:", meta$boundaryName, meta$boundaryType),
-    attribute = TRUE
-  ),
-  '" class="img-thumbnail mx-auto d-block">'
-)
+download_link <- function(value) {
+  htmltools::tags$a(href = value, class = "external-link", "Download")
+}
 
 library(reactable)
-reactable::reactable(meta,
+reactable::reactable(
+  meta,
   filterable = TRUE,
-  defaultColDef = colDef(minWidth = 200),
+  defaultColDef = colDef(minWidth = 160),
   columns = list(
-    staticDownloadLink = colDef(html = TRUE, align = "center"),
-    gjDownloadURL = colDef(html = TRUE, align = "center"),
-    tjDownloadURL = colDef(html = TRUE, align = "center"),
-    simplifiedGeometryGeoJSON = colDef(html = TRUE, align = "center"),
-    imagePreview = colDef(html = TRUE, align = "center")
+    gpkgDownloadURL = colDef(name = "GeoPackage", cell = download_link),
+    gjDownloadURL = colDef(name = "GeoJSON", cell = download_link),
+    staticDownloadLink = colDef(name = "ZIP bundle", cell = download_link)
   ),
   searchable = TRUE,
   showPageSizeOptions = TRUE,
