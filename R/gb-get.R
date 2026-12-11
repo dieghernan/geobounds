@@ -207,39 +207,9 @@ gbnds_dev_shp_query <- function(
   cgaz_country = "ALL",
   simplified = FALSE
 ) {
-  filename <- basename(url)
-  # Prepare the cache directory.
-  path <- gb_hlp_cachedir(cache_dir)
-  path <- gb_hlp_cachedir(file.path(path, subdir))
-
-  # Create the destination path.
-  file_local <- file.path(path, filename)
-  file_local <- gsub("//", "/", file_local, fixed = TRUE)
-
-  fileoncache <- file.exists(file_local)
-
-  # Reuse cached files when available.
-  if (isFALSE(overwrite) && fileoncache) {
-    if (!quiet) {
-      cli::cli_alert_success("Using cached file {.file {file_local}}.")
-    }
-  } else {
-    # Download the source archive.
-    if (!quiet) {
-      cli::cli_alert_info("Downloading source archive from {.url {url}}.")
-      cli::cli_alert_info("Cache directory is {.path {path}}.")
-    }
-
-    q <- gb_hlp_request(url, quiet = quiet)
-    get <- httr2::req_perform(q, path = file_local) # nolint
-
-    # Report download errors and return `NULL`.
-    if (httr2::resp_is_error(get)) {
-      unlink(file_local, force = TRUE)
-      gb_hlp_alert_http_error(url, get)
-
-      return(NULL)
-    }
+  file_local <- gb_hlp_download_file(url, subdir, quiet, overwrite, cache_dir)
+  if (is.null(file_local)) {
+    return(NULL)
   }
 
   # Select the requested shapefile from the archive.
@@ -260,6 +230,45 @@ gbnds_dev_shp_query <- function(
     outsf <- outsf[outsf$shapeGroup %in% cgaz_country, ]
   }
   gbnds_dev_sf_helper(outsf)
+}
+
+gb_hlp_download_file <- function(url, subdir, quiet, overwrite, cache_dir) {
+  filename <- basename(url)
+  # Prepare the cache directory.
+  path <- gb_hlp_cachedir(cache_dir)
+  path <- gb_hlp_cachedir(file.path(path, subdir))
+
+  # Create the destination path.
+  file_local <- file.path(path, filename)
+  file_local <- gsub("//", "/", file_local, fixed = TRUE)
+
+  fileoncache <- file.exists(file_local)
+
+  # Reuse cached files when available.
+  if (isFALSE(overwrite) && fileoncache) {
+    if (!quiet) {
+      cli::cli_alert_success("Using cached file {.file {file_local}}.")
+    }
+  } else {
+    # Download the boundary file.
+    if (!quiet) {
+      cli::cli_alert_info("Downloading source archive from {.url {url}}.")
+      cli::cli_alert_info("Cache directory is {.path {path}}.")
+    }
+
+    q <- gb_hlp_request(url, quiet = quiet)
+    get <- httr2::req_perform(q, path = file_local) # nolint
+
+    # Report download errors and return `NULL`.
+    if (httr2::resp_is_error(get)) {
+      unlink(file_local, force = TRUE)
+      gb_hlp_alert_http_error(url, get)
+
+      return(NULL)
+    }
+  }
+
+  file_local
 }
 
 #' List a boundary archive or remove it when invalid
