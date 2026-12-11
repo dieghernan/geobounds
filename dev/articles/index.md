@@ -21,10 +21,20 @@ provenance. Learn how cached files affect reproducible workflows.
   Find available layers and interpret their dates, sources and
   statistics
 
+- [Choose OpenStreetMap administrative
+  levels](https://dieghernan.github.io/geobounds/dev/articles/osm.md):
+
+  Find native levels and download the seven parishes of Andorra
+
 ### Explore release coverage
 
-Browse country coverage, available ADM levels and metadata for
-**gbOpen**, **gbOCHA** and **gbSALB**.
+Browse country coverage, available levels and metadata for **gbOpen**,
+**gbOCHA**, **gbSALB**, **gbOSM** and **gbNaturalEarth**.
+
+- [gbNaturalEarth coverage and boundary
+  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbnaturalearth.md):
+
+  Find Natural Earth layers for overview and reference maps
 
 - [gbOCHA coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbocha.md):
@@ -36,6 +46,11 @@ Browse country coverage, available ADM levels and metadata for
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbopen.md):
 
   gbOpen provides open boundaries with licenses reported in metadata.
+
+- [gbOSM coverage and boundary
+  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbosm.md):
+
+  Find selectors and native levels in the OpenStreetMap product
 
 - [gbSALB coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbsalb.md):

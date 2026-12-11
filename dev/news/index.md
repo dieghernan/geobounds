@@ -20,6 +20,9 @@
   retain UTF-8 field names across locales.
 - [`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_adm_lvl.md)
   excludes native OSM levels from the ADM summary.
+- [`gb_get_max_osm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_osm_lvl.md)
+  summarizes the highest native OpenStreetMap administrative level
+  published for each country in `gbOSM`.
 - [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_metadata.md)
   preserves nested product metadata in list columns and parses ISO 8601
   dates.

@@ -64,10 +64,13 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Metadata</h6></li>
     <li><a class="dropdown-item" href="../articles/metadata.html">Explore and interpret boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/osm.html">Choose OpenStreetMap administrative levels</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Release coverage</h6></li>
+    <li><a class="dropdown-item" href="../articles/gbnaturalearth.html">gbNaturalEarth coverage and boundary metadata</a></li>
     <li><a class="dropdown-item" href="../articles/gbocha.html">gbOCHA coverage and boundary metadata</a></li>
     <li><a class="dropdown-item" href="../articles/gbopen.html">gbOpen coverage and boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/gbosm.html">gbOSM coverage and boundary metadata</a></li>
     <li><a class="dropdown-item" href="../articles/gbsalb.html">gbSALB coverage and boundary metadata</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Blog posts</h6></li>
@@ -173,7 +176,7 @@
 <span><span class="co">#&gt; $ boundaryISO       &lt;chr&gt; "LKA"</span></span>
 <span><span class="co">#&gt; $ boundaryType      &lt;chr&gt; "ADM1"</span></span>
 <span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; ""</span></span></code></pre></div>
-<p><code>boundaryISO</code> identifies the country with an ISO 3166-1 alpha-3 code. <code>boundaryType</code> identifies the layer level. For <strong>gbOSM</strong>, a native selector such as <code>OSM8</code> retains the source’s administrative level, whose meaning varies by country. <code>boundaryCanonical</code> gives the local designation when available. <code>boundaryID</code> identifies the layer within the product. Its format varies by product and the ID can change with the underlying data.</p>
+<p><code>boundaryISO</code> identifies the country with an ISO 3166-1 alpha-3 code. <code>boundaryType</code> identifies the layer level. For <strong>gbOSM</strong>, a native selector such as <code>OSM8</code> retains the source’s administrative level, whose meaning varies by country. See <a href="osm.html">Choose OpenStreetMap administrative levels</a> for a worked example. <code>boundaryCanonical</code> gives the local designation when available. <code>boundaryID</code> identifies the layer within the product. Its format varies by product and the ID can change with the underlying data.</p>
 <p>A layer identifier is different from a unit identifier. Downloaded geometries commonly include <code>shapeID</code> for individual features, <code>shapeName</code> for their names, <code>shapeGroup</code> for the country code and <code>shapeType</code> for the ADM level. Inspect the returned columns before using them as join keys.</p>
 </section><section class="level2"><h2 id="interpret-dates-and-missing-values">Interpret dates and missing values<a class="anchor" aria-label="anchor" href="#interpret-dates-and-missing-values"></a>
 </h2>

@@ -63,6 +63,7 @@ request a single administrative level. See
 for availability and metadata fields.
 
 Metadata and licensing functions:
+[`gb_get_max_osm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_osm_lvl.md),
 [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_metadata.md)
 
 ## Examples

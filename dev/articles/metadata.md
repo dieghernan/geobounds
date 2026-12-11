@@ -100,10 +100,11 @@ meta |>
 `boundaryISO` identifies the country with an ISO 3166-1 alpha-3 code.
 `boundaryType` identifies the layer level. For **gbOSM**, a native
 selector such as `OSM8` retains the source’s administrative level, whose
-meaning varies by country. `boundaryCanonical` gives the local
-designation when available. `boundaryID` identifies the layer within the
-product. Its format varies by product and the ID can change with the
-underlying data.
+meaning varies by country. See [Choose OpenStreetMap administrative
+levels](https://dieghernan.github.io/geobounds/dev/articles/osm.md) for
+a worked example. `boundaryCanonical` gives the local designation when
+available. `boundaryID` identifies the layer within the product. Its
+format varies by product and the ID can change with the underlying data.
 
 A layer identifier is different from a unit identifier. Downloaded
 geometries commonly include `shapeID` for individual features,

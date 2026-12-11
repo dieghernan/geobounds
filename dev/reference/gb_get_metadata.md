@@ -83,7 +83,8 @@ individual country boundaries, not the CGAZ layers returned by
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md).
 
 Metadata and licensing functions:
-[`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_adm_lvl.md)
+[`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_adm_lvl.md),
+[`gb_get_max_osm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_osm_lvl.md)
 
 ## Examples
 

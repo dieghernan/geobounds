@@ -27,13 +27,16 @@ for product differences and mapping workflows.
 
 ## Inspect metadata and availability
 
-Inspect available ADM levels, boundary sources, dates and licenses. See
-[Boundary
+Inspect available ADM and OSM levels, boundary sources, dates and
+licenses. See [Boundary
 metadata](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
 for field definitions and provenance.
 
 - [`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_adm_lvl.md)
   : Find the highest available ADM level
+
+- [`gb_get_max_osm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_osm_lvl.md)
+  : Find the highest available OpenStreetMap administrative level
 
 - [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_metadata.md)
   :
