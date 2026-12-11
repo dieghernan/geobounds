@@ -11,17 +11,6 @@ The table lists published layers by country. Search by country or filter
 by ADM level. The source version and scale describe the Natural Earth
 input.
 
-
-    Attaching package: 'dplyr'
-
-    The following objects are masked from 'package:stats':
-
-        filter, lag
-
-    The following objects are masked from 'package:base':
-
-        intersect, setdiff, setequal, union
-
 ## Download a layer
 
 Andorra has a published ADM1 layer.

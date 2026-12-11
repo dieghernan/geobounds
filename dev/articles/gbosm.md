@@ -13,17 +13,6 @@ selector, such as `OSM7`. The selector is the value to pass to
 as `adm_lvl`. The native level is the OpenStreetMap `admin_level`
 reported by the source. Its meaning varies by country.
 
-
-    Attaching package: 'dplyr'
-
-    The following objects are masked from 'package:stats':
-
-        filter, lag
-
-    The following objects are masked from 'package:base':
-
-        intersect, setdiff, setequal, union
-
 Use
 [`gb_get_max_osm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_osm_lvl.md)
 for a summary of the highest numeric native level by country. Consult
