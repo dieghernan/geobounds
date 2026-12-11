@@ -32,9 +32,9 @@ geoBoundaries API."><meta property="og:image" content="https://dieghernan.github
     <li><a class="dropdown-item" href="../articles/metadata.html">Explore and interpret boundary metadata</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Release coverage</h6></li>
-    <li><a class="dropdown-item" href="../articles/gbauthoritative.html">gbAuthoritative coverage and boundary metadata</a></li>
-    <li><a class="dropdown-item" href="../articles/gbhumanitarian.html">gbHumanitarian coverage and boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/gbocha.html">gbOCHA coverage and boundary metadata</a></li>
     <li><a class="dropdown-item" href="../articles/gbopen.html">gbOpen coverage and boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/gbsalb.html">gbSALB coverage and boundary metadata</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Blog posts</h6></li>
     <li><a class="external-link dropdown-item" href="https://dieghernan.github.io/202602_geobounds/">Introducing geobounds</a></li>
@@ -66,7 +66,7 @@ geoBoundaries API."><meta property="og:image" content="https://dieghernan.github
 
     <div class="ref-description section level2">
     <p>Returns boundary metadata from the
-<a href="https://www.geoboundaries.org/api.html" class="external-link"><strong>geoBoundaries</strong> API</a>.</p>
+<a href="https://www.geoboundaries.org/api" class="external-link"><strong>geoBoundaries</strong> API</a>.</p>
     </div>
 
     <div class="section level2">
@@ -74,13 +74,13 @@ geoBoundaries API."><meta property="og:image" content="https://dieghernan.github
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gb_get_metadata</span><span class="op">(</span></span>
 <span>  country <span class="op">=</span> <span class="st">"all"</span>,</span>
 <span>  adm_lvl <span class="op">=</span> <span class="st">"all"</span>,</span>
-<span>  release_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gbOpen"</span>, <span class="st">"gbHumanitarian"</span>, <span class="st">"gbAuthoritative"</span><span class="op">)</span></span>
+<span>  release_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gbOpen"</span>, <span class="st">"gbOCHA"</span>, <span class="st">"gbSALB"</span>, <span class="st">"gbOSM"</span>, <span class="st">"gbNaturalEarth"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
-    <p><a href="https://www.geoboundaries.org/api.html" class="external-link"><strong>geoBoundaries</strong> API</a>.</p>
+    <p><a href="https://www.geoboundaries.org/api" class="external-link"><strong>geoBoundaries</strong> API</a>.</p>
     </div>
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
@@ -98,15 +98,17 @@ boundaries) or the ADM level (<code>"adm0"</code> is the country boundary,
 <code>"adm1"</code> is the first level of subnational boundaries, <code>"adm2"</code> is the
 second level and so on). Uppercase versions (<code>"ADM1"</code>) and level numbers
 (<code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>) are also accepted, including numbers
-supplied as text (for example, <code>"1"</code>).</p></dd>
+supplied as text (for example, <code>"1"</code>). For <code>"gbOSM"</code>, native selectors
+such as <code>"OSM8"</code> and <code>"OSMUNK"</code> are also accepted.</p></dd>
 
 
 <dt id="arg-release-type">release_type<a class="anchor" aria-label="anchor" href="#arg-release-type"></a></dt>
 <dd><p>A character string, one of <code>"gbOpen"</code> (the default),
-<code>"gbHumanitarian"</code> or <code>"gbAuthoritative"</code>. Selects a product, not a dataset
-version. <code>"gbAuthoritative"</code> is restricted to non-commercial use. See
-<code><a href="../articles/metadata.html">vignette("metadata", package = "geobounds")</a></code> for product sources
-and licenses.</p></dd>
+<code>"gbOCHA"</code>, <code>"gbSALB"</code>, <code>"gbOSM"</code> or <code>"gbNaturalEarth"</code>. The four
+standardized products are downloaded as GeoPackages. The retired
+<code>"gbHumanitarian"</code> and <code>"gbAuthoritative"</code> routes have archived data.
+For current data from the same providers, see <code>"gbOCHA"</code> and <code>"gbSALB"</code>,
+respectively. Check each layer's license before use.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -114,7 +116,8 @@ and licenses.</p></dd>
     <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> from <a href="https://CRAN.R-project.org/package=tibble" class="external-link"><span class="pkg">tibble</span></a> with one row per matching
 boundary. Numeric statistics are converted to numeric values,
 <code>sourceDataUpdateDate</code> to <a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">POSIXlt</a> in GMT and
-<code>buildDate</code> to <a href="https://rdrr.io/r/base/Dates.html" class="external-link">Date</a>. Literal <code>"nan"</code> values become <code>NA</code>.</p>
+<code>buildDate</code> to <a href="https://rdrr.io/r/base/Dates.html" class="external-link">Date</a> when present. Scalar <code>"nan"</code> values
+become <code>NA</code>. Nested metadata such as <code>artifacts</code> is kept in list columns.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

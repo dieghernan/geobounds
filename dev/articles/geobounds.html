@@ -66,9 +66,9 @@
     <li><a class="dropdown-item" href="../articles/metadata.html">Explore and interpret boundary metadata</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Release coverage</h6></li>
-    <li><a class="dropdown-item" href="../articles/gbauthoritative.html">gbAuthoritative coverage and boundary metadata</a></li>
-    <li><a class="dropdown-item" href="../articles/gbhumanitarian.html">gbHumanitarian coverage and boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/gbocha.html">gbOCHA coverage and boundary metadata</a></li>
     <li><a class="dropdown-item" href="../articles/gbopen.html">gbOpen coverage and boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/gbsalb.html">gbSALB coverage and boundary metadata</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Blog posts</h6></li>
     <li><a class="external-link dropdown-item" href="https://dieghernan.github.io/202602_geobounds/">Introducing geobounds</a></li>
@@ -130,8 +130,8 @@
 <p>This vignette explains how to <a href="#understanding-the-boundaries">choose between individual country and global composite boundaries</a>, then covers <a href="#cache-management-and-performance">cache management</a> and finishes with a <a href="#spatial-analysis-workflows">spatial analysis example</a>.</p>
 </section><section class="level2"><h2 id="understanding-the-boundaries">Understanding the boundaries<a class="anchor" aria-label="anchor" href="#understanding-the-boundaries"></a>
 </h2>
-<p>The <strong>geoBoundaries</strong> database supports commercial, non-commercial and academic uses, subject to the license reported for each boundary. Its quality assurance includes manual review and hand digitization of physical maps where necessary.</p>
-<p>This precision comes at a cost: some files can be quite large and may take longer to download. For visualization or general mapping purposes, the <a href="https://www.geoboundaries.org/simplifiedDownloads.html" class="external-link">simplified boundaries</a> are less accurate but faster to render. Request them by setting <code>simplified = TRUE</code>.</p>
+<p>Permitted uses depend on the source license reported for each boundary. The <a href="https://www.geoboundaries.org/api" class="external-link">product guidance</a> describes the coverage, sources and terms for each product.</p>
+<p>For visualization or general mapping, the <a href="https://www.geoboundaries.org/simplifiedDownloads" class="external-link">simplified <strong>gbOpen</strong> boundaries</a> have fewer vertices and are faster to render. Select them with <code>simplified = TRUE</code>. The standardized products provide full-resolution files.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dieghernan.github.io/geobounds/">geobounds</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -201,7 +201,7 @@ Map showing overlap in the disputed Kashmir area.
 <li>Disputed areas are removed and replaced with polygons following United States Department of State definitions.</li>
 <li>Gaps between borders are filled.</li>
 </ol>
-<p>CGAZ boundaries and figures are not covered by the package’s MIT license. Follow the citation and use information included in each downloaded CGAZ archive.</p>
+<p><code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> downloads CGAZ GeoPackages for ADM0, ADM1 and ADM2 from the current formal release. Follow the <a href="https://www.geoboundaries.org/globalDownloads" class="external-link">CGAZ citation guidance</a> when sharing the data or derived figures.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cgaz_india_pak</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gb_get_world.html">gb_get_world</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"India"</span>, <span class="st">"Pakistan"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -221,10 +221,10 @@ Map showing no overlap in Kashmir, provided by CGAZ.
 </div>
 </section></section><section class="level2"><h2 id="cache-management-and-performance">Cache management and performance<a class="anchor" aria-label="anchor" href="#cache-management-and-performance"></a>
 </h2>
-<p><strong>geobounds</strong> reuses downloaded archives from a cache directory. Use <code>cache_dir</code> for an individual download or <code><a href="../reference/gb_set_cache_dir.html">gb_set_cache_dir()</a></code> to configure a shared directory. See <code><a href="../reference/gb_set_cache_dir.html">?gb_set_cache_dir</a></code> for persistent cache options.</p>
+<p><strong>geobounds</strong> reuses downloaded files from a cache directory. Use <code>cache_dir</code> for an individual download or <code><a href="../reference/gb_set_cache_dir.html">gb_set_cache_dir()</a></code> to configure a shared directory. See <code><a href="../reference/gb_set_cache_dir.html">?gb_set_cache_dir</a></code> for persistent cache options.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gb_get_adm.html">gb_get_adm1</a></span><span class="op">(</span><span class="st">"Sri Lanka"</span>, cache_dir <span class="op">=</span> <span class="st">"boundary-cache"</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> downloads and reads the complete global archive before selecting countries. Filtering countries reduces the returned object, but not the initial download size or memory needed to read the layer.</p>
+<p><code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> downloads the complete GeoPackage. When you select countries, it applies the filter while reading the layer and loads only the matching features into <strong>R</strong>.</p>
 <p>For cache freshness, historical versions and preserving data provenance, see <a href="metadata.html#preserve-data-provenance">the metadata vignette</a>.</p>
 <p>To clear the cache, use <code><a href="../reference/gb_clear_cache.html">gb_clear_cache()</a></code>.</p>
 </section><section class="level2"><h2 id="spatial-analysis-workflows">Spatial analysis workflows<a class="anchor" aria-label="anchor" href="#spatial-analysis-workflows"></a>

@@ -1,7 +1,7 @@
 # Retrieve boundary metadata from **geoBoundaries**
 
 Returns boundary metadata from the [**geoBoundaries**
-API](https://www.geoboundaries.org/api.html).
+API](https://www.geoboundaries.org/api).
 
 ## Usage
 
@@ -9,13 +9,13 @@ API](https://www.geoboundaries.org/api.html).
 gb_get_metadata(
   country = "all",
   adm_lvl = "all",
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative")
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
 )
 ```
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## Arguments
 
@@ -33,16 +33,17 @@ gb_get_metadata(
   level of subnational boundaries, `"adm2"` is the second level and so
   on). Uppercase versions (`"ADM1"`) and level numbers (`0`, `1`, `2`,
   `3`, `4`, `5`) are also accepted, including numbers supplied as text
-  (for example, `"1"`).
+  (for example, `"1"`). For `"gbOSM"`, native selectors such as `"OSM8"`
+  and `"OSMUNK"` are also accepted.
 
 - release_type:
 
-  A character string, one of `"gbOpen"` (the default),
-  `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a
-  dataset version. `"gbAuthoritative"` is restricted to non-commercial
-  use. See
-  [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
-  for product sources and licenses.
+  A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four standardized
+  products are downloaded as GeoPackages. The retired `"gbHumanitarian"`
+  and `"gbAuthoritative"` routes have archived data. For current data
+  from the same providers, see `"gbOCHA"` and `"gbSALB"`, respectively.
+  Check each layer's license before use.
 
 ## Value
 
@@ -51,8 +52,9 @@ from [tibble](https://CRAN.R-project.org/package=tibble) with one row
 per matching boundary. Numeric statistics are converted to numeric
 values, `sourceDataUpdateDate` to
 [POSIXlt](https://rdrr.io/r/base/DateTimeClasses.html) in GMT and
-`buildDate` to [Date](https://rdrr.io/r/base/Dates.html). Literal
-`"nan"` values become `NA`.
+`buildDate` to [Date](https://rdrr.io/r/base/Dates.html) when present.
+Scalar `"nan"` values become `NA`. Nested metadata such as `artifacts`
+is kept in list columns.
 
 ## Details
 

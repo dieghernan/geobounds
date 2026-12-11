@@ -24,24 +24,24 @@ provenance. Learn how cached archives affect reproducible workflows.
 ### Explore release coverage
 
 Browse country coverage, available ADM levels and metadata for
-**gbOpen**, **gbHumanitarian** and **gbAuthoritative**.
+**gbOpen**, **gbOCHA** and **gbSALB**.
 
-- [gbAuthoritative coverage and boundary
-  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbauthoritative.md):
+- [gbOCHA coverage and boundary
+  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbocha.md):
 
-  gbAuthoritative boundaries are mirrored from UN SALB, verified through
-  in-country processes and restricted to non-commercial use.
-
-- [gbHumanitarian coverage and boundary
-  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbhumanitarian.md):
-
-  gbHumanitarian boundaries are mirrored from UN OCHA, with sources,
-  licenses and attribution terms reported in metadata.
+  gbOCHA boundaries come from UN OCHA, with sources, licenses and
+  attribution terms reported in metadata.
 
 - [gbOpen coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbopen.md):
 
   gbOpen provides open boundaries with licenses reported in metadata.
+
+- [gbSALB coverage and boundary
+  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbsalb.md):
+
+  gbSALB boundaries come from UN SALB, verified through in-country
+  processes and restricted to non-commercial use.
 
 ### From the blog
 

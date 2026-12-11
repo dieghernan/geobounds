@@ -10,7 +10,7 @@ describe the underlying database.
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## References
 
@@ -30,7 +30,7 @@ downloads global composite boundaries.
 [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_metadata.md)
 retrieves boundary metadata and
 [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/dev/reference/gb_set_cache_dir.md)
-configures archive caching. See
+configures boundary file caching. See
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/geobounds.md)
 for mapping workflows and
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)

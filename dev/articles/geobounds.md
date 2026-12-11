@@ -28,17 +28,15 @@ a [spatial analysis example](#spatial-analysis-workflows).
 
 ## Understanding the boundaries
 
-The **geoBoundaries** database supports commercial, non-commercial and
-academic uses, subject to the license reported for each boundary. Its
-quality assurance includes manual review and hand digitization of
-physical maps where necessary.
+Permitted uses depend on the source license reported for each boundary.
+The [product guidance](https://www.geoboundaries.org/api) describes the
+coverage, sources and terms for each product.
 
-This precision comes at a cost: some files can be quite large and may
-take longer to download. For visualization or general mapping purposes,
-the [simplified
-boundaries](https://www.geoboundaries.org/simplifiedDownloads.html) are
-less accurate but faster to render. Request them by setting
-`simplified = TRUE`.
+For visualization or general mapping, the [simplified **gbOpen**
+boundaries](https://www.geoboundaries.org/simplifiedDownloads) have
+fewer vertices and are faster to render. Select them with
+`simplified = TRUE`. The standardized products provide full-resolution
+files.
 
 ``` r
 
@@ -146,9 +144,11 @@ boundaries in three important ways:
     United States Department of State definitions.
 3.  Gaps between borders are filled.
 
-CGAZ boundaries and figures are not covered by the package’s MIT
-license. Follow the citation and use information included in each
-downloaded CGAZ archive.
+[`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md)
+downloads CGAZ GeoPackages for ADM0, ADM1 and ADM2 from the current
+formal release. Follow the [CGAZ citation
+guidance](https://www.geoboundaries.org/globalDownloads) when sharing
+the data or derived figures.
 
 ``` r
 
@@ -173,7 +173,7 @@ Map showing no overlap in Kashmir, provided by CGAZ.
 
 ## Cache management and performance
 
-**geobounds** reuses downloaded archives from a cache directory. Use
+**geobounds** reuses downloaded files from a cache directory. Use
 `cache_dir` for an individual download or
 [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/dev/reference/gb_set_cache_dir.md)
 to configure a shared directory. See
@@ -186,9 +186,9 @@ gb_get_adm1("Sri Lanka", cache_dir = "boundary-cache")
 ```
 
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md)
-downloads and reads the complete global archive before selecting
-countries. Filtering countries reduces the returned object, but not the
-initial download size or memory needed to read the layer.
+downloads the complete GeoPackage. When you select countries, it applies
+the filter while reading the layer and loads only the matching features
+into **R**.
 
 For cache freshness, historical versions and preserving data provenance,
 see [the metadata

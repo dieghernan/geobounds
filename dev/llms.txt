@@ -11,13 +11,20 @@ of Political Administrative Boundaries. With **geobounds**, you can:
   from **geoBoundaries**.
 - Use **tidyverse** and **sf** workflows in **R** to map, analyze and
   join administrative boundaries with your own data.
-- Work in an open-data context where attribution to **geoBoundaries** is
-  required.
+- Check data sources and license terms with
+  [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_metadata.md).
 
 Important
 
-[Attribution](https://www.geoboundaries.org/index.html#usage) is
-required when sharing **geoBoundaries** boundaries or derived products.
+[Attribution](https://www.geoboundaries.org/#usage) is required when
+sharing **geoBoundaries** boundaries or derived products.
+
+The default `gbOpen` product uses ZIP shapefile bundles. The `gbOCHA`,
+`gbSALB`, `gbOSM` and `gbNaturalEarth` products and the CGAZ global
+composites use GeoPackage downloads. The download functions return
+**sf** objects. Check the [product
+guidance](https://www.geoboundaries.org/api) for attribution and use
+conditions.
 
 ## Installation
 
@@ -73,11 +80,18 @@ ggplot(sri_lanka_adm3) +
   geom_sf(data = sri_lanka_adm1, fill = NA, color = "black") +
   labs(
     caption = paste(
-      "Sources: geoBoundaries, OpenStreetMap and Wambacher,",
-      "license: ODbL 1.0"
+      "geoBoundaries ADM1–2: OpenStreetMap contributors and Wambacher (ODbL 1.0)",
+      "geoBoundaries ADM3: OCHA ROAP and Survey Department of Sri Lanka",
+      "ADM3 license: CC BY 3.0 IGO",
+      sep = "\n"
     )
   ) +
-  theme_void()
+  theme_void() +
+  theme(
+    plot.caption.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.margin = margin(6, 6, 6, 6)
+  )
 ```
 
 ![ADM1, ADM2 and ADM3 boundaries for Sri
@@ -95,8 +109,8 @@ Lanka.](reference/figures/README-simple_plot-1.png)
   <https://dieghernan.github.io/geobounds/>
 - Articles on **geoBoundaries** release types:
   - [gbOpen](https://dieghernan.github.io/geobounds/articles/gbopen.html)
-  - [gbHumanitarian](https://dieghernan.github.io/geobounds/articles/gbhumanitarian.html)
-  - [gbAuthoritative](https://dieghernan.github.io/geobounds/articles/gbauthoritative.html)
+  - [gbOCHA](https://dieghernan.github.io/geobounds/articles/gbocha.html)
+  - [gbSALB](https://dieghernan.github.io/geobounds/articles/gbsalb.html)
 - Explore the **geoBoundaries** homepage:
   <https://www.geoboundaries.org/>
 - Read the original paper describing the **geoBoundaries** dataset
@@ -256,24 +270,24 @@ provenance. Learn how cached archives affect reproducible workflows.
 ### Explore release coverage
 
 Browse country coverage, available ADM levels and metadata for
-**gbOpen**, **gbHumanitarian** and **gbAuthoritative**.
+**gbOpen**, **gbOCHA** and **gbSALB**.
 
-- [gbAuthoritative coverage and boundary
-  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbauthoritative.md):
+- [gbOCHA coverage and boundary
+  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbocha.md):
 
-  gbAuthoritative boundaries are mirrored from UN SALB, verified through
-  in-country processes and restricted to non-commercial use.
-
-- [gbHumanitarian coverage and boundary
-  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbhumanitarian.md):
-
-  gbHumanitarian boundaries are mirrored from UN OCHA, with sources,
-  licenses and attribution terms reported in metadata.
+  gbOCHA boundaries come from UN OCHA, with sources, licenses and
+  attribution terms reported in metadata.
 
 - [gbOpen coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbopen.md):
 
   gbOpen provides open boundaries with licenses reported in metadata.
+
+- [gbSALB coverage and boundary
+  metadata](https://dieghernan.github.io/geobounds/dev/articles/gbsalb.md):
+
+  gbSALB boundaries come from UN SALB, verified through in-country
+  processes and restricted to non-commercial use.
 
 ### From the blog
 

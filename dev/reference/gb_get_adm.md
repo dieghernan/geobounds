@@ -26,7 +26,7 @@ for worked examples.
 gb_get_adm0(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -35,7 +35,7 @@ gb_get_adm0(
 gb_get_adm1(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -44,7 +44,7 @@ gb_get_adm1(
 gb_get_adm2(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -53,7 +53,7 @@ gb_get_adm2(
 gb_get_adm3(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -62,7 +62,7 @@ gb_get_adm3(
 gb_get_adm4(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -71,7 +71,7 @@ gb_get_adm4(
 gb_get_adm5(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -80,7 +80,7 @@ gb_get_adm5(
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## Arguments
 
@@ -93,17 +93,18 @@ gb_get_adm5(
 
 - simplified:
 
-  A logical value. If `TRUE`, read simplified boundaries that are faster
-  to render. Both options download the complete ZIP archive.
+  A logical value. If `TRUE`, read simplified boundaries from the
+  `"gbOpen"` ZIP archive. Simplification is available for `"gbOpen"`
+  only.
 
 - release_type:
 
-  A character string, one of `"gbOpen"` (the default),
-  `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a
-  dataset version. `"gbAuthoritative"` is restricted to non-commercial
-  use. See
-  [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
-  for product sources and licenses.
+  A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four standardized
+  products are downloaded as GeoPackages. The retired `"gbHumanitarian"`
+  and `"gbAuthoritative"` routes have archived data. For current data
+  from the same providers, see `"gbOCHA"` and `"gbSALB"`, respectively.
+  Check each layer's license before use.
 
 - quiet:
 
@@ -111,8 +112,8 @@ gb_get_adm5(
 
 - overwrite:
 
-  A logical value. If `TRUE`, force a fresh download of the source
-  `.zip` archive.
+  A logical value. If `TRUE`, force a fresh download of the boundary
+  file.
 
 - cache_dir:
 

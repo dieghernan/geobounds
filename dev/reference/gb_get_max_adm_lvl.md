@@ -4,20 +4,21 @@ Returns a summary of selected country codes and their highest available
 ADM level in **geoBoundaries**. ADM0 represents the country boundary.
 Use
 [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_metadata.md)
-to list available layers in the selected release type.
+to list available layers in the selected release type. Native OSM levels
+are excluded from the ADM summary.
 
 ## Usage
 
 ``` r
 gb_get_max_adm_lvl(
   country = "all",
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative")
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
 )
 ```
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## Arguments
 
@@ -30,12 +31,12 @@ gb_get_max_adm_lvl(
 
 - release_type:
 
-  A character string, one of `"gbOpen"` (the default),
-  `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a
-  dataset version. `"gbAuthoritative"` is restricted to non-commercial
-  use. See
-  [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
-  for product sources and licenses.
+  A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four standardized
+  products are downloaded as GeoPackages. The retired `"gbHumanitarian"`
+  and `"gbAuthoritative"` routes have archived data. For current data
+  from the same providers, see `"gbOCHA"` and `"gbSALB"`, respectively.
+  Check each layer's license before use.
 
 ## Value
 

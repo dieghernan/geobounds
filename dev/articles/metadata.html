@@ -66,9 +66,9 @@
     <li><a class="dropdown-item" href="../articles/metadata.html">Explore and interpret boundary metadata</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Release coverage</h6></li>
-    <li><a class="dropdown-item" href="../articles/gbauthoritative.html">gbAuthoritative coverage and boundary metadata</a></li>
-    <li><a class="dropdown-item" href="../articles/gbhumanitarian.html">gbHumanitarian coverage and boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/gbocha.html">gbOCHA coverage and boundary metadata</a></li>
     <li><a class="dropdown-item" href="../articles/gbopen.html">gbOpen coverage and boundary metadata</a></li>
+    <li><a class="dropdown-item" href="../articles/gbsalb.html">gbSALB coverage and boundary metadata</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Blog posts</h6></li>
     <li><a class="external-link dropdown-item" href="https://dieghernan.github.io/202602_geobounds/">Introducing geobounds</a></li>
@@ -116,7 +116,7 @@
 
     <!-- metadata.qmd is generated from metadata.qmd.orig. Please edit that file --><section class="level2"><h2 id="choose-a-release-type">Choose a release type<a class="anchor" aria-label="anchor" href="#choose-a-release-type"></a>
 </h2>
-<p><strong>gbOpen</strong> is the default product and contains openly licensed boundaries. <strong>gbHumanitarian</strong> mirrors UN OCHA boundaries, whose source licenses and conditions should be checked. <strong>gbAuthoritative</strong> mirrors UN SALB boundaries, verified through in-country processes and restricted to non-commercial use. Use <code>release_type</code> to select a product, not a historical version.</p>
+<p><strong>gbOpen</strong> is the default product and contains openly licensed boundaries. <strong>gbOCHA</strong> provides humanitarian boundaries from UN OCHA. <strong>gbSALB</strong> provides nationally validated UN SALB boundaries for non-commercial use. <strong>gbOSM</strong> draws on OpenStreetMap US Layercake, and <strong>gbNaturalEarth</strong> provides Natural Earth boundaries at 1:10 million scale. The four standardized products are downloaded as GeoPackages. Use <code>release_type</code> to select the product and check the layer metadata for source terms and attribution.</p>
 </section><section class="level2"><h2 id="query-boundary-metadata">Query boundary metadata<a class="anchor" aria-label="anchor" href="#query-boundary-metadata"></a>
 </h2>
 <p><code><a href="../reference/gb_get_metadata.html">gb_get_metadata()</a></code> retrieves information about boundary layers without downloading their geometries. Each row describes a country and ADM level in one release type, not an individual administrative unit within that layer. The examples below use <strong>gbOpen</strong> metadata for Sri Lanka.</p>
@@ -173,7 +173,7 @@
 <span><span class="co">#&gt; $ boundaryISO       &lt;chr&gt; "LKA"</span></span>
 <span><span class="co">#&gt; $ boundaryType      &lt;chr&gt; "ADM1"</span></span>
 <span><span class="co">#&gt; $ boundaryCanonical &lt;chr&gt; "Unknown"</span></span></code></pre></div>
-<p><code>boundaryISO</code> identifies the country with an ISO 3166-1 alpha-3 code. <code>boundaryType</code> identifies the ADM level and <code>boundaryCanonical</code> gives its local designation, when known. <code>boundaryID</code> identifies the layer using its country code, level and an identifier derived from metadata and geometry. It can change when the underlying data change.</p>
+<p><code>boundaryISO</code> identifies the country with an ISO 3166-1 alpha-3 code. <code>boundaryType</code> identifies the layer level. For <strong>gbOSM</strong>, a native selector such as <code>OSM8</code> retains the source’s administrative level, whose meaning varies by country. <code>boundaryCanonical</code> gives the local designation when available. <code>boundaryID</code> identifies the layer within the product. Its format varies by product and the ID can change with the underlying data.</p>
 <p>A layer identifier is different from a unit identifier. Downloaded geometries commonly include <code>shapeID</code> for individual features, <code>shapeName</code> for their names, <code>shapeGroup</code> for the country code and <code>shapeType</code> for the ADM level. Inspect the returned columns before using them as join keys.</p>
 </section><section class="level2"><h2 id="interpret-dates-and-missing-values">Interpret dates and missing values<a class="anchor" aria-label="anchor" href="#interpret-dates-and-missing-values"></a>
 </h2>
@@ -186,9 +186,9 @@
 <span><span class="co">#&gt; $ boundaryYearRepresented &lt;chr&gt; "2017"</span></span>
 <span><span class="co">#&gt; $ sourceDataUpdateDate    &lt;dttm&gt; 2023-01-19 07:31:04</span></span>
 <span><span class="co">#&gt; $ buildDate               &lt;date&gt; 2023-12-12</span></span></code></pre></div>
-<p><code>boundaryYearRepresented</code> is the year or range of years represented by the boundaries. It remains text because a layer can represent a range. <code>sourceDataUpdateDate</code> records integration of source information into the repository and is parsed as <code>POSIXlt</code> in GMT. <code>buildDate</code> records the build date and is parsed as <code>Date</code>.</p>
-<p>The <code>/api/current</code> endpoint does not imply that boundaries represent the current year. Choose data using their represented period, not their download date alone.</p>
-<p>The package replaces the literal string <code>"nan"</code> with <code>NA</code>. Empty text may remain in character fields. Missing values or values that cannot be parsed in converted numeric or date fields may become <code>NA</code>. Unknown metadata do not establish that a boundary has no source or no licensing requirements.</p>
+<p><code>boundaryYearRepresented</code> is the year or range of years represented by the boundaries. It remains text because a layer can represent a range. When available, <code>sourceDataUpdateDate</code> is parsed as <code>POSIXlt</code> in GMT and <code>buildDate</code> as <code>Date</code>. Their meaning depends on the product. For <strong>gbSALB</strong>, <code>sourceDataUpdateDate</code> is the upstream portal item’s modification date and <code>validity</code> describes the boundary’s reference period. For <strong>gbOSM</strong>, <code>validity.start.value</code> records the source snapshot date when <code>validity.kind</code> is <code>OpenStreetMap source snapshot</code>.</p>
+<p>Choose data by the boundary’s documented reference period. The current API serves the latest published release, which can include older boundaries.</p>
+<p>For scalar fields, the package replaces the literal string <code>"nan"</code> with <code>NA</code>. Empty text may remain in character fields. Missing values or values that cannot be parsed in converted numeric or date fields may become <code>NA</code>. Unknown metadata do not establish that a boundary has no source or no licensing requirements.</p>
 </section><section class="level2"><h2 id="inspect-sources-and-licenses">Inspect sources and licenses<a class="anchor" aria-label="anchor" href="#inspect-sources-and-licenses"></a>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
@@ -209,7 +209,7 @@
 <p>The package’s MIT license covers its code, not downloaded data. Consult the metadata and acknowledge <strong>geoBoundaries</strong> when sharing boundaries or derived products. Individual layers can have additional attribution or other terms. The package’s <code>COPYRIGHTS</code> file explains the distinction between software, data and figures. Read the installed copy with:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"COPYRIGHTS"</span>, package <span class="op">=</span> <span class="st">"geobounds"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>See the <a href="https://www.geoboundaries.org/index.html#usage" class="external-link">official usage guidance</a> and <a href="https://github.com/wmgeolab/geoBoundaries/blob/main/LICENSE" class="external-link">repository license</a> for the provider’s terms.</p>
+<p>See the <a href="https://www.geoboundaries.org/#usage" class="external-link">official attribution guidance</a> and the <a href="https://www.geoboundaries.org/api#product-details" class="external-link">product-specific terms</a> for citation and use requirements. For <strong>gbOCHA</strong>, check the original HDX record and <code>sourceTerms</code>. For <strong>gbSALB</strong>, credit the United Nations and the national contributor. The SALB terms restrict use to non-commercial purposes and require contributor consent for changes to geometry or source content.</p>
 </section><section class="level2"><h2 id="choose-a-download-format">Choose a download format<a class="anchor" aria-label="anchor" href="#choose-a-download-format"></a>
 </h2>
 <p>The metadata provide several links for the same layer:</p>
@@ -228,24 +228,28 @@
 <td>ZIP archive containing boundary files and supporting information.</td>
 </tr>
 <tr class="even">
+<td><code>gpkgDownloadURL</code></td>
+<td>GeoPackage geometry for the four standardized products.</td>
+</tr>
+<tr class="odd">
 <td><code>gjDownloadURL</code></td>
 <td>GeoJSON geometry.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>tjDownloadURL</code></td>
 <td>TopoJSON geometry.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>simplifiedGeometryGeoJSON</code></td>
 <td>Simplified GeoJSON geometry.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>imagePreview</code></td>
 <td>Rendered PNG preview of the layer.</td>
 </tr>
 </tbody>
 </table>
-<p><code><a href="../reference/gb_get.html">gb_get()</a></code> downloads the ZIP archive and reads a shapefile from it. <code>simplified = TRUE</code> selects the simplified shapefile in that archive, so it reduces geometric detail and rendering cost without reducing the initial ZIP download. The direct links can be used outside the package’s download workflow.</p>
+<p>For <strong>gbOpen</strong>, <code><a href="../reference/gb_get.html">gb_get()</a></code> reads a shapefile from the ZIP archive. <code>simplified = TRUE</code> selects the simplified shapefile in that archive and downloads the same ZIP. The four standardized products are read from <code>gpkgDownloadURL</code> and provide full-resolution boundaries.</p>
 </section><section class="level2"><h2 id="interpret-layer-statistics">Interpret layer statistics<a class="anchor" aria-label="anchor" href="#interpret-layer-statistics"></a>
 </h2>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -264,7 +268,7 @@
 <span><span class="co">#&gt; $ meanAreaSqKM          &lt;dbl&gt; 7340.989</span></span>
 <span><span class="co">#&gt; $ meanPerimeterLengthKM &lt;dbl&gt; 708.4978</span></span></code></pre></div>
 <p><code>admUnitCount</code> counts the administrative units in the layer. Vertex counts summarize boundary complexity, area fields use square kilometers and perimeter fields use kilometers. These columns are converted from API strings to numeric values by the package.</p>
-<p>The <a href="https://www.geoboundaries.org/api.html" class="external-link">API documentation</a> describes area statistics as based on an EASE-GRID 2 projection and perimeter statistics as based on a World Equidistant Cylindrical projection. These are provider summaries, not measurements recalculated by <strong>geobounds</strong>.</p>
+<p>The <a href="https://www.geoboundaries.org/api" class="external-link">API documentation</a> describes area statistics as based on an EASE-GRID 2 projection and perimeter statistics as based on a World Equidistant Cylindrical projection. These are provider summaries, not measurements recalculated by <strong>geobounds</strong>.</p>
 <p>More vertices do not necessarily mean better accuracy and more units do not necessarily mean more complete coverage. These statistics describe the layer, not its fitness for a particular analysis.</p>
 </section><section class="level2"><h2 id="join-metadata-to-geometries">Join metadata to geometries<a class="anchor" aria-label="anchor" href="#join-metadata-to-geometries"></a>
 </h2>
@@ -295,18 +299,18 @@
 <p>CGAZ is a separate global composite product. Inspect its attributes and identifiers independently, rather than assuming that feature identifiers or names match individual country layers. Where present, <code>shapeGroup</code> and <code>shapeType</code> can support joins with country-level metadata, but those joins attach contextual information rather than establish CGAZ provenance. The package removes the <code>id</code> column from CGAZ output when present.</p>
 </section><section class="level2"><h2 id="preserve-data-provenance">Preserve data provenance<a class="anchor" aria-label="anchor" href="#preserve-data-provenance"></a>
 </h2>
-<p><code><a href="../reference/gb_get_metadata.html">gb_get_metadata()</a></code> queries <code>/api/current</code>. <code><a href="../reference/gb_get.html">gb_get()</a></code> uses the archives linked by those metadata and <code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> downloads CGAZ from the repository’s <code>main</code> branch. These functions do not support selecting a historical version or commit.</p>
-<p>The cache reuses archives by file name without validating their source URL, commit or <code>boundaryID</code>. Current metadata can therefore describe a different version from cached geometry. <code>overwrite = TRUE</code> requests a fresh download, but does not pin future requests to that version.</p>
-<p>For reproducible work, retain the exact downloaded archives, their matching metadata and download URLs. Record the retrieval date and the source commit when available. Saving metadata alone does not preserve the geometries:</p>
+<p><code><a href="../reference/gb_get_metadata.html">gb_get_metadata()</a></code> queries <code>/api/current</code>. <code><a href="../reference/gb_get.html">gb_get()</a></code> uses the boundary files linked by those metadata and <code><a href="../reference/gb_get_world.html">gb_get_world()</a></code> finds CGAZ GeoPackages in the current file manifest. In the <a href="https://www.geoboundaries.org/api#archive" class="external-link">release catalog</a>, <code>current</code> and <code>nightly</code> can change. Choose a numbered archive when the provider offers one. Standardized product snapshots may expire.</p>
+<p>The cache reuses downloaded files by file name without validating their source URL, commit or <code>boundaryID</code>. Current metadata can therefore describe a different version from cached geometry. <code>overwrite = TRUE</code> requests a fresh download, but does not pin future requests to that version.</p>
+<p>For reproducible work, retain the exact downloaded files, their matching metadata and download URLs. Record the retrieval date and the source commit when available. Saving metadata alone does not preserve the geometries:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></span><span class="op">(</span><span class="va">meta</span>, <span class="st">"sri-lanka-adm1-metadata.rds"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="va">meta</span><span class="op">$</span><span class="va">staticDownloadLink</span>, <span class="st">"sri-lanka-adm1-source-url.txt"</span><span class="op">)</span></span></code></pre></div>
-<p>Historical datasets are available through the provider’s <a href="https://www.geoboundaries.org/api.html" class="external-link">archival access resources</a>.</p>
+<p>Historical datasets are available through the provider’s <a href="https://www.geoboundaries.org/api" class="external-link">archival access resources</a>.</p>
 </section><section class="level2"><h2 id="metadata-field-reference">Metadata field reference<a class="anchor" aria-label="anchor" href="#metadata-field-reference"></a>
 </h2>
 <ul>
 <li>
-<code>boundaryID</code>: The ID for this layer. It combines the ISO code, boundary type and a unique identifier generated from the input metadata and geometry. This only changes if the underlying boundary changes.</li>
+<code>boundaryID</code>: The provider’s identifier for the layer. The format depends on the product.</li>
 <li>
 <code>boundaryName</code>: The name of the country represented by the layer.</li>
 <li>
@@ -328,7 +332,11 @@
 <li>
 <code>licenseSource</code>: The URL of the original source’s license information, distinct from the source data URL in <code>boundarySourceURL</code>.</li>
 <li>
-<code>sourceDataUpdateDate</code>: The date the source information was integrated into the <strong>geoBoundaries</strong> repository.</li>
+<code>sourceDataUpdateDate</code>: Source update date when published. Its meaning depends on the product.</li>
+<li>
+<code>validity</code>: Product-specific reference period or source snapshot information.</li>
+<li>
+<code>releasedAt</code>: The publication timestamp where the product provides it.</li>
 <li>
 <code>buildDate</code>: The date the source boundary was most recently standardized and built into a <strong>geoBoundaries</strong> release.</li>
 <li>
@@ -362,7 +370,13 @@
 <li>
 <code>staticDownloadLink</code>: The static download link for the aggregate ZIP file containing all boundary information.</li>
 <li>
-<code>gjDownloadURL</code>: The static download link for the GeoJSON.</li>
+<code>gpkgDownloadURL</code>: The direct link to the standardized GeoPackage.</li>
+<li>
+<code>gjDownloadURL</code>: The direct link to the GeoJSON.</li>
+<li>
+<code>artifacts</code>: A list of published files, with roles, URLs and checksums where available.</li>
+<li>
+<code>standardizedFields</code>: The shared field names in standardized exports. Source attributes follow these fields, and the field dictionary records any renames.</li>
 <li>
 <code>tjDownloadURL</code>: The static download link for the TopoJSON.</li>
 <li>

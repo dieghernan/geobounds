@@ -1,8 +1,7 @@
 # Download individual country boundaries from **geoBoundaries**
 
-Returns individual country boundaries that reflect how countries
-represent their own boundaries, without special identification of
-disputed areas.
+Returns individual country boundaries as represented by the selected
+product and its source providers.
 
 Use
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_world.md)
@@ -31,7 +30,7 @@ gb_get(
   country,
   adm_lvl = "adm0",
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -40,7 +39,7 @@ gb_get(
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## Arguments
 
@@ -58,21 +57,23 @@ gb_get(
   level of subnational boundaries, `"adm2"` is the second level and so
   on). Uppercase versions (`"ADM1"`) and level numbers (`0`, `1`, `2`,
   `3`, `4`, `5`) are also accepted, including numbers supplied as text
-  (for example, `"1"`).
+  (for example, `"1"`). For `"gbOSM"`, native selectors such as `"OSM8"`
+  and `"OSMUNK"` are also accepted.
 
 - simplified:
 
-  A logical value. If `TRUE`, read simplified boundaries that are faster
-  to render. Both options download the complete ZIP archive.
+  A logical value. If `TRUE`, read simplified boundaries from the
+  `"gbOpen"` ZIP archive. Simplification is available for `"gbOpen"`
+  only.
 
 - release_type:
 
-  A character string, one of `"gbOpen"` (the default),
-  `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a
-  dataset version. `"gbAuthoritative"` is restricted to non-commercial
-  use. See
-  [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
-  for product sources and licenses.
+  A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. The four standardized
+  products are downloaded as GeoPackages. The retired `"gbHumanitarian"`
+  and `"gbAuthoritative"` routes have archived data. For current data
+  from the same providers, see `"gbOCHA"` and `"gbSALB"`, respectively.
+  Check each layer's license before use.
 
 - quiet:
 
@@ -80,8 +81,8 @@ gb_get(
 
 - overwrite:
 
-  A logical value. If `TRUE`, force a fresh download of the source
-  `.zip` archive.
+  A logical value. If `TRUE`, force a fresh download of the boundary
+  file.
 
 - cache_dir:
 
@@ -102,9 +103,9 @@ These are terrestrial boundaries, not maritime boundaries. For product
 selection and mapping workflows, see
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/geobounds.md).
 
-This function uses current API metadata and reuses cached archives
-without checking for upstream changes. Historical versions cannot be
-selected. See
+This function uses current API metadata and reuses cached files without
+checking for upstream changes. Historical versions cannot be selected.
+See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/dev/articles/metadata.md)
 for cache limitations and provenance.
 
@@ -122,7 +123,7 @@ inspects boundary metadata and licensing.
 [`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_max_adm_lvl.md)
 checks the ADM levels available for individual country boundaries.
 [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/dev/reference/gb_set_cache_dir.md)
-configures where downloaded archives are cached.
+configures where downloaded files are cached.
 
 Boundary download functions:
 [`gb_get_adm`](https://dieghernan.github.io/geobounds/dev/reference/gb_get_adm.md),
