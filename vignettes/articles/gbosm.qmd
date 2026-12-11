@@ -1,6 +1,16 @@
 ---
 title: "gbOSM coverage and boundary metadata"
 description: "Find selectors and native levels in the OpenStreetMap product"
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    warning: false
+    message: false
+    tidy: "styler"
+    dev: "ragg_png"
+    dpi: 300
+    out.width: "100%"
 ---
 
 **gbOSM** uses administrative boundaries from the OpenStreetMap US

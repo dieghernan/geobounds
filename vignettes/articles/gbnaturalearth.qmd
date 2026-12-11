@@ -1,6 +1,16 @@
 ---
 title: "gbNaturalEarth coverage and boundary metadata"
 description: "Find Natural Earth layers for overview and reference maps"
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    warning: false
+    message: false
+    tidy: "styler"
+    dev: "ragg_png"
+    dpi: 300
+    out.width: "100%"
 ---
 
 **gbNaturalEarth** uses Natural Earth's 1:10 million-scale cultural vector
