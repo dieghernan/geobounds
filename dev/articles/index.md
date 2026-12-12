@@ -34,29 +34,29 @@ Browse country coverage, available levels and metadata for **gbOpen**,
 - [gbNaturalEarth coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbnaturalearth.md):
 
-  Find Natural Earth layers for overview and reference maps
+  Browse Natural Earth administrative boundaries for overview and
+  reference maps.
 
 - [gbOCHA coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbocha.md):
 
-  gbOCHA boundaries come from UN OCHA, with sources, licenses and
-  attribution terms reported in metadata.
+  Browse UN OCHA administrative boundaries and their attribution terms.
 
 - [gbOpen coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbopen.md):
 
-  gbOpen provides open boundaries with licenses reported in metadata.
+  Browse open administrative boundaries and their licenses.
 
 - [gbOSM coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbosm.md):
 
-  Find selectors and native levels in the OpenStreetMap product
+  Browse OpenStreetMap administrative boundaries by selector and native
+  level.
 
 - [gbSALB coverage and boundary
   metadata](https://dieghernan.github.io/geobounds/dev/articles/gbsalb.md):
 
-  gbSALB boundaries come from UN SALB, verified through in-country
-  processes and restricted to non-commercial use.
+  Browse nationally verified UN SALB boundaries for non-commercial use.
 
 ### From the blog
 
