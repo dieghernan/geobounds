@@ -1,0 +1,37 @@
+.geobounds-metadata {
+  font-size: 0.875rem;
+  min-width: 0;
+}
+
+.geobounds-metadata .rt-nowrap .rt-th-inner,
+.geobounds-metadata .rt-th-inner .rt-text-content {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.geobounds-metadata .rt-th-inner .rt-text-content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (min-width: 62rem) {
+  .template-quarto:has(.geobounds-metadata) {
+    max-width: min(100% - 2rem, 100rem);
+  }
+
+  .template-quarto:has(.geobounds-metadata) > .row > main {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .template-quarto:has(.geobounds-metadata) > .row > main > section > p {
+    max-width: 75ch;
+  }
+
+  .template-quarto:has(.geobounds-metadata) > .row > aside {
+    margin-left: 0;
+    width: 14rem;
+  }
+}

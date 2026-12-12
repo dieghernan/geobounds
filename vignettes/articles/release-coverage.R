@@ -31,13 +31,20 @@ coverage_map <- function(src) {
       limits = as.character(levels),
       na.value = "#e5e5e5"
     ) +
-    guides(fill = guide_legend(direction = "horizontal", nrow = 1)) +
+    guides(
+      fill = guide_legend(
+        direction = "horizontal",
+        nrow = max(1, ceiling(length(levels) / 7))
+      )
+    ) +
     coord_sf(expand = TRUE, crs = "+proj=robin") +
     theme_void() +
     theme(
       plot.background = element_rect(fill = "white", color = NA),
+      plot.margin = margin(0, 8, 0, 8),
       text = element_text(family = "sans", face = "bold"),
       legend.position = "bottom",
+      legend.byrow = TRUE,
       legend.title.position = "top",
       legend.title = element_text(size = rel(0.75), face = "plain"),
       legend.text = element_text(size = rel(1)),
@@ -99,6 +106,7 @@ metadata_table <- function(src) {
     colDef(
       name = label,
       align = "center",
+      minWidth = 120,
       cell = function(value, index) {
         if (is.na(value) || !nzchar(value)) {
           return(NULL)
@@ -124,14 +132,14 @@ metadata_table <- function(src) {
   columns <- c(
     list(
       boundaryISO = colDef(name = "Country code"),
-      boundaryName = colDef(name = "Country"),
+      boundaryName = colDef(name = "Country", minWidth = 140),
       boundaryType = colDef(
         name = if (src == "gbOSM") "Selector" else "ADM level"
       ),
       osmAdminLevel = colDef(name = "Native level"),
-      admUnitCount = colDef(name = "Units"),
-      boundarySource = colDef(name = "Source"),
-      boundaryLicense = colDef(name = "License"),
+      admUnitCount = colDef(name = "Units", minWidth = 80),
+      boundarySource = colDef(name = "Source", minWidth = 150),
+      boundaryLicense = colDef(name = "License", minWidth = 125),
       mapScale = colDef(name = "Source scale"),
       naturalEarthVersion = colDef(name = "Source version"),
       imagePreview = colDef(
@@ -141,15 +149,19 @@ metadata_table <- function(src) {
           if (is.na(value) || !nzchar(value)) {
             return(NULL)
           }
-          htmltools::tags$img(
-            src = value,
-            alt = paste(
-              "Boundary map preview for",
-              meta$boundaryName[index],
-              meta$boundaryType[index]
-            ),
-            class = "img-thumbnail mx-auto d-block",
-            loading = "lazy"
+          htmltools::tags$a(
+            href = value,
+            htmltools::tags$img(
+              src = value,
+              alt = paste(
+                "Open boundary map preview for",
+                meta$boundaryName[index],
+                meta$boundaryType[index]
+              ),
+              class = "img-thumbnail",
+              style = "max-height: 3rem; width: auto;",
+              loading = "lazy"
+            )
           )
         }
       )
@@ -157,10 +169,13 @@ metadata_table <- function(src) {
     lapply(downloads, \(label) link_column(label, "Download")),
     lapply(resources, \(label) link_column(label, "View"))
   )
-  reactable(
+  table <- reactable(
     meta,
+    compact = TRUE,
+    wrap = FALSE,
     filterable = TRUE,
-    defaultColDef = colDef(minWidth = 160),
+    resizable = TRUE,
+    defaultColDef = colDef(minWidth = 105, vAlign = "center"),
     columns = columns[intersect(names(columns), names(meta))],
     searchable = TRUE,
     showPageSizeOptions = TRUE,
@@ -169,4 +184,5 @@ metadata_table <- function(src) {
     pageSizeOptions = c(5, 10, 25, 50, 100),
     elementId = src
   )
+  htmltools::div(class = "geobounds-metadata", table)
 }
