@@ -1,5 +1,6 @@
 *.html
 *.R
+!release-coverage.R
 *_files
 /.quarto/
 _quarto.yaml

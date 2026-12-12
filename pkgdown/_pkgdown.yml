@@ -112,7 +112,10 @@ external-articles:
   title: "Introducing geobounds"
   description: "Easy access to administrative boundaries from **geoBoundaries**"
   href: https://dieghernan.github.io/202602_geobounds/
-  
+
 redirects:
+  # Keep the original article URLs and their nested pkgdown aliases.
   - ["articles/gbauthoritative.html", "articles/gbsalb.html"]
-  - ["articles/gbhumanitarian.html", "articles/             gbocha.html"]
+  - ["articles/gbhumanitarian.html", "articles/gbocha.html"]
+  - ["articles/articles/gbauthoritative.html", "articles/gbsalb.html"]
+  - ["articles/articles/gbhumanitarian.html", "articles/gbocha.html"]

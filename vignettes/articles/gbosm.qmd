@@ -1,6 +1,7 @@
 ---
 title: "gbOSM coverage and boundary metadata"
-description: "Find selectors and native levels in the OpenStreetMap product"
+description: |
+  Browse OpenStreetMap administrative boundaries by selector and native level.
 knitr:
   opts_chunk:
     collapse: true
@@ -13,49 +14,56 @@ knitr:
     out.width: "100%"
 ---
 
-**gbOSM** uses administrative boundaries from the OpenStreetMap US
-Layercake extract. For a worked example with the parishes of Andorra, see
-[Choose OpenStreetMap administrative levels](osm.html).
-
-## Available layers
-
-The table lists published selectors by country. Search for a country or
-selector, such as `OSM7`. The selector is the value to pass to `gb_get()`
-as `adm_lvl`. The native level is the OpenStreetMap `admin_level` reported
-by the source. Its meaning varies by country.
-
 ```{r}
-#| echo: false
+#| label: setup
+#| include: false
 library(geobounds)
+library(ggplot2)
 library(dplyr)
+library(reactable)
 
-gb_get_metadata(release_type = "gbOSM") |>
-  select(
-    boundaryISO, boundaryName, boundaryType, osmAdminLevel, admUnitCount
-  ) |>
-  reactable::reactable(
-    searchable = TRUE,
-    filterable = TRUE,
-    defaultPageSize = 10,
-    columns = list(
-      boundaryISO = reactable::colDef(name = "Country code"),
-      boundaryName = reactable::colDef(name = "Country"),
-      boundaryType = reactable::colDef(name = "Selector"),
-      osmAdminLevel = reactable::colDef(name = "Native level"),
-      admUnitCount = reactable::colDef(name = "Units")
-    )
-  )
+src <- "gbOSM"
+source("release-coverage.R", local = TRUE)
 ```
 
-Use `gb_get_max_osm_lvl()` for a summary of the highest numeric native level
-by country. Consult the [OpenStreetMap conventions by
-country](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#Country_specific_values_of_the_key_admin_level=*)
-when comparing layers.
+## `r src` coverage
 
-## Source and attribution
+The map shows the highest recorded numeric OpenStreetMap `admin_level` for each
+country in the **gbOSM** release type. The meaning of a level varies by country.
+See the [OpenStreetMap conventions by
+country](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#Country_specific_values_of_the_key_admin_level=*).
 
-Record the country, selector and source snapshot date. Credit
+Boundaries come from the OpenStreetMap US Layercake extract. Record the country,
+selector and source snapshot date. Credit
 [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and
 acknowledge geoBoundaries. See the [product
 documentation](https://www.geoboundaries.org/api#osm) for formats and use
 conditions.
+
+```{r}
+#| label: map-coverage
+#| echo: false
+#| fig-cap: "Highest recorded OpenStreetMap admin_level by country in gbOSM."
+#| fig-alt: >
+#|   World map colored by the highest recorded numeric OpenStreetMap admin_level.
+#|   Gray countries have no matching numeric level in the metadata.
+coverage_map(src)
+```
+
+## `r src` metadata
+
+For field definitions, sources and licensing, see
+[the metadata vignette](metadata.html).
+
+The table lists boundary metadata and available downloads for **gbOSM**.
+Use the filters or search box to find a country, selector or native level.
+
+Pass the selector, such as `OSM7`, to `gb_get()` as `adm_lvl`. For an example
+with the parishes of Andorra, see
+[Choose OpenStreetMap administrative levels](osm.html).
+
+```{r}
+#| label: metadata
+#| echo: false
+metadata_table(src)
+```

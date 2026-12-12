@@ -1,8 +1,7 @@
 ---
 title: "gbSALB coverage and boundary metadata"
 description: |
-  gbSALB boundaries come from UN SALB, verified through
-  in-country processes and restricted to non-commercial use.
+  Browse nationally verified UN SALB boundaries for non-commercial use.
 knitr:
   opts_chunk:
     collapse: true
@@ -18,14 +17,19 @@ knitr:
 ```{r}
 #| label: setup
 #| include: false
+library(geobounds)
+library(ggplot2)
+library(dplyr)
+library(reactable)
 
 src <- "gbSALB"
+source("release-coverage.R", local = TRUE)
 ```
 
 ## `r src` coverage
 
 The map shows the highest available ADM level for each country in the
-**gbSALB** product. Current coverage includes ADM1 and ADM2 where available.
+**gbSALB** release type. Current coverage includes ADM1 and ADM2 where available.
 
 The UN SALB terms restrict use to non-commercial purposes and require
 contributor consent for changes to geometry or source content. Include “from
@@ -33,53 +37,13 @@ SALB Data, United Nations” and the national contributor's name in credits.
 See the [provider's citation and use guidance](https://www.geoboundaries.org/api#salb).
 
 ```{r}
-#| label: gbsalb-coverage
+#| label: map-coverage
 #| echo: false
-#| fig-cap: "Highest available ADM level by country: gbSALB."
+#| fig-cap: "Highest available ADM level by country in gbSALB."
 #| fig-alt: >
-#|   World choropleth map in Robinson projection. Country fill indicates the
-#|   highest available UN SALB level, ADM1 or ADM2. Gray countries have no
-#|   matching level in the metadata.
-library(geobounds)
-library(ggplot2)
-library(dplyr)
-
-world <- gb_get_world()
-max_lvl <- gb_get_max_adm_lvl(release_type = src)
-
-p <- world |>
-  mutate(boundaryISO = shapeGroup) |>
-  left_join(max_lvl) |>
-  mutate(max_lvl = factor(maxBoundaryType,
-    levels = 0:5
-  ))
-
-pal <- c("#0e221b", "#0f4a38", "#0b6e4f", "#719384", "#b9975a", "#936e28")
-
-pal_end <- pal
-names(pal_end) <- levels(p$max_lvl)
-ggplot(p) +
-  geom_sf(fill = "#e5e5e5", color = "#e5e5e5") +
-  geom_sf(aes(fill = max_lvl), color = "transparent", show.legend = TRUE) +
-  scale_fill_manual(values = pal_end, na.translate = FALSE, drop = FALSE) +
-  guides(fill = guide_legend(direction = "horizontal", nrow = 1)) +
-  coord_sf(expand = TRUE, crs = "+proj=robin") +
-  theme_void() +
-  theme(
-    plot.background = element_rect(fill = "white", color = NA),
-    text = element_text(family = "sans", face = "bold"),
-    legend.position = "bottom",
-    legend.title.position = "top",
-    legend.title = element_text(size = rel(0.75), face = "plain"),
-    legend.text = element_text(size = rel(1)),
-    legend.text.position = "right",
-    legend.key.height = unit(1, "line"),
-    legend.key.width = unit(1, "line")
-  ) +
-  labs(
-    fill = "Highest available ADM level",
-    caption = "Source: geoBoundaries (CGAZ and gbSALB metadata)"
-  )
+#|   World map colored by the highest available UN SALB level, ADM1 or ADM2.
+#|   Gray countries have no matching level in the metadata.
+coverage_map(src)
 ```
 
 ## `r src` metadata
@@ -87,37 +51,11 @@ ggplot(p) +
 For field definitions, sources and licensing, see
 [the metadata vignette](metadata.html).
 
-The table lists boundary metadata and archive links for **gbSALB**. Use
-the filters or search box to find a country or ADM level.
+The table lists boundary metadata and available downloads for **gbSALB**.
+Use the filters or search box to find a country or ADM level.
 
 ```{r}
 #| label: metadata
 #| echo: false
-meta <- gb_get_metadata(release_type = src) |>
-  select(
-    boundaryISO, boundaryName, boundaryType, boundarySource, boundaryLicense,
-    admUnitCount, gpkgDownloadURL, gjDownloadURL, staticDownloadLink
-  )
-
-download_link <- function(value) {
-  htmltools::tags$a(href = value, class = "external-link", "Download")
-}
-
-library(reactable)
-reactable::reactable(
-  meta,
-  filterable = TRUE,
-  defaultColDef = colDef(minWidth = 160),
-  columns = list(
-    gpkgDownloadURL = colDef(name = "GeoPackage", cell = download_link),
-    gjDownloadURL = colDef(name = "GeoJSON", cell = download_link),
-    staticDownloadLink = colDef(name = "ZIP bundle", cell = download_link)
-  ),
-  searchable = TRUE,
-  showPageSizeOptions = TRUE,
-  paginationType = "jump",
-  defaultPageSize = 5,
-  pageSizeOptions = c(5, 10, 25, 50, 100),
-  elementId = src
-)
+metadata_table(src)
 ```

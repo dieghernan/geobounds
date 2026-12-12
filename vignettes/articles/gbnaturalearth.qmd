@@ -1,6 +1,7 @@
 ---
 title: "gbNaturalEarth coverage and boundary metadata"
-description: "Find Natural Earth layers for overview and reference maps"
+description: |
+  Browse Natural Earth administrative boundaries for overview and reference maps.
 knitr:
   opts_chunk:
     collapse: true
@@ -13,103 +14,53 @@ knitr:
     out.width: "100%"
 ---
 
-**gbNaturalEarth** uses Natural Earth's 1:10 million-scale cultural vector
-data and its default de facto boundary view. Use it for overview and
-reference maps. The catalog covers countries and areas at ADM0, available
-first-level subdivisions at ADM1 and U.S. counties at ADM2.
+```{r}
+#| label: setup
+#| include: false
+library(geobounds)
+library(ggplot2)
+library(dplyr)
+library(reactable)
 
-## Available layers
+src <- "gbNaturalEarth"
+source("release-coverage.R", local = TRUE)
+```
 
-The table lists published layers by country. Search by country or filter by
-ADM level. The source version and scale describe the Natural Earth input.
+## `r src` coverage
+
+The map shows the highest available ADM level for each country in the
+**gbNaturalEarth** release type. Coverage includes countries and areas at ADM0,
+available first-level subdivisions at ADM1 and U.S. counties at ADM2.
+
+This release uses Natural Earth's 1:10 million-scale cultural vector data and
+default de facto boundary view. Natural Earth data are in the [public
+domain](https://www.naturalearthdata.com/about/terms-of-use/). The suggested
+credit is “Made with Natural Earth.” Record the country, ADM level and source
+version and acknowledge geoBoundaries. See the [product
+documentation](https://www.geoboundaries.org/api#natural-earth) for details.
 
 ```{r}
+#| label: map-coverage
 #| echo: false
-library(geobounds)
-library(dplyr)
+#| fig-cap: "Highest available ADM level by country in gbNaturalEarth."
+#| fig-alt: >
+#|   World map colored by the highest available Natural Earth level, ADM0, ADM1
+#|   or ADM2. Gray countries have no matching level in the metadata.
+coverage_map(src)
+```
 
-meta <- gb_get_metadata(release_type = "gbNaturalEarth") |>
-  select(!where(is.list))
+## `r src` metadata
 
+For field definitions, sources and licensing, see
+[the metadata vignette](metadata.html).
 
-meta$boundarySourceURL <- paste0(
-  '<a href="', meta$boundarySourceURL,
-  '" class="external-link">Link</i></a>'
-)
-meta$sourceURL <- paste0(
-  '<a href="', meta$sourceURL,
-  '" class="external-link">Link</i></a>'
-)
+The table lists boundary metadata and available downloads for
+**gbNaturalEarth**. Use the filters or search box to find a country or ADM level.
 
-meta$metadataURL <- paste0(
-  '<a href="', meta$metadataURL,
-  '" class="external-link">Link</i></a>'
-)
-
-meta$schemaURL <- paste0(
-  '<a href="', meta$schemaURL,
-  '" class="external-link">Link</i></a>'
-)
-
-meta$manifestURL <- paste0(
-  '<a href="', meta$manifestURL,
-  '" class="external-link">Link</i></a>'
-)
-
-meta$licenseSource <- paste0(
-  '<a href="', meta$licenseSource,
-  '" class="external-link">Link</i></a>'
-)
-meta$fieldDictionaryURL <- paste0(
-  '<a href="', meta$fieldDictionaryURL,
-  '" class="external-link">Link</i></a>'
-)
-
-meta$staticDownloadLink <- paste0(
-  '<a href="', meta$staticDownloadLink,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$gjDownloadURL <- paste0(
-  '<a href="', meta$gjDownloadURL,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-
-meta$gpkgDownloadURL <- paste0(
-  '<a href="', meta$gpkgDownloadURL,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-meta$sourceDownloadURL <- paste0(
-  '<a href="', meta$sourceDownloadURL,
-  '" class="external-link"><i class="fa-solid fa-download"></i></a>'
-)
-
-
-library(reactable)
-reactable::reactable(meta,
-  filterable = TRUE,
-  columns = list(
-    boundarySourceURL = colDef(html = TRUE, align = "center"),
-    sourceURL = colDef(html = TRUE, align = "center"),
-    licenseSource = colDef(html = TRUE, align = "center"),
-    metadataURL = colDef(html = TRUE, align = "center"),
-    staticDownloadLink = colDef(html = TRUE, align = "center"),
-    schemaURL = colDef(html = TRUE, align = "center"),
-    manifestURL = colDef(html = TRUE, align = "center"),
-    gjDownloadURL = colDef(html = TRUE, align = "center"),
-    gpkgDownloadURL = colDef(html = TRUE, align = "center"),
-    fieldDictionaryURL = colDef(html = TRUE, align = "center"),
-    sourceDownloadURL = colDef(html = TRUE, align = "center")
-  ),
-  searchable = TRUE,
-  showPageSizeOptions = TRUE,
-  paginationType = "jump",
-  defaultPageSize = 5,
-  pageSizeOptions = c(5, 10, 25, 50, 100),
-  elementId = "gbNaturalEarth"
-)
+```{r}
+#| label: metadata
+#| echo: false
+metadata_table(src)
 ```
 
 ## Download a layer
@@ -121,10 +72,3 @@ GeoPackage. The metadata also link to the original Natural Earth files.
 #| eval: false
 gb_get("Andorra", adm_lvl = "ADM1", release_type = "gbNaturalEarth")
 ```
-
-Natural Earth data are in the [public
-domain](https://www.naturalearthdata.com/about/terms-of-use/). The suggested
-credit is “Made with Natural Earth.” Record the country, ADM level and source
-version and acknowledge geoBoundaries. See the [product
-documentation](https://www.geoboundaries.org/api#natural-earth) for
-details and available formats.

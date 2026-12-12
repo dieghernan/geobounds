@@ -151,6 +151,37 @@ test_that("a failed refresh preserves the cached boundary archive", {
   )
 })
 
+test_that("a failed boundary save reports the error and removes the download", {
+  cache_dir <- local_test_cache()
+  release_dir <- file.path(cache_dir, "gbOpen")
+  archive <- file.path(release_dir, "boundary.zip")
+  dir.create(archive, recursive = TRUE)
+  sentinel <- file.path(archive, "keep.txt")
+  writeLines("keep", sentinel)
+
+  record <- metadata_record("ESP", "ADM0")
+  record$staticDownloadLink <- "https://example.com/boundary.zip"
+  local_metadata_responses(list(`gbOpen/ESP/ADM0` = record))
+  fixture <- test_path("fixtures", "boundary-flat.zip")
+  local_mocked_bindings(
+    gb_hlp_download_to_path = function(request, path) {
+      file.copy(fixture, path)
+      httr2::response(status_code = 200L, url = request$url)
+    }
+  )
+
+  expect_error(
+    gb_get("ESP", overwrite = TRUE, cache_dir = cache_dir),
+    "Could not save the boundary file",
+    class = "rlang_error"
+  )
+  expect_identical(readLines(sentinel), "keep")
+  expect_identical(
+    list.files(release_dir, all.files = TRUE, no.. = TRUE),
+    "boundary.zip"
+  )
+})
+
 test_that("boundary archives are read with top-level or nested shapefiles", {
   cache_dir <- local_test_cache("geobounds-test-archive-layouts-")
   release_dir <- file.path(cache_dir, "gbOpen")
