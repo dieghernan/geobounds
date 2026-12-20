@@ -9,7 +9,9 @@
   and the `gb_get_adm*()` wrappers now read the boundary archives that
   **geoBoundaries** has built since November 2026, which hold each
   shapefile in a nested ZIP archive instead of at the top level
-  ([\#20](https://github.com/dieghernan/geobounds/issues/20)).
+  ([@claudiofronterre](https://github.com/claudiofronterre)
+  [\#20](https://github.com/dieghernan/geobounds/issues/20),
+  [\#21](https://github.com/dieghernan/geobounds/issues/21)).
 - [`gb_get()`](https://dieghernan.github.io/geobounds/dev/reference/gb_get.md)
   and its ADM wrappers now download GeoPackages for `gbOCHA`, `gbSALB`,
   `gbOSM` and `gbNaturalEarth`. The retired `gbHumanitarian` and

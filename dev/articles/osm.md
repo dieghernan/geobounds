@@ -86,7 +86,7 @@ parish_metadata |> select(productReleaseId, boundaryLicense)
 #> # A tibble: 1 × 2
 #>   productReleaseId boundaryLicense
 #>   <chr>            <chr>          
-#> 1 gbosm-20261209   ODbL 1.0
+#> 1 gbosm-20261216   ODbL 1.0
 parish_metadata$validity[[1]]$start$value
 #> [1] "2026-11-28"
 ```
