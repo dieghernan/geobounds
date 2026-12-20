@@ -45,8 +45,8 @@ conditions.
 #| echo: false
 #| fig-cap: "Highest recorded OpenStreetMap admin_level by country in gbOSM."
 #| fig-alt: >
-#|   World map colored by the highest recorded numeric OpenStreetMap admin_level.
-#|   Gray countries have no matching numeric level in the metadata.
+#|   World map colored by the highest recorded numeric OpenStreetMap
+#|   admin_level. Gray countries have no matching numeric level in the metadata.
 coverage_map(src)
 ```
 
