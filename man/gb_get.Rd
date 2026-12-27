@@ -79,9 +79,11 @@ selection and mapping workflows, see
 \code{vignette("geobounds", package = "geobounds")}.
 
 This function uses current API metadata and reuses cached files without
-checking for upstream changes. Historical versions cannot be selected. See
-\code{vignette("metadata", package = "geobounds")} for cache limitations
-and provenance.
+checking for upstream changes. The metadata are saved in the cache directory
+and used only when the connection fails, so a previous request can be
+repeated offline. Historical versions cannot be selected. See
+\code{vignette("metadata", package = "geobounds")} for cache limitations and
+provenance.
 
 The \code{"gbOpen"} product is read from ZIP shapefile bundles. The other
 supported products are read from their standardized GeoPackages.

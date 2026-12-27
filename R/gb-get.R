@@ -20,9 +20,11 @@
 #' `vignette("geobounds", package = "geobounds")`.
 #'
 #' This function uses current API metadata and reuses cached files without
-#' checking for upstream changes. Historical versions cannot be selected. See
-#' `vignette("metadata", package = "geobounds")` for cache limitations
-#' and provenance.
+#' checking for upstream changes. The metadata are saved in the cache directory
+#' and used only when the connection fails, so a previous request can be
+#' repeated offline. Historical versions cannot be selected. See
+#' `vignette("metadata", package = "geobounds")` for cache limitations and
+#' provenance.
 #'
 #' The `"gbOpen"` product is read from ZIP shapefile bundles. The other
 #' supported products are read from their standardized GeoPackages.
@@ -148,10 +150,11 @@ gb_get <- function(
   country <- gbnds_dev_country2iso(country)
   gb_hlp_license_notice(source)
 
-  meta_df <- gb_get_metadata(
+  meta_df <- gb_hlp_query_metadata(
     country = country,
     adm_lvl = adm_lvl,
-    release_type = source
+    release_type = source,
+    cache_dir = cache_dir
   )
 
   if (nrow(meta_df) == 0) {
@@ -246,6 +249,16 @@ gbnds_dev_shp_query <- function(
   )
 }
 
+#' Read a shapefile from a boundary archive
+#'
+#' @param file_local A path to a ZIP archive.
+#' @param simplified A logical value. If `TRUE`, read simplified boundaries.
+#'
+#' @returns
+#' An [sf][sf::st_sf] object from \CRANpkg{sf} with standardized
+#' geometries and text encoding.
+#'
+#' @noRd
 gb_hlp_read_shapefile <- function(file_local, simplified) {
   # Select the requested shapefile from the archive.
   shp_zip <- gb_hlp_list_archive(file_local)
@@ -262,6 +275,17 @@ gb_hlp_read_shapefile <- function(file_local, simplified) {
   gbnds_dev_sf_helper(sf::read_sf(shp_read))
 }
 
+#' Read boundaries from a GeoPackage
+#'
+#' @param path A path to a GeoPackage.
+#' @param country A character vector of ISO 3166-1 alpha-3 codes or `"ALL"` for
+#'   CGAZ files. If `NULL`, read the file without filtering by country.
+#'
+#' @returns
+#' An [sf][sf::st_sf] object from \CRANpkg{sf} with standardized
+#' geometries and text encoding.
+#'
+#' @noRd
 gb_hlp_read_gpkg <- function(path, country = NULL) {
   data <- tryCatch(
     if (is.null(country)) {
@@ -269,15 +293,73 @@ gb_hlp_read_gpkg <- function(path, country = NULL) {
     } else {
       gb_hlp_read_cgaz(path, country)
     },
-    error = \(cnd) gb_hlp_abort_invalid_boundary(path, "GeoPackage", cnd)
+    error = \(cnd) gb_hlp_abort_unreadable_gpkg(path, cnd)
   )
   gbnds_dev_sf_helper(data)
 }
 
+#' Report a GeoPackage read error
+#'
+#' Remove the file only when it cannot be opened as a GeoPackage.
+#'
+#' @param path A path to a GeoPackage.
+#' @param cnd The original error condition.
+#' @param call The call to display in the error message.
+#'
+#' @returns
+#' This function always throws an error.
+#'
+#' @noRd
+gb_hlp_abort_unreadable_gpkg <- function(path, cnd, call = parent.frame()) {
+  layers <- tryCatch(sf::st_layers(path)$name, error = \(e) NULL)
+  if (length(layers) == 0L) {
+    gb_hlp_abort_invalid_boundary(path, "GeoPackage", cnd, call)
+  }
+
+  # The file opens, so only the layer or the country query failed. This also
+  # runs on temporary downloads, so refer to the cached copy in general terms.
+  cli::cli_abort(
+    c(
+      "Could not read the boundaries in GeoPackage {.file {basename(path)}}.",
+      "i" = paste0(
+        "Any cached copy was kept. Set {.arg overwrite} to {.code TRUE} to ",
+        "download a fresh copy."
+      )
+    ),
+    call = call,
+    parent = cnd
+  )
+}
+
+#' Build the path of a cached boundary file
+#'
+#' Create the cache directory when it does not exist.
+#'
+#' @param filename A file name.
+#' @param subdir The cache subdirectory for the file.
+#' @param cache_dir A path to a cache directory. If `NULL`, use the active cache
+#'   directory.
+#'
+#' @returns
+#' A [character][base::character] scalar containing the file path.
+#'
+#' @noRd
 gb_hlp_boundary_path <- function(filename, subdir, cache_dir) {
   file.path(gb_hlp_cachedir(cache_dir), subdir, filename)
 }
 
+#' Read a cached boundary file or download it
+#'
+#' @param path The path of the cached file.
+#' @param url The download URL. It is evaluated only when a download is needed.
+#' @inheritParams gb_get quiet overwrite
+#' @param read_file A function that takes a file path and returns boundaries.
+#'
+#' @returns
+#' The value returned by `read_file` or [`NULL`][base::NULL] when the URL is
+#' `NULL` or the download fails.
+#'
+#' @noRd
 gb_hlp_read_boundary <- function(path, url, quiet, overwrite, read_file) {
   if (!overwrite && file.exists(path)) {
     if (!quiet) {
@@ -317,10 +399,32 @@ gb_hlp_read_boundary <- function(path, url, quiet, overwrite, read_file) {
   boundary
 }
 
+#' Download a file to a path
+#'
+#' @param request An [httr2 request][httr2::request] object from
+#'   \CRANpkg{httr2}.
+#' @param path A path to save the response body.
+#'
+#' @returns
+#' An [httr2 response][httr2::response] object from \CRANpkg{httr2} or
+#' [`NULL`][base::NULL] when the connection fails.
+#'
+#' @noRd
 gb_hlp_download_to_path <- function(request, path) {
   gb_hlp_req_perform(request, path = path)
 }
 
+#' Remove an invalid boundary file and report the error
+#'
+#' @param path A path to the invalid file.
+#' @param type The file type to display in the error message.
+#' @param cnd The original error condition or `NULL`.
+#' @param call The call to display in the error message.
+#'
+#' @returns
+#' This function always throws an error.
+#'
+#' @noRd
 gb_hlp_abort_invalid_boundary <- function(
   path,
   type,

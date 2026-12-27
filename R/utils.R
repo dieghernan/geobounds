@@ -516,6 +516,15 @@ gb_abort_if_not <- function(
   invisible(NULL)
 }
 
+#' Validate a release type
+#'
+#' @param release_type A release type to validate.
+#' @param call The call to display in the error message.
+#'
+#' @returns
+#' A [character][base::character] scalar containing the release type.
+#'
+#' @noRd
 gb_hlp_release_type <- function(release_type, call = parent.frame()) {
   choices <- c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
   retired <- c(gbHumanitarian = "gbOCHA", gbAuthoritative = "gbSALB")

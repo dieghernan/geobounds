@@ -65,6 +65,7 @@ test_that("metadata keeps successes alongside missing boundaries", {
 })
 
 test_that("metadata returns an empty table when the connection fails", {
+  local_test_cache()
   local_failed_connection()
 
   expect_message(
@@ -87,6 +88,47 @@ test_that("metadata keeps successes alongside failed connections", {
   )
 
   expect_identical(result$boundaryISO, "AND")
+})
+
+test_that("saved metadata are used only when the connection fails", {
+  record <- metadata_record("ESP", "ADM0")
+  local_metadata_responses(list(`gbOpen/ESP/ADM0` = record))
+  online <- gb_get_metadata("ESP", "adm0")
+
+  status <- 404L
+  withr::local_options(httr2_mock = function(req) {
+    httr2::response(status_code = status, url = req$url)
+  })
+  expect_message(result <- gb_get_metadata("ESP", "adm0"), "404")
+  expect_identical(nrow(result), 0L)
+  status <- 502L
+  expect_message(result <- gb_get_metadata("ESP", "adm0"), "502")
+  expect_identical(nrow(result), 0L)
+
+  local_failed_connection()
+  expect_message(
+    offline <- gb_get_metadata("ESP", "adm0"),
+    "Using metadata saved on"
+  )
+  expect_identical(offline, online)
+
+  # A corrupt copy or a cleared cache gives the usual empty result.
+  path <- gb_hlp_metadata_path("gbOpen/ESP/ADM0")
+  writeLines("{", path)
+  expect_message(result <- gb_get_metadata("ESP", "adm0"), "Could not connect")
+  expect_identical(nrow(result), 0L)
+  gb_clear_cache(quiet = TRUE)
+  expect_false(file.exists(path))
+})
+
+test_that("metadata queries continue when the response cannot be saved", {
+  record <- metadata_record("ESP", "ADM0")
+  local_metadata_responses(list(`gbOpen/ESP/ADM0` = record))
+  blocked <- dirname(gb_hlp_metadata_path("gbOpen/ESP/ADM0"))
+  writeLines("not a directory", blocked)
+
+  expect_identical(gb_get_metadata("ESP", "adm0")$boundaryISO, "ESP")
+  expect_identical(readLines(blocked), "not a directory")
 })
 
 test_that("live metadata is available for each remaining product", {

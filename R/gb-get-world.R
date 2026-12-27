@@ -114,10 +114,29 @@ gb_get_world <- function(
 #' @export
 gb_get_cgaz <- gb_get_world
 
+#' Build the name of a CGAZ GeoPackage
+#'
+#' @param adm_lvl A validated ADM level, such as `"ADM0"`.
+#'
+#' @returns
+#' A [character][base::character] scalar containing the file name.
+#'
+#' @noRd
 gb_hlp_cgaz_filename <- function(adm_lvl) {
   paste0("geoBoundariesCGAZ_", adm_lvl, ".gpkg")
 }
 
+#' Find the download URL of a CGAZ GeoPackage
+#'
+#' @param adm_lvl A validated ADM level, such as `"ADM0"`.
+#' @param quiet A logical value. If `TRUE`, do not show request progress.
+#'
+#' @returns
+#' A [character][base::character] scalar containing the URL or
+#' [`NULL`][base::NULL] when the request for the file manifest fails or the
+#' manifest does not list exactly one URL.
+#'
+#' @noRd
 gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
   manifest_url <- "https://www.geoboundaries.org/data/current/files.json"
   response <- gb_hlp_req_perform(gb_hlp_request(manifest_url, quiet = quiet))
@@ -160,6 +179,16 @@ gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
   urls[[1L]]
 }
 
+#' Read selected countries from a CGAZ GeoPackage
+#'
+#' @param path A path to a GeoPackage.
+#' @param country A character vector of ISO 3166-1 alpha-3 codes. Use `"ALL"` to
+#'   read every country.
+#'
+#' @returns
+#' An [sf][sf::st_sf] object from \CRANpkg{sf}.
+#'
+#' @noRd
 gb_hlp_read_cgaz <- function(path, country) {
   layers <- sf::st_layers(path)
   layer <- layers$name[[which.max(layers$features)]]

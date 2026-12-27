@@ -54,6 +54,10 @@ Returns boundary metadata from the
 This function queries \verb{/api/current} and does not select historical versions.
 See \code{vignette("metadata", package = "geobounds")} for column definitions,
 type conversions, availability, licensing and reproducible workflows.
+
+Each successful response is saved in the active cache directory. It is used
+only when the connection fails and the same query is repeated. A message
+shows the date when the metadata were saved.
 }
 \examples{
 \dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true") || interactive()) withAutoprint(\{ # examplesIf}

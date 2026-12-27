@@ -98,7 +98,7 @@ test_that("boundary downloads report download and cache messages", {
 
 test_that("failed boundary downloads return NULL", {
   local_mocked_bindings(
-    gb_get_metadata = function(...) {
+    gb_hlp_query_metadata = function(...) {
       dplyr::tibble(staticDownloadLink = c("failed", "also-failed"))
     },
     gbnds_dev_shp_query = function(...) NULL
@@ -186,6 +186,38 @@ test_that("boundary requests return NULL without a connection", {
   expect_null(result)
 })
 
+test_that("a previous boundary request can be repeated offline", {
+  cache_dir <- local_test_cache()
+  dir.create(file.path(cache_dir, "gbOpen"))
+  archive <- file.path(cache_dir, "gbOpen", "boundary.zip")
+  file.copy(test_path("fixtures", "boundary-flat.zip"), archive)
+  record <- metadata_record("ESP", "ADM0")
+  record$staticDownloadLink <- "https://example.com/boundary.zip"
+  local_metadata_responses(list(`gbOpen/ESP/ADM0` = record))
+  online <- gb_get("ESP", cache_dir = cache_dir)
+
+  local_failed_connection()
+  expect_message(
+    offline <- gb_get("ESP", cache_dir = cache_dir),
+    "Using metadata saved on"
+  )
+  expect_identical(offline, online)
+
+  # Combine the saved countries and report the missing one.
+  expect_message(
+    partial <- gb_get(c("ESP", "PRT"), cache_dir = cache_dir),
+    "Could not connect.*PRT"
+  )
+  expect_identical(partial, online)
+
+  unlink(archive)
+  expect_message(
+    result <- gb_get("ESP", cache_dir = cache_dir),
+    "Could not connect.*boundary.zip"
+  )
+  expect_null(result)
+})
+
 test_that("a failed boundary save reports the error and removes the download", {
   cache_dir <- local_test_cache()
   release_dir <- file.path(cache_dir, "gbOpen")
@@ -259,7 +291,7 @@ test_that("mixed downloads retain successes when the failure is first", {
     )
   )
   local_mocked_bindings(
-    gb_get_metadata = function(...) {
+    gb_hlp_query_metadata = function(...) {
       dplyr::tibble(staticDownloadLink = c("failed", "AND", "VAT"))
     },
     gbnds_dev_shp_query = function(url, ...) {
@@ -287,7 +319,7 @@ test_that("mixed downloads retain successes when the failure is last", {
     )
   )
   local_mocked_bindings(
-    gb_get_metadata = function(...) {
+    gb_hlp_query_metadata = function(...) {
       dplyr::tibble(staticDownloadLink = c("AND", "VAT", "failed"))
     },
     gbnds_dev_shp_query = function(url, ...) {
@@ -332,7 +364,7 @@ test_that("failed GeoPackage downloads return NULL without caching a file", {
   cache_dir <- local_test_cache()
   url <- "https://example.com/usa.gpkg"
   local_mocked_bindings(
-    gb_get_metadata = function(...) dplyr::tibble(gpkgDownloadURL = url)
+    gb_hlp_query_metadata = function(...) dplyr::tibble(gpkgDownloadURL = url)
   )
   withr::local_options(httr2_mock = function(req) {
     expect_identical(req$url, url)

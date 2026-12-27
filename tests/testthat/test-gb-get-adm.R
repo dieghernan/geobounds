@@ -59,7 +59,7 @@ test_that("live gbSALB downloads read the published GeoPackage", {
   result <- gb_get_adm2("BDI", release_type = "gbSALB", cache_dir = cache_dir)
   expect_s3_class(result, "sf")
   expect_identical(unique(result$shapeType), "ADM2")
-  expect_match(list.files(cache_dir, recursive = TRUE), "[.]gpkg$")
+  expect_match(list.files(file.path(cache_dir, "gbSALB")), "[.]gpkg$")
 })
 
 test_that("ADM wrappers resolve country names and codes for one request", {

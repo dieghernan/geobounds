@@ -300,9 +300,14 @@ from CGAZ output when present.
 ## Preserve data provenance
 
 `gb_get_metadata()` queries `/api/current`. `gb_get()` uses the file URLs in
-those metadata. `gb_get_world()` consults the current file manifest when it
-needs to download a CGAZ GeoPackage. A valid cached copy can be read offline
-with `overwrite = FALSE`.
+those metadata. Both functions save each API response in the cache directory. If
+the connection fails, they use the response saved for the same query and show
+the date when it was saved. A `gb_get()` request can therefore be repeated
+offline while its metadata and boundary files remain in the cache.
+
+`gb_get_world()` consults the current file manifest only when it needs to
+download a CGAZ GeoPackage. A valid cached copy can be read offline with
+`overwrite = FALSE`.
 
 The cache reuses files by name. Current metadata can therefore describe a
 different version from cached geometry. `overwrite = TRUE` requests a fresh

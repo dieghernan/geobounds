@@ -172,6 +172,42 @@ test_that("world boundaries remove an unreadable cached GeoPackage", {
   expect_identical(list.files(dirname(path)), filename)
 })
 
+test_that("a failed country query preserves the cached GeoPackage", {
+  cache_dir <- local_test_cache()
+  cgaz_dir <- file.path(cache_dir, "CGAZ")
+  dir.create(cgaz_dir)
+  filename <- "geoBoundariesCGAZ_ADM0.gpkg"
+  path <- file.path(cgaz_dir, filename)
+  boundary <- sf::st_sf(
+    other = "AND",
+    geometry = sf::st_sfc(sf::st_point(c(0, 0)), crs = 4326)
+  )
+  sf::st_write(boundary, path, quiet = TRUE)
+  fixture <- withr::local_tempfile(fileext = ".gpkg")
+  sf::st_write(boundary, fixture, quiet = TRUE)
+  checksum <- tools::md5sum(path)
+  local_mocked_bindings(
+    gb_hlp_cgaz_url = function(...) paste0("https://example.com/", filename),
+    gb_hlp_download_to_path = function(request, path) {
+      file.copy(fixture, path)
+      httr2::response(status_code = 200L, url = request$url)
+    }
+  )
+
+  for (overwrite in c(FALSE, TRUE)) {
+    # GDAL also reports the failed query as a warning.
+    expect_error(
+      suppressWarnings(
+        gb_get_world("Andorra", overwrite = overwrite, cache_dir = cache_dir)
+      ),
+      "Any cached copy was kept",
+      class = "rlang_error"
+    )
+    expect_identical(tools::md5sum(path), checksum)
+  }
+  expect_identical(gb_get_world(cache_dir = cache_dir)$other, "AND")
+})
+
 test_that("world refreshes replace the cache only with a readable GeoPackage", {
   cache_dir <- local_test_cache()
   cgaz_dir <- file.path(cache_dir, "CGAZ")
