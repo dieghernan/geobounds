@@ -29,6 +29,12 @@
   an error that names their replacements, `gbOCHA` and `gbSALB`
   ([\#22](https://github.com/dieghernan/geobounds/issues/22)).
 - [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
+  and
+  [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
+  now save the metadata of each request in the cache directory and use
+  them when the connection fails, so a previous request can be repeated
+  offline.
+- [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
   and its ADM wrappers now return an error when `simplified = TRUE` is
   used with a release type other than `gbOpen`.
 - [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
@@ -54,7 +60,7 @@
   ([\#23](https://github.com/dieghernan/geobounds/issues/23)).
 - [`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
   can now read cached GeoPackages offline and preserves them if a
-  refresh fails.
+  refresh or a country query fails.
 - [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/reference/gb_set_cache_dir.md)
   no longer creates the new directory when another one is already saved
   and `overwrite = FALSE`. With `install = TRUE`, relative paths are now

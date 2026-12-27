@@ -306,9 +306,15 @@ removes the `id` column from CGAZ output when present.
 [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
 queries `/api/current`.
 [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
-uses the file URLs in those metadata.
+uses the file URLs in those metadata. Both functions save each API
+response in the cache directory. If the connection fails, they use the
+response saved for the same query and show the date when it was saved. A
+[`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
+request can therefore be repeated offline while its metadata and
+boundary files remain in the cache.
+
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
-consults the current file manifest when it needs to download a CGAZ
+consults the current file manifest only when it needs to download a CGAZ
 GeoPackage. A valid cached copy can be read offline with
 `overwrite = FALSE`.
 

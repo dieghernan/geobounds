@@ -129,7 +129,8 @@ desirability:
 
 - Every user-facing function should be exported and have roxygen2
   documentation.
-- Internal functions should not have roxygen documentation.
+- Internal functions should be documented with roxygen2 comments and use
+  `@noRd` to prevent `.Rd` files from being generated.
 - Wrap roxygen2 comments to 80 characters.
 - Whenever you add a new (non-internal) documentation topic, also add
   the topic to `_pkgdown.yml`.

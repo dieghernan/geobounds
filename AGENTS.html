@@ -144,7 +144,7 @@
 <div class="section level3">
 <h3 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a></h3>
 <ul><li>Every user-facing function should be exported and have roxygen2 documentation.</li>
-<li>Internal functions should not have roxygen documentation.</li>
+<li>Internal functions should be documented with roxygen2 comments and use <code>@noRd</code> to prevent <code>.Rd</code> files from being generated.</li>
 <li>Wrap roxygen2 comments to 80 characters.</li>
 <li>Whenever you add a new (non-internal) documentation topic, also add the topic to <code>_pkgdown.yml</code>.</li>
 <li>Always re-document the package after changing a roxygen2 comment.</li>

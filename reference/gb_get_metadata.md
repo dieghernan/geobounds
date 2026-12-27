@@ -68,6 +68,10 @@ versions. See
 for column definitions, type conversions, availability, licensing and
 reproducible workflows.
 
+Each successful response is saved in the active cache directory. It is
+used only when the connection fails and the same query is repeated. A
+message shows the date when the metadata were saved.
+
 ## References
 
 Runfola et al. (2020) "geoBoundaries: A global database of political

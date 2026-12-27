@@ -131,6 +131,9 @@ If no records are returned, the result is an empty tibble with no columns.</p>
     <p>This function queries <code>/api/current</code> and does not select historical versions.
 See <code><a href="../articles/metadata.html">vignette("metadata", package = "geobounds")</a></code> for column definitions,
 type conversions, availability, licensing and reproducible workflows.</p>
+<p>Each successful response is saved in the active cache directory. It is used
+only when the connection fails and the same query is repeated. A message
+shows the date when the metadata were saved.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

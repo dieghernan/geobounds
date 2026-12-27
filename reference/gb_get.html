@@ -175,9 +175,11 @@ available. Some products can include features with empty geometries.</p>
 selection and mapping workflows, see
 <code><a href="../articles/geobounds.html">vignette("geobounds", package = "geobounds")</a></code>.</p>
 <p>This function uses current API metadata and reuses cached files without
-checking for upstream changes. Historical versions cannot be selected. See
-<code><a href="../articles/metadata.html">vignette("metadata", package = "geobounds")</a></code> for cache limitations
-and provenance.</p>
+checking for upstream changes. The metadata are saved in the cache directory
+and used only when the connection fails, so a previous request can be
+repeated offline. Historical versions cannot be selected. See
+<code><a href="../articles/metadata.html">vignette("metadata", package = "geobounds")</a></code> for cache limitations and
+provenance.</p>
 <p>The <code>"gbOpen"</code> product is read from ZIP shapefile bundles. The other
 supported products are read from their standardized GeoPackages.</p>
 <p>The <code>"gbSALB"</code> product covers only ADM1 and ADM2, so set <code>adm_lvl</code>

@@ -108,8 +108,9 @@ selection and mapping workflows, see
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/geobounds.md).
 
 This function uses current API metadata and reuses cached files without
-checking for upstream changes. Historical versions cannot be selected.
-See
+checking for upstream changes. The metadata are saved in the cache
+directory and used only when the connection fails, so a previous request
+can be repeated offline. Historical versions cannot be selected. See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
 for cache limitations and provenance.
 
