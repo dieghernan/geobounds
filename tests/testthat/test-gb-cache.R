@@ -71,6 +71,7 @@ test_that("persistent cache configuration supports overwrite", {
     "already saved",
     class = "rlang_error"
   )
+  expect_false(dir.exists(second_cache))
 
   expect_silent(gb_set_cache_dir(
     second_cache,
@@ -80,6 +81,19 @@ test_that("persistent cache configuration supports overwrite", {
   ))
 
   expect_identical(readLines(config_file), second_cache)
+})
+
+test_that("relative cache directories are saved as absolute paths", {
+  config_dir <- local_test_user_config_dir()
+  withr::local_dir(withr::local_tempdir("geobounds-test-relative-"))
+
+  cache_dir <- gb_set_cache_dir("my-cache", install = TRUE, quiet = TRUE)
+
+  expect_identical(cache_dir, file.path(getwd(), "my-cache"))
+  expect_identical(
+    readLines(file.path(config_dir, "GEOBOUNDS_CACHE_DIR")),
+    cache_dir
+  )
 })
 
 test_that("clearing cache configuration preserves cached data", {
@@ -164,6 +178,19 @@ test_that("cache deletion checks safety before recursively deleting", {
 
   expect_error(gb_clear_cache(), class = "rlang_error")
   expect_identical(readLines(sentinel), "keep")
+})
+
+test_that("rejecting an unsafe cache directory preserves the configuration", {
+  config_dir <- local_test_user_config_dir()
+  config_file <- file.path(config_dir, "GEOBOUNDS_CACHE_DIR")
+  writeLines(config_dir, config_file)
+
+  expect_error(
+    gb_clear_cache(config = TRUE),
+    "unsafe cache directory",
+    class = "rlang_error"
+  )
+  expect_identical(readLines(config_file), config_dir)
 })
 
 test_that("cache deletion reports filesystem failures", {

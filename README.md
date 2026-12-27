@@ -40,9 +40,9 @@ of Political Administrative Boundaries. With **geobounds**, you can:
 - Check data sources and license terms with `gb_get_metadata()`.
 
 The download functions return **sf** objects. The default `gbOpen`
-product uses ZIP shapefile bundles. The development version also
-downloads GeoPackages for `gbOCHA`, `gbSALB`, `gbOSM`, `gbNaturalEarth`
-and CGAZ global composites. Check the [product
+product uses ZIP shapefile bundles. The `gbOCHA`, `gbSALB`, `gbOSM` and
+`gbNaturalEarth` products and the CGAZ global composites are downloaded
+as GeoPackages. Check the [product
 guidance](https://www.geoboundaries.org/api) for attribution and use
 conditions.
 
@@ -60,7 +60,7 @@ install.packages("geobounds")
 Check the documentation for the development version at
 <https://dieghernan.github.io/geobounds/dev/>
 
-For the GeoPackage workflow described above, install the development
+To use features that are not yet on **CRAN**, install the development
 version of **geobounds** from GitHub or **r-universe**:
 
 ``` r
@@ -131,8 +131,10 @@ alt="ADM1, ADM2 and ADM3 boundaries for Sri Lanka." />
   <https://dieghernan.github.io/geobounds/>
 - Articles on **geoBoundaries** release types:
   - [gbOpen](https://dieghernan.github.io/geobounds/articles/gbopen.html)
-  - [gbOCHA](https://dieghernan.github.io/geobounds/dev/articles/gbocha.html)
-  - [gbSALB](https://dieghernan.github.io/geobounds/dev/articles/gbsalb.html)
+  - [gbOCHA](https://dieghernan.github.io/geobounds/articles/gbocha.html)
+  - [gbSALB](https://dieghernan.github.io/geobounds/articles/gbsalb.html)
+  - [gbOSM](https://dieghernan.github.io/geobounds/articles/gbosm.html)
+  - [gbNaturalEarth](https://dieghernan.github.io/geobounds/articles/gbnaturalearth.html)
 - Explore the **geoBoundaries** homepage:
   <https://www.geoboundaries.org/>
 - Read the original paper describing the **geoBoundaries** dataset
@@ -179,7 +181,7 @@ A **BibTeX** entry for **LaTeX** users:
       title = {{geobounds}: Download Administrative Boundary Data from geoBoundaries},
       author = {Diego Hernangómez},
       year = {2026},
-      version = {1.0.1.9000},
+      version = {1.1.0},
       url = {https://dieghernan.github.io/geobounds/},
       abstract = {Provides tools to download individual country boundaries and global composite boundaries from geoBoundaries <https://www.geoboundaries.org/> across multiple administrative (ADM) levels. Returns boundaries as sf objects for mapping and spatial analysis. Runfola et al. (2020) <doi:10.1371/journal.pone.0231866> describe the underlying database.},
       doi = {10.32614/CRAN.package.geobounds},

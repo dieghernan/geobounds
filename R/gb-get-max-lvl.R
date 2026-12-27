@@ -50,7 +50,7 @@ gb_get_max_adm_lvl <- function(
     release_type = release_type
   )
 
-  if (release_type == "gbOSM" && is.character(df$boundaryType)) {
+  if (release_type == "gbOSM" && is.character(df[["boundaryType"]])) {
     native_osm <- grepl("^OSM([0-9]+|UNK)$", df$boundaryType)
     df <- df[!native_osm, ]
   }

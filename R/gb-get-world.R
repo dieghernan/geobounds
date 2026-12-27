@@ -29,7 +29,8 @@
 #'
 #' @returns
 #' An [sf][sf::st_sf] object from \CRANpkg{sf} containing the requested
-#' boundaries, or [`NULL`][base::NULL] if no matching features are returned.
+#' boundaries. Returns [`NULL`][base::NULL] if no matching features are
+#' returned, or if the request for the file manifest or the GeoPackage fails.
 #'
 #' @source
 #' - **geoBoundaries** global downloads:
@@ -119,8 +120,11 @@ gb_hlp_cgaz_filename <- function(adm_lvl) {
 
 gb_hlp_cgaz_url <- function(adm_lvl, quiet) {
   manifest_url <- "https://www.geoboundaries.org/data/current/files.json"
-  response <- httr2::req_perform(gb_hlp_request(manifest_url, quiet = quiet))
+  response <- gb_hlp_req_perform(gb_hlp_request(manifest_url, quiet = quiet))
 
+  if (is.null(response)) {
+    return(NULL)
+  }
   if (httr2::resp_is_error(response)) {
     gb_hlp_alert_http_error(manifest_url, response)
     return(NULL)

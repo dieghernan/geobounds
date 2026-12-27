@@ -64,6 +64,31 @@ test_that("metadata keeps successes alongside missing boundaries", {
   expect_identical(result$boundaryType, "ADM2")
 })
 
+test_that("metadata returns an empty table when the connection fails", {
+  local_failed_connection()
+
+  expect_message(
+    result <- gb_get_metadata("ESP", "ADM0"),
+    "Could not connect"
+  )
+
+  expect_identical(result, dplyr::tibble())
+})
+
+test_that("metadata keeps successes alongside failed connections", {
+  local_metadata_responses(list(
+    `gbOpen/ESP/ADM2` = fail_connection,
+    `gbOpen/AND/ADM2` = metadata_record("AND", "ADM2")
+  ))
+
+  expect_message(
+    result <- gb_get_metadata(c("ESP", "AND"), "ADM2"),
+    "Could not connect"
+  )
+
+  expect_identical(result$boundaryISO, "AND")
+})
+
 test_that("live metadata is available for each remaining product", {
   skip_on_cran()
   skip_if_offline("www.geoboundaries.org")

@@ -17,11 +17,14 @@ gb_set_cache_dir(
 cached files in a temporary directory. See \code{\link[base:tempdir]{base::tempdir()}}.}
 
 \item{overwrite}{A logical value. If \code{TRUE}, replace a cache directory
-already saved in the configuration file.}
+already saved in the configuration file. Used only when \code{install = TRUE}.
+In that case, the function returns an error if a directory is already saved
+and \code{overwrite = FALSE}.}
 
 \item{install}{A logical value. If \code{TRUE}, save the cache directory for use
-in future sessions. Defaults to \code{FALSE}. If \code{cache_dir} is \code{NULL}, this
-parameter is set to \code{FALSE} automatically.}
+in future sessions. Relative paths are saved as absolute paths. Defaults
+to \code{FALSE}. If \code{cache_dir} is \code{NULL}, this parameter is set to \code{FALSE}
+automatically.}
 
 \item{quiet}{A logical value. If \code{TRUE}, suppress informational messages.}
 }

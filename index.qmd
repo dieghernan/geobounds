@@ -65,9 +65,9 @@ Political Administrative Boundaries. With **geobounds**, you can:
 ```
 
 The download functions return **sf** objects. The default `gbOpen` product
-uses ZIP shapefile bundles. The development version also downloads
-GeoPackages for `gbOCHA`, `gbSALB`, `gbOSM`, `gbNaturalEarth` and CGAZ
-global composites. Check the
+uses ZIP shapefile bundles. The `gbOCHA`, `gbSALB`, `gbOSM` and
+`gbNaturalEarth` products and the CGAZ global composites are downloaded as
+GeoPackages. Check the
 [product guidance](https://www.geoboundaries.org/api) for attribution and
 use conditions.
 
@@ -85,7 +85,7 @@ install.packages("geobounds")
 Check the documentation for the development version at
 <https://dieghernan.github.io/geobounds/dev/>
 
-For the GeoPackage workflow described above, install the development version
+To use features that are not yet on **CRAN**, install the development version
 of **geobounds** from GitHub or **r-universe**:
 
 ```{r}
@@ -157,8 +157,10 @@ ggplot(sri_lanka_adm3) +
   <https://dieghernan.github.io/geobounds/>
 - Articles on **geoBoundaries** release types:
   - [gbOpen](https://dieghernan.github.io/geobounds/articles/gbopen.html)
-  - [gbOCHA](https://dieghernan.github.io/geobounds/dev/articles/gbocha.html)
-  - [gbSALB](https://dieghernan.github.io/geobounds/dev/articles/gbsalb.html)
+  - [gbOCHA](https://dieghernan.github.io/geobounds/articles/gbocha.html)
+  - [gbSALB](https://dieghernan.github.io/geobounds/articles/gbsalb.html)
+  - [gbOSM](https://dieghernan.github.io/geobounds/articles/gbosm.html)
+  - [gbNaturalEarth](https://dieghernan.github.io/geobounds/articles/gbnaturalearth.html)
 - Explore the **geoBoundaries** homepage: <https://www.geoboundaries.org/>
 - Read the original paper describing the **geoBoundaries** dataset
   [@10.1371/journal.pone.0231866].

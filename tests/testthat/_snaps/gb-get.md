@@ -16,3 +16,11 @@
         <https://www.un.org/geospatial/sites/default/files/wysiwyg_uploads/docs_uploads/SALB_DataSpecifications.pdf#page=33>
         before reusing the boundaries.
 
+# boundary requests return NULL without a connection
+
+    Code
+      result <- gb_get("ESP", cache_dir = local_test_cache())
+    Message
+      ! Could not connect to <https://www.geoboundaries.org/api/current/gbOpen/ESP/ADM0>.
+      ! No matching boundaries found. Returning `NULL`.
+

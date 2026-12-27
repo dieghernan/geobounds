@@ -24,6 +24,9 @@ local_metadata_responses <- function(responses, env = parent.frame()) {
         stop("Unexpected metadata request: ", key, call. = FALSE)
       }
       payload <- responses[[key]]
+      if (is.function(payload)) {
+        payload(req)
+      }
       httr2::response(
         status_code = if (is.null(payload)) 404L else 200L,
         url = req$url,

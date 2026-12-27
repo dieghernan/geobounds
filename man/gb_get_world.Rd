@@ -44,7 +44,8 @@ directory, or a temporary directory when none is configured. See
 }
 \value{
 An \link[sf:st_sf]{sf} object from \CRANpkg{sf} containing the requested
-boundaries, or \code{\link[base:NULL]{NULL}} if no matching features are returned.
+boundaries. Returns \code{\link[base:NULL]{NULL}} if no matching features are
+returned, or if the request for the file manifest or the GeoPackage fails.
 }
 \description{
 Returns global composite boundaries for the requested ADM level. Boundaries

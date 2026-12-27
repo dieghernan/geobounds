@@ -72,7 +72,8 @@ coverage, sources and terms for each product.
 For visualization or general mapping, the
 [simplified **gbOpen** boundaries](https://www.geoboundaries.org/simplifiedDownloads)
 have fewer vertices and are faster to render. Select them with
-`simplified = TRUE`. The standardized products provide full-resolution files.
+`simplified = TRUE`. The standardized products provide only full-resolution
+files, and requesting simplified boundaries for them returns an error.
 
 ```{r}
 #| label: norway
@@ -213,7 +214,9 @@ loads only matching features into **R**.
 For cache freshness, historical versions and preserving data provenance, see
 [the metadata vignette](metadata.html#preserve-data-provenance).
 
-To clear the cache, use `gb_clear_cache()`.
+To clear the cache, use `gb_clear_cache()`. It deletes the active cache
+directory and all its contents. Other directories passed with `cache_dir` are
+not affected.
 
 ## Spatial analysis workflows
 

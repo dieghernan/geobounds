@@ -151,6 +151,41 @@ test_that("a failed refresh preserves the cached boundary archive", {
   )
 })
 
+test_that("a failed connection preserves the cached boundary archive", {
+  cache_dir <- local_test_cache("geobounds-test-connection-failure-")
+  release_dir <- file.path(cache_dir, "gbOpen")
+  dir.create(release_dir)
+  archive <- file.path(release_dir, "boundary.zip")
+  file.copy(test_path("fixtures", "boundary-flat.zip"), archive)
+  checksum <- tools::md5sum(archive)
+  local_failed_connection()
+
+  expect_message(
+    result <- gbnds_dev_shp_query(
+      url = "https://example.com/boundary.zip",
+      subdir = "gbOpen",
+      quiet = TRUE,
+      overwrite = TRUE,
+      cache_dir = cache_dir
+    ),
+    "Could not connect"
+  )
+
+  expect_null(result)
+  expect_identical(tools::md5sum(archive), checksum)
+  expect_identical(
+    list.files(release_dir, all.files = TRUE, no.. = TRUE),
+    "boundary.zip"
+  )
+})
+
+test_that("boundary requests return NULL without a connection", {
+  local_failed_connection()
+
+  expect_snapshot(result <- gb_get("ESP", cache_dir = local_test_cache()))
+  expect_null(result)
+})
+
 test_that("a failed boundary save reports the error and removes the download", {
   cache_dir <- local_test_cache()
   release_dir <- file.path(cache_dir, "gbOpen")

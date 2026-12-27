@@ -54,6 +54,21 @@ test_that("maximum ADM levels return stable empty results", {
   expect_type(result$maxBoundaryType, "integer")
 })
 
+test_that("maximum ADM levels are empty without a connection", {
+  local_failed_connection()
+
+  expect_no_warning(
+    expect_message(
+      result <- gb_get_max_adm_lvl("ESP", release_type = "gbOSM"),
+      "Could not connect"
+    )
+  )
+  expect_identical(
+    result,
+    dplyr::tibble(boundaryISO = character(), maxBoundaryType = integer())
+  )
+})
+
 test_that("maximum ADM levels reject malformed metadata", {
   local_mocked_bindings(
     gb_get_metadata = function(...) {

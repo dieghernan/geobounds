@@ -43,3 +43,16 @@ test_that("an empty OSM catalog returns a typed table", {
     dplyr::tibble(boundaryISO = character(), maxOsmAdminLevel = integer())
   )
 })
+
+test_that("maximum OSM levels are empty without a connection", {
+  local_failed_connection()
+
+  expect_message(
+    result <- gb_get_max_osm_lvl("AND"),
+    "Could not connect"
+  )
+  expect_identical(
+    result,
+    dplyr::tibble(boundaryISO = character(), maxOsmAdminLevel = integer())
+  )
+})

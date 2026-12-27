@@ -20,10 +20,13 @@
 #' @param cache_dir A path to a cache directory. If `NULL`, the function stores
 #'   cached files in a temporary directory. See [base::tempdir()].
 #' @param install A logical value. If `TRUE`, save the cache directory for use
-#'   in future sessions. Defaults to `FALSE`. If `cache_dir` is `NULL`, this
-#'   parameter is set to `FALSE` automatically.
+#'   in future sessions. Relative paths are saved as absolute paths. Defaults
+#'   to `FALSE`. If `cache_dir` is `NULL`, this parameter is set to `FALSE`
+#'   automatically.
 #' @param overwrite A logical value. If `TRUE`, replace a cache directory
-#'   already saved in the configuration file.
+#'   already saved in the configuration file. Used only when `install = TRUE`.
+#'   In that case, the function returns an error if a directory is already saved
+#'   and `overwrite = FALSE`.
 #'
 #' @returns
 #' A [character][base::character] scalar containing the path to the cache
@@ -114,6 +117,24 @@ gb_set_cache_dir <- function(
   # Expand the cache directory path.
   cache_dir <- path.expand(cache_dir)
 
+  if (install) {
+    config_dir <- gb_hlp_user_dir("geobounds", "config")
+    geobounds_file <- file.path(config_dir, "GEOBOUNDS_CACHE_DIR")
+
+    # Check the saved configuration before changing any files.
+    if (file.exists(geobounds_file) && !overwrite) {
+      cli::cli_abort(c(
+        "A cache directory is already saved in the configuration file.",
+        "i" = "Set {.arg overwrite} to {.code TRUE} to replace it."
+      ))
+    }
+
+    # Future sessions can start in a different working directory.
+    if (!grepl("^(/|\\\\|[A-Za-z]:)", cache_dir)) {
+      cache_dir <- file.path(getwd(), cache_dir)
+    }
+  }
+
   # Create the cache directory if it does not exist.
   gb_hlp_create_dir(cache_dir)
 
@@ -125,21 +146,11 @@ gb_set_cache_dir <- function(
 
   # Save the cache directory in the user configuration.
   if (install) {
-    config_dir <- gb_hlp_user_dir("geobounds", "config")
     # Create the configuration directory if needed.
     gb_hlp_create_dir(config_dir, arg = "configuration directory")
 
-    geobounds_file <- file.path(config_dir, "GEOBOUNDS_CACHE_DIR")
-
-    if (!file.exists(geobounds_file) || overwrite) {
-      # Write the cache directory to the configuration file.
-      writeLines(cache_dir, con = geobounds_file)
-    } else {
-      cli::cli_abort(c(
-        "A cache directory is already saved in the configuration file.",
-        "i" = "Set {.arg overwrite} to {.code TRUE} to replace it."
-      ))
-    }
+    # Write the cache directory to the configuration file.
+    writeLines(cache_dir, con = geobounds_file)
   } else {
     if (verbose && !is_temp) {
       cli::cli_alert_info(paste0(
@@ -185,15 +196,19 @@ gb_detect_cache_dir <- function(x = NULL) {
 #' Clear the \CRANpkg{geobounds} cache directory
 #'
 #' @description
-#' **Use this function with caution**. It clears cached files and
-#' configuration by deleting the \CRANpkg{geobounds} configuration directory
-#' returned by [tools::R_user_dir()], deleting the active cache directory and
-#' clearing the `GEOBOUNDS_CACHE_DIR` environment variable. See
-#' [base::Sys.getenv()].
+#' **Use this function with caution**. By default, it deletes the active cache
+#' directory and all its contents. Use `config = TRUE` to also delete the
+#' \CRANpkg{geobounds} configuration directory returned by
+#' [tools::R_user_dir()]. The `GEOBOUNDS_CACHE_DIR` environment variable is
+#' always cleared. See [base::Sys.getenv()].
 #'
 #' @details
-#' This reset restores the cache state of a fresh \CRANpkg{geobounds}
-#' installation. For safety, the function refuses to recursively delete a cache
+#' With `config = FALSE`, a directory saved with
+#' `gb_set_cache_dir(install = TRUE)` remains configured and is used again. To
+#' restore the cache state of a fresh \CRANpkg{geobounds} installation, set
+#' both `config = TRUE` and `cached_data = TRUE`.
+#'
+#' For safety, the function refuses to recursively delete a cache
 #' path that contains the home, working, temporary or package configuration
 #' directory. Use a dedicated cache subdirectory.
 #' Inspect the active directory with [gb_detect_cache_dir()] before clearing
@@ -248,6 +263,12 @@ gb_clear_cache <- function(config = FALSE, cached_data = TRUE, quiet = TRUE) {
 
   config_dir <- gb_hlp_user_dir("geobounds", "config")
   data_dir <- gb_hlp_detect_cache_dir()
+  delete_data <- cached_data && dir.exists(data_dir)
+
+  # Reject unsafe paths before deleting anything.
+  if (delete_data) {
+    data_dir <- gb_hlp_assert_safe_cache_dir(data_dir)
+  }
 
   if (config && dir.exists(config_dir)) {
     gb_hlp_delete_dir(config_dir, arg = "cache configuration")
@@ -259,8 +280,7 @@ gb_clear_cache <- function(config = FALSE, cached_data = TRUE, quiet = TRUE) {
     }
   }
 
-  if (cached_data && dir.exists(data_dir)) {
-    data_dir <- gb_hlp_assert_safe_cache_dir(data_dir)
+  if (delete_data) {
     gb_hlp_delete_dir(data_dir, arg = "cache directory")
     if (verbose) {
       cli::cli_alert_success(
@@ -269,9 +289,9 @@ gb_clear_cache <- function(config = FALSE, cached_data = TRUE, quiet = TRUE) {
     }
   }
 
+  # Reset the cache directory environment variable.
   Sys.setenv(GEOBOUNDS_CACHE_DIR = "")
 
-  # Reset the cache directory environment variable.
   invisible()
 }
 

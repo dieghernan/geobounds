@@ -121,6 +121,13 @@
       ! Invalid `adm_lvl` value: "adm9".
       i Accepted values are "all", "adm0", "adm1", "adm2", "adm3", "adm4", "adm5", "0", "1", "2", "3", "4", or "5".
 
+# requests report connection failures and return NULL
+
+    Code
+      result <- gb_hlp_req_perform(request)
+    Message
+      ! Could not connect to <https://example.com/data.zip>.
+
 # argument matching reports invalid values and suggestions
 
     Code

@@ -26,12 +26,14 @@ levels) or the ADM level (\code{"adm0"} is the country boundary,
 second level and so on). Uppercase versions (\code{"ADM1"}) and level numbers
 (\code{0}, \code{1}, \code{2}, \code{3}, \code{4}, \code{5}) are also accepted, including numbers
 supplied as text (for example, \code{"1"}). For \code{"gbOSM"}, native selectors
-such as \code{"OSM8"} and \code{"OSMUNK"} are also accepted.}
+such as \code{"OSM8"} and \code{"OSMUNK"} are also accepted, and \code{"all"} includes
+the native OSM layers.}
 
 \item{release_type}{A character string, one of \code{"gbOpen"} (the default),
 \code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. Use
 \code{"gbOCHA"} or \code{"gbSALB"} for current data from the providers of the
 retired \code{"gbHumanitarian"} and \code{"gbAuthoritative"} products, respectively.
+\code{"gbSALB"} provides only ADM1 and ADM2.
 For earlier datasets, see the provider's
 \href{https://www.geoboundaries.org/api#archive}{release archive}.}
 }
@@ -41,9 +43,8 @@ boundary. Numeric statistics are converted to numeric values,
 \code{sourceDataUpdateDate} to \link[base:DateTimeClasses]{POSIXlt} in GMT and
 \code{buildDate} to \link[base:Dates]{Date} when present. Scalar \code{"nan"} values
 become \code{NA}. Nested metadata such as \code{artifacts} is kept in list columns.
-If some requests return HTTP errors, the result includes records from
-successful requests. If no records are returned, the result is an empty
-tibble with no columns.
+If some requests fail, the result includes records from successful requests.
+If no records are returned, the result is an empty tibble with no columns.
 }
 \description{
 Returns boundary metadata from the

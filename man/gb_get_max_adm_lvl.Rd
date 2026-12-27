@@ -22,6 +22,7 @@ also \code{\link[countrycode:countrycode]{countrycode::countrycode()}} from \CRA
 \code{"gbOCHA"}, \code{"gbSALB"}, \code{"gbOSM"} or \code{"gbNaturalEarth"}. Use
 \code{"gbOCHA"} or \code{"gbSALB"} for current data from the providers of the
 retired \code{"gbHumanitarian"} and \code{"gbAuthoritative"} products, respectively.
+\code{"gbSALB"} provides only ADM1 and ADM2.
 For earlier datasets, see the provider's
 \href{https://www.geoboundaries.org/api#archive}{release archive}.}
 }

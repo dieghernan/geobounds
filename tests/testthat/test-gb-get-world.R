@@ -66,6 +66,17 @@ test_that("world downloads report a manifest HTTP error", {
   expect_null(result)
 })
 
+test_that("world downloads return NULL when the manifest connection fails", {
+  cache_dir <- local_test_cache()
+  local_failed_connection()
+
+  expect_message(
+    result <- gb_get_world(cache_dir = cache_dir),
+    "Could not connect.*files.json"
+  )
+  expect_null(result)
+})
+
 test_that("world downloads select one exact GeoPackage from the manifest", {
   cache_dir <- local_test_cache()
   url <- "https://example.com/CGAZ/geoBoundariesCGAZ_ADM1.gpkg"

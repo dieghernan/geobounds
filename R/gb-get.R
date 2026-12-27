@@ -27,10 +27,16 @@
 #' The `"gbOpen"` product is read from ZIP shapefile bundles. The other
 #' supported products are read from their standardized GeoPackages.
 #'
+#' The `"gbSALB"` product covers only ADM1 and ADM2, so set `adm_lvl`
+#' explicitly. The default `"adm0"` returns `NULL` for this product.
+#'
 #' For `"gbSALB"`, the terms restrict use to non-commercial purposes and
 #' require contributor consent to change geometry or source content. See the
 #' [SALB terms and citation guidance](https://www.geoboundaries.org/api#salb).
 #' Credit the United Nations and the national contributor.
+#'
+#' Setting `quiet = TRUE` does not suppress the `"gbSALB"` license notice or
+#' warnings about failed requests and requests without matching boundaries.
 #'
 #' @param country A character vector of country names or ISO 3166-1 alpha-3
 #'   country codes. Use `"all"` to include all countries. See
@@ -41,7 +47,8 @@
 #'   second level and so on). Uppercase versions (`"ADM1"`) and level numbers
 #'   (`0`, `1`, `2`, `3`, `4`, `5`) are also accepted, including numbers
 #'   supplied as text (for example, `"1"`). For `"gbOSM"`, native selectors
-#'   such as `"OSM8"` and `"OSMUNK"` are also accepted.
+#'   such as `"OSM8"` and `"OSMUNK"` are also accepted, and `"all"` includes
+#'   the native OSM layers.
 #' @param simplified A logical value. If `TRUE`, read simplified boundaries
 #'   from the `"gbOpen"` ZIP archive. Simplification is available for
 #'   `"gbOpen"` only.
@@ -49,6 +56,7 @@
 #'   `"gbOCHA"`, `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. Use
 #'   `"gbOCHA"` or `"gbSALB"` for current data from the providers of the
 #'   retired `"gbHumanitarian"` and `"gbAuthoritative"` products, respectively.
+#'   `"gbSALB"` provides only ADM1 and ADM2.
 #'   For earlier datasets, see the provider's
 #'   [release archive](https://www.geoboundaries.org/api#archive).
 #' @param quiet A logical value. If `TRUE`, suppress informational messages.
@@ -60,8 +68,9 @@
 #'
 #' @returns
 #' An [sf][sf::st_sf] object from \CRANpkg{sf} containing the requested
-#' boundaries. Returns [`NULL`][base::NULL] if no matching features are
-#' returned. Some products can include features with empty geometries.
+#' boundaries. If some requests fail, the result includes only the boundaries
+#' that were downloaded. Returns [`NULL`][base::NULL] if no boundaries are
+#' available. Some products can include features with empty geometries.
 #'
 #' @source
 #' [**geoBoundaries** API](https://www.geoboundaries.org/api).
@@ -293,6 +302,9 @@ gb_hlp_read_boundary <- function(path, url, quiet, overwrite, read_file) {
   on.exit(unlink(download_dir, recursive = TRUE), add = TRUE)
   download <- file.path(download_dir, basename(path))
   response <- gb_hlp_download_to_path(gb_hlp_request(url, quiet), download)
+  if (is.null(response)) {
+    return(NULL)
+  }
   if (httr2::resp_is_error(response)) {
     gb_hlp_alert_http_error(url, response)
     return(NULL)
@@ -306,7 +318,7 @@ gb_hlp_read_boundary <- function(path, url, quiet, overwrite, read_file) {
 }
 
 gb_hlp_download_to_path <- function(request, path) {
-  httr2::req_perform(request, path = path)
+  gb_hlp_req_perform(request, path = path)
 }
 
 gb_hlp_abort_invalid_boundary <- function(

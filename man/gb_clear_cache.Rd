@@ -21,15 +21,19 @@ directory and all its contents.}
 side effects.
 }
 \description{
-\strong{Use this function with caution}. It clears cached files and
-configuration by deleting the \CRANpkg{geobounds} configuration directory
-returned by \code{\link[tools:R_user_dir]{tools::R_user_dir()}}, deleting the active cache directory and
-clearing the \code{GEOBOUNDS_CACHE_DIR} environment variable. See
-\code{\link[base:Sys.getenv]{base::Sys.getenv()}}.
+\strong{Use this function with caution}. By default, it deletes the active cache
+directory and all its contents. Use \code{config = TRUE} to also delete the
+\CRANpkg{geobounds} configuration directory returned by
+\code{\link[tools:R_user_dir]{tools::R_user_dir()}}. The \code{GEOBOUNDS_CACHE_DIR} environment variable is
+always cleared. See \code{\link[base:Sys.getenv]{base::Sys.getenv()}}.
 }
 \details{
-This reset restores the cache state of a fresh \CRANpkg{geobounds}
-installation. For safety, the function refuses to recursively delete a cache
+With \code{config = FALSE}, a directory saved with
+\code{gb_set_cache_dir(install = TRUE)} remains configured and is used again. To
+restore the cache state of a fresh \CRANpkg{geobounds} installation, set
+both \code{config = TRUE} and \code{cached_data = TRUE}.
+
+For safety, the function refuses to recursively delete a cache
 path that contains the home, working, temporary or package configuration
 directory. Use a dedicated cache subdirectory.
 Inspect the active directory with \code{\link[=gb_detect_cache_dir]{gb_detect_cache_dir()}} before clearing

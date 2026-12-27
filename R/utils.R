@@ -71,6 +71,29 @@ gb_hlp_request <- function(url, quiet = TRUE) {
   httr2::req_progress(q)
 }
 
+#' Perform an HTTP request and report connection failures
+#'
+#' @param request An [httr2 request][httr2::request] object from
+#'   \CRANpkg{httr2}.
+#' @param path A path to save the response body. If `NULL`, keep the body in
+#'   memory.
+#'
+#' @returns
+#' An [httr2 response][httr2::response] object from \CRANpkg{httr2} or
+#' [`NULL`][base::NULL] when the connection fails.
+#'
+#' @noRd
+gb_hlp_req_perform <- function(request, path = NULL) {
+  # Catch only transport failures, such as DNS errors and timeouts.
+  tryCatch(
+    httr2::req_perform(request, path = path),
+    httr2_failure = function(cnd) {
+      cli::cli_alert_warning("Could not connect to {.url {request$url}}.")
+      NULL
+    }
+  )
+}
+
 #' Format an HTTP status
 #'
 #' @param resp An \CRANpkg{httr2} response object.

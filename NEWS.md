@@ -1,15 +1,20 @@
-# geobounds (development version)
+# geobounds 1.1.0
 
 - Minimum required **R** version is now 4.2.0.
 - Empty ADM and zero-length product selectors now report which argument needs a value.
+- Download and metadata functions now show a warning message and return `NULL` or an empty result when a connection fails, instead of an **httr2** error.
+- `gb_clear_cache()` now checks that the cache directory is safe to delete before removing the saved configuration.
 - `gb_get()` and the `gb_get_adm*()` wrappers now read the boundary archives that **geoBoundaries** has built since November 2026, which hold each shapefile in a nested ZIP archive instead of at the top level (@claudiofronterre #20, #21).
-- `gb_get()` and its ADM wrappers now download GeoPackages for `gbOCHA`, `gbSALB`, `gbOSM` and `gbNaturalEarth`. The retired `gbHumanitarian` and `gbAuthoritative` values provide migration guidance (#22).
-- `gb_get()` and its ADM wrappers preserve cached files when a refresh fails and retain UTF-8 field names across locales.
-- `gb_get_max_adm_lvl()` excludes native OSM levels from the ADM summary.
-- `gb_get_max_osm_lvl()` summarizes the highest native OpenStreetMap administrative level published for each country in `gbOSM`.
-- `gb_get_metadata()` preserves nested product metadata in list columns and parses ISO 8601 dates.
+- `gb_get()` and its ADM wrappers now download GeoPackages for `gbOCHA`, `gbSALB`, `gbOSM` and `gbNaturalEarth`. These release types are also available in `gb_get_metadata()` and `gb_get_max_adm_lvl()`. The retired `gbHumanitarian` and `gbAuthoritative` values now return an error that names their replacements, `gbOCHA` and `gbSALB` (#22).
+- `gb_get()` and its ADM wrappers now return an error when `simplified = TRUE` is used with a release type other than `gbOpen`.
+- `gb_get()` and `gb_get_metadata()` now accept native OSM levels such as `"OSM8"` and `"OSMUNK"` with `gbOSM`.
+- `gb_get()` and its ADM wrappers now preserve cached files when a refresh fails and retain UTF-8 field names across locales.
+- `gb_get_max_adm_lvl()` now excludes native OSM levels from the ADM summary.
+- New `gb_get_max_osm_lvl()` summarizes the highest native OpenStreetMap administrative level published for each country in `gbOSM`.
+- `gb_get_metadata()` now preserves nested product metadata in list columns and parses ISO 8601 dates.
 - `gb_get_world()` now reads CGAZ GeoPackages from the **geoBoundaries** file manifest and filters the selected countries when reading the layer (#23).
-- `gb_get_world()` can read cached GeoPackages offline and preserves them if a refresh fails.
+- `gb_get_world()` can now read cached GeoPackages offline and preserves them if a refresh fails.
+- `gb_set_cache_dir()` no longer creates the new directory when another one is already saved and `overwrite = FALSE`. With `install = TRUE`, relative paths are now saved as absolute paths.
 
 # geobounds 1.0.1
 

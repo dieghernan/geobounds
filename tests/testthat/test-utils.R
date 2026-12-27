@@ -121,6 +121,25 @@ test_that("internal HTTP helpers format requests and HTTP errors", {
   )
 })
 
+test_that("requests report connection failures and return NULL", {
+  local_failed_connection()
+  request <- httr2::request("https://example.com/data.zip")
+
+  expect_snapshot(result <- gb_hlp_req_perform(request))
+  expect_null(result)
+})
+
+test_that("requests do not capture other errors", {
+  withr::local_options(httr2_mock = function(req) {
+    cli::cli_abort("Unexpected bug.", class = "geobounds_test_error")
+  })
+
+  expect_error(
+    gb_hlp_req_perform(httr2::request("https://example.com")),
+    class = "geobounds_test_error"
+  )
+})
+
 test_that("shapefile selection respects the simplified option", {
   shp_files <- c(
     "folder/source.shp",

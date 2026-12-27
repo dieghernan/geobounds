@@ -17,9 +17,8 @@
 #' `sourceDataUpdateDate` to [POSIXlt][base::DateTimeClasses] in GMT and
 #' `buildDate` to [Date][base::Dates] when present. Scalar `"nan"` values
 #' become `NA`. Nested metadata such as `artifacts` is kept in list columns.
-#' If some requests return HTTP errors, the result includes records from
-#' successful requests. If no records are returned, the result is an empty
-#' tibble with no columns.
+#' If some requests fail, the result includes records from successful requests.
+#' If no records are returned, the result is an empty tibble with no columns.
 #'
 #' @inherit gb_get source
 #' @inherit geobounds-package references
@@ -68,9 +67,12 @@ gb_get_metadata <- function(
 
 gbnds_dev_meta_query <- function(url) {
   q <- gb_hlp_request(url)
-  resp <- httr2::req_perform(q)
+  resp <- gb_hlp_req_perform(q)
 
   # Report request errors and return `NULL`.
+  if (is.null(resp)) {
+    return(NULL)
+  }
   if (httr2::resp_is_error(resp)) {
     gb_hlp_alert_http_error(url, resp)
 
