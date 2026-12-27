@@ -21,19 +21,22 @@ gb_set_cache_dir(
 - cache_dir:
 
   A path to a cache directory. If `NULL`, the function stores cached
-  archives in a temporary directory. See
+  files in a temporary directory. See
   [`base::tempdir()`](https://rdrr.io/r/base/tempfile.html).
 
 - overwrite:
 
   A logical value. If `TRUE`, replace a cache directory already saved in
-  the configuration file.
+  the configuration file. Used only when `install = TRUE`. In that case,
+  the function returns an error if a directory is already saved and
+  `overwrite = FALSE`.
 
 - install:
 
   A logical value. If `TRUE`, save the cache directory for use in future
-  sessions. Defaults to `FALSE`. If `cache_dir` is `NULL`, this
-  parameter is set to `FALSE` automatically.
+  sessions. Relative paths are saved as absolute paths. Defaults to
+  `FALSE`. If `cache_dir` is `NULL`, this parameter is set to `FALSE`
+  automatically.
 
 - quiet:
 
@@ -49,14 +52,14 @@ the path to the cache directory, returned invisibly.
 By default, when no `cache_dir` is set,
 [geobounds](https://CRAN.R-project.org/package=geobounds) uses a
 directory inside
-[`base::tempdir()`](https://rdrr.io/r/base/tempfile.html). Cached
-archives in this directory are removed when the R session ends. To reuse
-a cache directory across R sessions, use
+[`base::tempdir()`](https://rdrr.io/r/base/tempfile.html). Cached files
+in this directory are removed when the R session ends. To reuse a cache
+directory across R sessions, use
 `gb_set_cache_dir(cache_dir = "a/path/here", install = TRUE)`. This
 saves the directory in the user configuration path returned by
 [`tools::R_user_dir()`](https://rdrr.io/r/tools/userdir.html).
 
-Cached archives are reused without checking for upstream changes. See
+Cached files are reused without checking for upstream changes. See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
 for cache limitations and provenance.
 
@@ -79,7 +82,7 @@ for cache limitations and provenance.
 [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
 and
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
-use the configured cache directory for downloaded boundary archives.
+use the configured cache directory for downloaded boundary files.
 [`tools::R_user_dir()`](https://rdrr.io/r/tools/userdir.html) identifies
 standard locations for user-specific files.
 
@@ -95,28 +98,28 @@ Cache management functions:
 
 # \dontrun{
 my_cache <- gb_detect_cache_dir()
-#> ℹ /tmp/RtmpJ2tO8G/geobounds
+#> ℹ /tmp/Rtmp3hWSLi/geobounds
 
 # Set an example cache directory.
 ex <- file.path(tempdir(), "example", "cachenew")
 gb_set_cache_dir(ex)
-#> ✔ geobounds cache directory is /tmp/RtmpJ2tO8G/example/cachenew.
+#> ✔ geobounds cache directory is /tmp/Rtmp3hWSLi/example/cachenew.
 #> ℹ To use this cache directory in future sessions, call `gb_set_cache_dir()` with `install = TRUE`.
 
 gb_detect_cache_dir()
-#> ℹ /tmp/RtmpJ2tO8G/example/cachenew
-#> [1] "/tmp/RtmpJ2tO8G/example/cachenew"
+#> ℹ /tmp/Rtmp3hWSLi/example/cachenew
+#> [1] "/tmp/Rtmp3hWSLi/example/cachenew"
 
 # Restore the initial cache.
 gb_set_cache_dir(my_cache)
-#> ✔ geobounds cache directory is /tmp/RtmpJ2tO8G/geobounds.
+#> ✔ geobounds cache directory is /tmp/Rtmp3hWSLi/geobounds.
 #> ℹ To use this cache directory in future sessions, call `gb_set_cache_dir()` with `install = TRUE`.
 identical(my_cache, gb_detect_cache_dir())
-#> ℹ /tmp/RtmpJ2tO8G/geobounds
+#> ℹ /tmp/Rtmp3hWSLi/geobounds
 #> [1] TRUE
 # }
 
 gb_detect_cache_dir()
-#> ℹ /tmp/RtmpJ2tO8G/geobounds
-#> [1] "/tmp/RtmpJ2tO8G/geobounds"
+#> ℹ /tmp/Rtmp3hWSLi/geobounds
+#> [1] "/tmp/Rtmp3hWSLi/geobounds"
 ```

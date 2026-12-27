@@ -4,38 +4,40 @@ Returns a summary of selected country codes and their highest available
 ADM level in **geoBoundaries**. ADM0 represents the country boundary.
 Use
 [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
-to list available layers in the selected release type.
+to list available layers in the selected release type. Native OSM levels
+are excluded from the ADM summary.
 
 ## Usage
 
 ``` r
 gb_get_max_adm_lvl(
   country = "all",
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative")
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth")
 )
 ```
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## Arguments
 
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 country
-  codes. Use `"all"` to return boundaries for all countries. See also
+  codes. Use `"all"` to include all countries. See also
   [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
   from [countrycode](https://CRAN.R-project.org/package=countrycode).
 
 - release_type:
 
-  A character string, one of `"gbOpen"` (the default),
-  `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a
-  dataset version. `"gbAuthoritative"` is restricted to non-commercial
-  use. See
-  [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
-  for product sources and licenses.
+  A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. Use `"gbOCHA"` or
+  `"gbSALB"` for current data from the providers of the retired
+  `"gbHumanitarian"` and `"gbAuthoritative"` products, respectively.
+  `"gbSALB"` provides only ADM1 and ADM2. For earlier datasets, see the
+  provider's [release
+  archive](https://www.geoboundaries.org/api#archive).
 
 ## Value
 
@@ -62,6 +64,7 @@ request a single administrative level. See
 for availability and metadata fields.
 
 Metadata and licensing functions:
+[`gb_get_max_osm_lvl()`](https://dieghernan.github.io/geobounds/reference/gb_get_max_osm_lvl.md),
 [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
 
 ## Examples
@@ -99,7 +102,7 @@ all |>
 # Countries whose highest available level is ADM4.
 all |>
   filter(maxBoundaryType == 4)
-#> # A tibble: 18 × 2
+#> # A tibble: 19 × 2
 #>    boundaryISO maxBoundaryType
 #>    <chr>                 <int>
 #>  1 AUT                       4
@@ -108,16 +111,17 @@ all |>
 #>  4 CZE                       4
 #>  5 FJI                       4
 #>  6 GLP                       4
-#>  7 IRN                       4
-#>  8 ITA                       4
-#>  9 LKA                       4
-#> 10 MDG                       4
-#> 11 MTQ                       4
-#> 12 MYT                       4
-#> 13 REU                       4
-#> 14 SLB                       4
-#> 15 SLE                       4
-#> 16 SVK                       4
-#> 17 UGA                       4
-#> 18 ZAF                       4
+#>  7 IRL                       4
+#>  8 IRN                       4
+#>  9 ITA                       4
+#> 10 LKA                       4
+#> 11 MDG                       4
+#> 12 MTQ                       4
+#> 13 MYT                       4
+#> 14 REU                       4
+#> 15 SLB                       4
+#> 16 SLE                       4
+#> 17 SVK                       4
+#> 18 UGA                       4
+#> 19 ZAF                       4
 ```

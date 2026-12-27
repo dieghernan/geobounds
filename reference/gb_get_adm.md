@@ -26,7 +26,7 @@ for worked examples.
 gb_get_adm0(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -35,7 +35,7 @@ gb_get_adm0(
 gb_get_adm1(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -44,7 +44,7 @@ gb_get_adm1(
 gb_get_adm2(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -53,7 +53,7 @@ gb_get_adm2(
 gb_get_adm3(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -62,7 +62,7 @@ gb_get_adm3(
 gb_get_adm4(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -71,7 +71,7 @@ gb_get_adm4(
 gb_get_adm5(
   country,
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -80,30 +80,32 @@ gb_get_adm5(
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## Arguments
 
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 country
-  codes. Use `"all"` to return boundaries for all countries. See also
+  codes. Use `"all"` to include all countries. See also
   [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
   from [countrycode](https://CRAN.R-project.org/package=countrycode).
 
 - simplified:
 
-  A logical value. If `TRUE`, read simplified boundaries that are faster
-  to render. Both options download the complete ZIP archive.
+  A logical value. If `TRUE`, read simplified boundaries from the
+  `"gbOpen"` ZIP archive. Simplification is available for `"gbOpen"`
+  only.
 
 - release_type:
 
-  A character string, one of `"gbOpen"` (the default),
-  `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a
-  dataset version. `"gbAuthoritative"` is restricted to non-commercial
-  use. See
-  [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
-  for product sources and licenses.
+  A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. Use `"gbOCHA"` or
+  `"gbSALB"` for current data from the providers of the retired
+  `"gbHumanitarian"` and `"gbAuthoritative"` products, respectively.
+  `"gbSALB"` provides only ADM1 and ADM2. For earlier datasets, see the
+  provider's [release
+  archive](https://www.geoboundaries.org/api#archive).
 
 - quiet:
 
@@ -111,8 +113,8 @@ gb_get_adm5(
 
 - overwrite:
 
-  A logical value. If `TRUE`, force a fresh download of the source
-  `.zip` archive.
+  A logical value. If `TRUE`, force a fresh download of the boundary
+  file.
 
 - cache_dir:
 
@@ -124,8 +126,10 @@ gb_get_adm5(
 
 An [sf](https://r-spatial.github.io/sf/reference/sf.html) object from
 [sf](https://CRAN.R-project.org/package=sf) containing the requested
-boundaries. Returns [`NULL`](https://rdrr.io/r/base/NULL.html) if no
-boundaries match the request or the downloads return no geometries.
+boundaries. If some requests fail, the result includes only the
+boundaries that were downloaded. Returns
+[`NULL`](https://rdrr.io/r/base/NULL.html) if no boundaries are
+available. Some products can include features with empty geometries.
 
 ## References
 

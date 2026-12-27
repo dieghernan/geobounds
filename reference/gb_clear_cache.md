@@ -1,12 +1,11 @@
 # Clear the [geobounds](https://CRAN.R-project.org/package=geobounds) cache directory
 
-**Use this function with caution**. It clears cached archives and
-configuration by deleting the
-[geobounds](https://CRAN.R-project.org/package=geobounds) configuration
-directory returned by
-[`tools::R_user_dir()`](https://rdrr.io/r/tools/userdir.html), deleting
-the active cache directory and clearing the `GEOBOUNDS_CACHE_DIR`
-environment variable. See
+**Use this function with caution**. By default, it deletes the active
+cache directory and all its contents. Use `config = TRUE` to also delete
+the [geobounds](https://CRAN.R-project.org/package=geobounds)
+configuration directory returned by
+[`tools::R_user_dir()`](https://rdrr.io/r/tools/userdir.html). The
+`GEOBOUNDS_CACHE_DIR` environment variable is always cleared. See
 [`base::Sys.getenv()`](https://rdrr.io/r/base/Sys.getenv.html).
 
 ## Usage
@@ -39,8 +38,12 @@ function is called for its side effects.
 
 ## Details
 
-This reset restores the cache state of a fresh
-[geobounds](https://CRAN.R-project.org/package=geobounds) installation.
+With `config = FALSE`, a directory saved with
+`gb_set_cache_dir(install = TRUE)` remains configured and is used again.
+To restore the cache state of a fresh
+[geobounds](https://CRAN.R-project.org/package=geobounds) installation,
+set both `config = TRUE` and `cached_data = TRUE`.
+
 For safety, the function refuses to recursively delete a cache path that
 contains the home, working, temporary or package configuration
 directory. Use a dedicated cache subdirectory. Inspect the active
@@ -64,20 +67,20 @@ Cache management functions:
 
 # \dontrun{
 my_cache <- gb_detect_cache_dir()
-#> ℹ /tmp/RtmpJ2tO8G/geobounds
+#> ℹ /tmp/Rtmp3hWSLi/geobounds
 # Set an example cache directory.
 ex <- file.path(tempdir(), "example", "cache")
 gb_set_cache_dir(ex, quiet = TRUE)
 
 gb_clear_cache(quiet = FALSE)
-#> ✔ Deleted the geobounds cache directory /tmp/RtmpJ2tO8G/example/cache.
+#> ✔ Deleted the geobounds cache directory /tmp/Rtmp3hWSLi/example/cache.
 
 # Restore the initial cache.
 gb_set_cache_dir(my_cache)
-#> ✔ geobounds cache directory is /tmp/RtmpJ2tO8G/geobounds.
+#> ✔ geobounds cache directory is /tmp/Rtmp3hWSLi/geobounds.
 #> ℹ To use this cache directory in future sessions, call `gb_set_cache_dir()` with `install = TRUE`.
 identical(my_cache, gb_detect_cache_dir())
-#> ℹ /tmp/RtmpJ2tO8G/geobounds
+#> ℹ /tmp/Rtmp3hWSLi/geobounds
 #> [1] TRUE
 # }
 ```

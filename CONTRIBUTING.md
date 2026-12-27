@@ -41,8 +41,9 @@ great issue](https://code-review.tidyverse.org/issues/) for more advice.
   [`usethis::pr_push()`](https://usethis.r-lib.org/reference/pull-requests.html)
   and following the prompts in your browser. The PR title should briefly
   describe the change. The PR body should contain `Fixes #issue-number`.
-- For user-facing changes, add a bullet to the top of `NEWS.md`, just
-  below the first heading. Follow the style at
+- For user-facing changes, add a bullet to `NEWS.md` under the first
+  heading. Order bullets alphabetically by function name and place those
+  that do not mention a function first. Follow the style at
   <https://style.tidyverse.org/news.html>.
 
 ### Code style

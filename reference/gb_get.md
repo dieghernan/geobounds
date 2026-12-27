@@ -1,8 +1,7 @@
 # Download individual country boundaries from **geoBoundaries**
 
-Returns individual country boundaries that reflect how countries
-represent their own boundaries, without special identification of
-disputed areas.
+Returns individual country boundaries as represented by the selected
+product and its source providers.
 
 Use
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
@@ -31,7 +30,7 @@ gb_get(
   country,
   adm_lvl = "adm0",
   simplified = FALSE,
-  release_type = c("gbOpen", "gbHumanitarian", "gbAuthoritative"),
+  release_type = c("gbOpen", "gbOCHA", "gbSALB", "gbOSM", "gbNaturalEarth"),
   quiet = TRUE,
   overwrite = FALSE,
   cache_dir = NULL
@@ -40,39 +39,43 @@ gb_get(
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## Arguments
 
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 country
-  codes. Use `"all"` to return boundaries for all countries. See also
+  codes. Use `"all"` to include all countries. See also
   [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
   from [countrycode](https://CRAN.R-project.org/package=countrycode).
 
 - adm_lvl:
 
-  ADM level. Accepted values are `"all"` (all available boundaries) or
-  the ADM level (`"adm0"` is the country boundary, `"adm1"` is the first
+  ADM level. Accepted values are `"all"` (all available levels) or the
+  ADM level (`"adm0"` is the country boundary, `"adm1"` is the first
   level of subnational boundaries, `"adm2"` is the second level and so
   on). Uppercase versions (`"ADM1"`) and level numbers (`0`, `1`, `2`,
   `3`, `4`, `5`) are also accepted, including numbers supplied as text
-  (for example, `"1"`).
+  (for example, `"1"`). For `"gbOSM"`, native selectors such as `"OSM8"`
+  and `"OSMUNK"` are also accepted, and `"all"` includes the native OSM
+  layers.
 
 - simplified:
 
-  A logical value. If `TRUE`, read simplified boundaries that are faster
-  to render. Both options download the complete ZIP archive.
+  A logical value. If `TRUE`, read simplified boundaries from the
+  `"gbOpen"` ZIP archive. Simplification is available for `"gbOpen"`
+  only.
 
 - release_type:
 
-  A character string, one of `"gbOpen"` (the default),
-  `"gbHumanitarian"` or `"gbAuthoritative"`. Selects a product, not a
-  dataset version. `"gbAuthoritative"` is restricted to non-commercial
-  use. See
-  [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
-  for product sources and licenses.
+  A character string, one of `"gbOpen"` (the default), `"gbOCHA"`,
+  `"gbSALB"`, `"gbOSM"` or `"gbNaturalEarth"`. Use `"gbOCHA"` or
+  `"gbSALB"` for current data from the providers of the retired
+  `"gbHumanitarian"` and `"gbAuthoritative"` products, respectively.
+  `"gbSALB"` provides only ADM1 and ADM2. For earlier datasets, see the
+  provider's [release
+  archive](https://www.geoboundaries.org/api#archive).
 
 - quiet:
 
@@ -80,8 +83,8 @@ gb_get(
 
 - overwrite:
 
-  A logical value. If `TRUE`, force a fresh download of the source
-  `.zip` archive.
+  A logical value. If `TRUE`, force a fresh download of the boundary
+  file.
 
 - cache_dir:
 
@@ -93,8 +96,10 @@ gb_get(
 
 An [sf](https://r-spatial.github.io/sf/reference/sf.html) object from
 [sf](https://CRAN.R-project.org/package=sf) containing the requested
-boundaries. Returns [`NULL`](https://rdrr.io/r/base/NULL.html) if no
-boundaries match the request or the downloads return no geometries.
+boundaries. If some requests fail, the result includes only the
+boundaries that were downloaded. Returns
+[`NULL`](https://rdrr.io/r/base/NULL.html) if no boundaries are
+available. Some products can include features with empty geometries.
 
 ## Details
 
@@ -102,11 +107,27 @@ These are terrestrial boundaries, not maritime boundaries. For product
 selection and mapping workflows, see
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/geobounds.md).
 
-This function uses current API metadata and reuses cached archives
-without checking for upstream changes. Historical versions cannot be
-selected. See
+This function uses current API metadata and reuses cached files without
+checking for upstream changes. Historical versions cannot be selected.
+See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
 for cache limitations and provenance.
+
+The `"gbOpen"` product is read from ZIP shapefile bundles. The other
+supported products are read from their standardized GeoPackages.
+
+The `"gbSALB"` product covers only ADM1 and ADM2, so set `adm_lvl`
+explicitly. The default `"adm0"` returns `NULL` for this product.
+
+For `"gbSALB"`, the terms restrict use to non-commercial purposes and
+require contributor consent to change geometry or source content. See
+the [SALB terms and citation
+guidance](https://www.geoboundaries.org/api#salb). Credit the United
+Nations and the national contributor.
+
+Setting `quiet = TRUE` does not suppress the `"gbSALB"` license notice
+or warnings about failed requests and requests without matching
+boundaries.
 
 ## References
 
@@ -122,7 +143,7 @@ inspects boundary metadata and licensing.
 [`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/reference/gb_get_max_adm_lvl.md)
 checks the ADM levels available for individual country boundaries.
 [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/reference/gb_set_cache_dir.md)
-configures where downloaded archives are cached.
+configures where downloaded files are cached.
 
 Boundary download functions:
 [`gb_get_adm`](https://dieghernan.github.io/geobounds/reference/gb_get_adm.md),
@@ -149,7 +170,7 @@ sri_lanka
 #>    shapeName     shapeISO shapeID shapeGroup shapeType                  geometry
 #>  * <chr>         <chr>    <chr>   <chr>      <chr>            <MULTIPOLYGON [°]>
 #>  1 Jaffna Distr… LK-41    463711… LKA        ADM2      (((79.7152 9.529465, 79.…
-#>  2 Kilinochchi … LK-42    463711… LKA        ADM2      (((80.01015 9.472403, 80…
+#>  2 Kilinochchi … LK-42    463711… LKA        ADM2      (((80.25498 9.614601, 80…
 #>  3 Mannar Distr… LK-43    463711… LKA        ADM2      (((80.11535 9.209068, 80…
 #>  4 Mullaitivu D… LK-45    463711… LKA        ADM2      (((80.61353 9.456581, 80…
 #>  5 Vavuniya Dis… LK-44    463711… LKA        ADM2      (((80.23541 8.680412, 80…

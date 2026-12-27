@@ -1,5 +1,65 @@
 # Changelog
 
+## geobounds 1.1.0
+
+- Minimum required **R** version is now 4.2.0.
+- Empty ADM and zero-length product selectors now report which argument
+  needs a value.
+- Download and metadata functions now show a warning message and return
+  `NULL` or an empty result when a connection fails, instead of an
+  **httr2** error.
+- [`gb_clear_cache()`](https://dieghernan.github.io/geobounds/reference/gb_clear_cache.md)
+  now checks that the cache directory is safe to delete before removing
+  the saved configuration.
+- [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
+  and the `gb_get_adm*()` wrappers now read the boundary archives that
+  **geoBoundaries** has built since November 2026, which hold each
+  shapefile in a nested ZIP archive instead of at the top level
+  ([@claudiofronterre](https://github.com/claudiofronterre)
+  [\#20](https://github.com/dieghernan/geobounds/issues/20),
+  [\#21](https://github.com/dieghernan/geobounds/issues/21)).
+- [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
+  and its ADM wrappers now download GeoPackages for `gbOCHA`, `gbSALB`,
+  `gbOSM` and `gbNaturalEarth`. These release types are also available
+  in
+  [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
+  and
+  [`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/reference/gb_get_max_adm_lvl.md).
+  The retired `gbHumanitarian` and `gbAuthoritative` values now return
+  an error that names their replacements, `gbOCHA` and `gbSALB`
+  ([\#22](https://github.com/dieghernan/geobounds/issues/22)).
+- [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
+  and its ADM wrappers now return an error when `simplified = TRUE` is
+  used with a release type other than `gbOpen`.
+- [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
+  and
+  [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
+  now accept native OSM levels such as `"OSM8"` and `"OSMUNK"` with
+  `gbOSM`.
+- [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
+  and its ADM wrappers now preserve cached files when a refresh fails
+  and retain UTF-8 field names across locales.
+- [`gb_get_max_adm_lvl()`](https://dieghernan.github.io/geobounds/reference/gb_get_max_adm_lvl.md)
+  now excludes native OSM levels from the ADM summary.
+- New
+  [`gb_get_max_osm_lvl()`](https://dieghernan.github.io/geobounds/reference/gb_get_max_osm_lvl.md)
+  summarizes the highest native OpenStreetMap administrative level
+  published for each country in `gbOSM`.
+- [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
+  now preserves nested product metadata in list columns and parses ISO
+  8601 dates.
+- [`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
+  now reads CGAZ GeoPackages from the **geoBoundaries** file manifest
+  and filters the selected countries when reading the layer
+  ([\#23](https://github.com/dieghernan/geobounds/issues/23)).
+- [`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
+  can now read cached GeoPackages offline and preserves them if a
+  refresh fails.
+- [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/reference/gb_set_cache_dir.md)
+  no longer creates the new directory when another one is already saved
+  and `overwrite = FALSE`. With `install = TRUE`, relative paths are now
+  saved as absolute paths.
+
 ## geobounds 1.0.1
 
 CRAN release: 2026-09-05

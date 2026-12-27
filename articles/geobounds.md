@@ -28,17 +28,16 @@ a [spatial analysis example](#spatial-analysis-workflows).
 
 ## Understanding the boundaries
 
-The **geoBoundaries** database supports commercial, non-commercial and
-academic uses, subject to the license reported for each boundary. Its
-quality assurance includes manual review and hand digitization of
-physical maps where necessary.
+Permitted uses depend on the source license reported for each boundary.
+The [product guidance](https://www.geoboundaries.org/api) describes the
+coverage, sources and terms for each product.
 
-This precision comes at a cost: some files can be quite large and may
-take longer to download. For visualization or general mapping purposes,
-the [simplified
-boundaries](https://www.geoboundaries.org/simplifiedDownloads.html) are
-less accurate but faster to render. Request them by setting
-`simplified = TRUE`.
+For visualization or general mapping, the [simplified **gbOpen**
+boundaries](https://www.geoboundaries.org/simplifiedDownloads) have
+fewer vertices and are faster to render. Select them with
+`simplified = TRUE`. The standardized products provide only
+full-resolution files, and requesting simplified boundaries for them
+returns an error.
 
 ``` r
 
@@ -88,10 +87,11 @@ require coastal and island boundaries to exclude state-claimed waters.
 These data should not be interpreted as maritime boundaries or used to
 delineate territorial seas or exclusive economic zones.
 
-The **geoBoundaries** API provides [individual country
-boundaries](https://www.geoboundaries.org/countryDownloads.html) that
-reflect how countries represent their own boundaries, without special
-identification of disputed areas.
+The [**gbOpen** country
+files](https://www.geoboundaries.org/countryDownloads) aim to represent
+boundaries as countries represent them, without demarcating disputed
+areas. Other products follow their source providers’ conventions. For
+example, **gbNaturalEarth** uses Natural Earth’s default de facto view.
 
 Download individual country boundaries with
 [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
@@ -146,9 +146,11 @@ boundaries in three important ways:
     United States Department of State definitions.
 3.  Gaps between borders are filled.
 
-CGAZ boundaries and figures are not covered by the package’s MIT
-license. Follow the citation and use information included in each
-downloaded CGAZ archive.
+[`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
+uses CGAZ GeoPackages for ADM0, ADM1 and ADM2 from the current formal
+release. Nightly country builds do not include CGAZ. Follow the [CGAZ
+citation guidance](https://www.geoboundaries.org/globalDownloads) when
+sharing the data or derived figures.
 
 ``` r
 
@@ -173,7 +175,7 @@ Map showing no overlap in Kashmir, provided by CGAZ.
 
 ## Cache management and performance
 
-**geobounds** reuses downloaded archives from a cache directory. Use
+**geobounds** reuses downloaded files from a cache directory. Use
 `cache_dir` for an individual download or
 [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/reference/gb_set_cache_dir.md)
 to configure a shared directory. See
@@ -186,9 +188,10 @@ gb_get_adm1("Sri Lanka", cache_dir = "boundary-cache")
 ```
 
 [`gb_get_world()`](https://dieghernan.github.io/geobounds/reference/gb_get_world.md)
-downloads and reads the complete global archive before selecting
-countries. Filtering countries reduces the returned object, but not the
-initial download size or memory needed to read the layer.
+can read a cached GeoPackage offline. It downloads the complete file
+when the requested layer is missing from the cache or
+`overwrite = TRUE`. Country selection filters the layer during reading
+and loads only matching features into **R**.
 
 For cache freshness, historical versions and preserving data provenance,
 see [the metadata
@@ -196,6 +199,8 @@ vignette](https://dieghernan.github.io/geobounds/articles/metadata.html#preserve
 
 To clear the cache, use
 [`gb_clear_cache()`](https://dieghernan.github.io/geobounds/reference/gb_clear_cache.md).
+It deletes the active cache directory and all its contents. Other
+directories passed with `cache_dir` are not affected.
 
 ## Spatial analysis workflows
 

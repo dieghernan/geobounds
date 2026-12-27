@@ -11,17 +11,24 @@ of Political Administrative Boundaries. With **geobounds**, you can:
   from **geoBoundaries**.
 - Use **tidyverse** and **sf** workflows in **R** to map, analyze and
   join administrative boundaries with your own data.
-- Work in an open-data context where attribution to **geoBoundaries** is
-  required.
+- Check data sources and license terms with
+  [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md).
 
 Important
 
-[Attribution](https://www.geoboundaries.org/index.html#usage) is
-required when sharing **geoBoundaries** boundaries or derived products.
+[Attribution](https://www.geoboundaries.org/#usage) is required when
+sharing **geoBoundaries** boundaries or derived products.
+
+The download functions return **sf** objects. The default `gbOpen`
+product uses ZIP shapefile bundles. The `gbOCHA`, `gbSALB`, `gbOSM` and
+`gbNaturalEarth` products and the CGAZ global composites are downloaded
+as GeoPackages. Check the [product
+guidance](https://www.geoboundaries.org/api) for attribution and use
+conditions.
 
 ## Installation
 
-Install **geobounds** from
+Install the published version of **geobounds** from
 [**CRAN**](https://CRAN.R-project.org/package=geobounds):
 
 ``` r
@@ -47,11 +54,18 @@ ggplot(sri_lanka_adm3) +
   geom_sf(data = sri_lanka_adm1, fill = NA, color = "black") +
   labs(
     caption = paste(
-      "Sources: geoBoundaries, OpenStreetMap and Wambacher,",
-      "license: ODbL 1.0"
+      "geoBoundaries ADM1–2: OpenStreetMap contributors and Wambacher (ODbL 1.0)",
+      "geoBoundaries ADM3: OCHA ROAP and Survey Department of Sri Lanka",
+      "ADM3 license: CC BY 3.0 IGO",
+      sep = "\n"
     )
   ) +
-  theme_void()
+  theme_void() +
+  theme(
+    plot.caption.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.margin = margin(6, 6, 6, 6)
+  )
 ```
 
 ![ADM1, ADM2 and ADM3 boundaries for Sri
@@ -69,8 +83,10 @@ Lanka.](reference/figures/README-simple_plot-1.png)
   <https://dieghernan.github.io/geobounds/>
 - Articles on **geoBoundaries** release types:
   - [gbOpen](https://dieghernan.github.io/geobounds/articles/gbopen.html)
-  - [gbHumanitarian](https://dieghernan.github.io/geobounds/articles/gbhumanitarian.html)
-  - [gbAuthoritative](https://dieghernan.github.io/geobounds/articles/gbauthoritative.html)
+  - [gbOCHA](https://dieghernan.github.io/geobounds/articles/gbocha.html)
+  - [gbSALB](https://dieghernan.github.io/geobounds/articles/gbsalb.html)
+  - [gbOSM](https://dieghernan.github.io/geobounds/articles/gbosm.html)
+  - [gbNaturalEarth](https://dieghernan.github.io/geobounds/articles/gbnaturalearth.html)
 - Explore the **geoBoundaries** homepage:
   <https://www.geoboundaries.org/>
 - Read the original paper describing the **geoBoundaries** dataset
@@ -115,7 +131,7 @@ A **BibTeX** entry for **LaTeX** users:
   title = {{geobounds}: Download Administrative Boundary Data from geoBoundaries},
   author = {Diego Hernangómez},
   year = {2026},
-  version = {1.0.1},
+  version = {1.1.0},
   url = {https://dieghernan.github.io/geobounds/},
   abstract = {Provides tools to download individual country boundaries and global composite boundaries from geoBoundaries <https://www.geoboundaries.org/> across multiple administrative (ADM) levels. Returns boundaries as sf objects for mapping and spatial analysis. Runfola et al. (2020) <doi:10.1371/journal.pone.0231866> describe the underlying database.},
   doi = {10.32614/CRAN.package.geobounds},

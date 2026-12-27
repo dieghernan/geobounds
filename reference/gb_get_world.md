@@ -4,8 +4,8 @@ Returns global composite boundaries for the requested ADM level.
 Boundaries are clipped to international borders, with gaps between
 borders filled.
 
-Always acknowledge **geoBoundaries** and follow the terms in the CGAZ
-archive.
+Acknowledge **geoBoundaries** and follow the attribution guidance on the
+[CGAZ download page](https://www.geoboundaries.org/globalDownloads).
 
 ## Usage
 
@@ -22,19 +22,18 @@ gb_get_world(
 ## Source
 
 - **geoBoundaries** global downloads:
-  <https://www.geoboundaries.org/globalDownloads.html>.
+  <https://www.geoboundaries.org/globalDownloads>.
 
 - CGAZ release files:
-  <https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/CGAZ>.
+  <https://www.geoboundaries.org/data/current/files.json>.
 
 ## Arguments
 
 - country:
 
   A character vector of country names or ISO 3166-1 alpha-3 codes. Use
-  `"all"` to return all countries. The complete global layer is
-  downloaded and read before filtering, so country selection does not
-  reduce the initial download size or the memory needed to read it.
+  `"all"` to return all countries. Any download transfers the complete
+  GeoPackage. Country selection is applied when reading the layer.
 
 - adm_lvl:
 
@@ -50,8 +49,7 @@ gb_get_world(
 
 - overwrite:
 
-  A logical value. If `TRUE`, force a fresh download of the source
-  `.zip` archive.
+  A logical value. If `TRUE`, force a fresh download of the GeoPackage.
 
 - cache_dir:
 
@@ -64,14 +62,17 @@ gb_get_world(
 An [sf](https://r-spatial.github.io/sf/reference/sf.html) object from
 [sf](https://CRAN.R-project.org/package=sf) containing the requested
 boundaries. Returns [`NULL`](https://rdrr.io/r/base/NULL.html) if no
-boundaries match the request or the downloads return no geometries.
+matching features are returned, or if the request for the file manifest
+or the GeoPackage fails.
 
 ## Details
 
-CGAZ uses extensive simplification and standardizes disputed areas. See
+CGAZ uses extensive simplification and follows U.S. Department of State
+definitions for disputed areas. It is published with formal releases of
+**geoBoundaries**. Downloads use the current file manifest. Cached
+GeoPackages can be read offline unless `overwrite = TRUE`. See
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/geobounds.md)
-for product differences. Archives come from the repository's `main`
-branch and historical versions cannot be selected. See
+for product differences. See
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
 for provenance.
 
@@ -87,7 +88,7 @@ administrative boundaries." *PLOS ONE*, **15**(4), e0231866.
 [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
 downloads individual country boundaries instead of CGAZ layers.
 [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/reference/gb_set_cache_dir.md)
-configures where downloaded archives are cached. See
+configures where downloaded files are cached. See
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/geobounds.md)
 for a comparison of individual country boundaries and global composites.
 

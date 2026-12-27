@@ -10,7 +10,7 @@ describe the underlying database.
 
 ## Source
 
-[**geoBoundaries** API](https://www.geoboundaries.org/api.html).
+[**geoBoundaries** API](https://www.geoboundaries.org/api).
 
 ## References
 
@@ -30,7 +30,7 @@ downloads global composite boundaries.
 [`gb_get_metadata()`](https://dieghernan.github.io/geobounds/reference/gb_get_metadata.md)
 retrieves boundary metadata and
 [`gb_set_cache_dir()`](https://dieghernan.github.io/geobounds/reference/gb_set_cache_dir.md)
-configures archive caching. See
+configures boundary file caching. See
 [`vignette("geobounds", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/geobounds.md)
 for mapping workflows and
 [`vignette("metadata", package = "geobounds")`](https://dieghernan.github.io/geobounds/articles/metadata.md)
@@ -48,5 +48,8 @@ Authors:
 
 Other contributors:
 
-- William & Mary geoLab ([ROR](https://ror.org/03hsf0573)) (for the
-  geoBoundaries project) \[data contributor\]
+- Claudio Fronterre ([ORCID](https://orcid.org/0000-0001-6723-9727))
+  \[contributor\]
+
+- William & Mary geoLab (ROR: 03hsf0573, `https://ror.org/03hsf0573`)
+  (for the geoBoundaries project) \[data contributor\]
