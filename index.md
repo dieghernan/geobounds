@@ -36,7 +36,7 @@ Install the published version of **geobounds** from
 install.packages("geobounds")
 ```
 
-## Example usage
+## Usage
 
 ``` r
 
@@ -116,6 +116,14 @@ and the package’s `COPYRIGHTS` file for details.
   contributors.
 - If you use **geobounds** with **geoBoundaries** boundaries, please
   cite both.
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/geobounds/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/geobounds/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 
