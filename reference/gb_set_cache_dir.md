@@ -98,28 +98,28 @@ Cache management functions:
 
 # \dontrun{
 my_cache <- gb_detect_cache_dir()
-#> ℹ /tmp/RtmpV8ptAr/geobounds
+#> ℹ /tmp/RtmpQZosQg/geobounds
 
 # Set an example cache directory.
 ex <- file.path(tempdir(), "example", "cachenew")
 gb_set_cache_dir(ex)
-#> ✔ geobounds cache directory is /tmp/RtmpV8ptAr/example/cachenew.
+#> ✔ geobounds cache directory is /tmp/RtmpQZosQg/example/cachenew.
 #> ℹ To use this cache directory in future sessions, call `gb_set_cache_dir()` with `install = TRUE`.
 
 gb_detect_cache_dir()
-#> ℹ /tmp/RtmpV8ptAr/example/cachenew
-#> [1] "/tmp/RtmpV8ptAr/example/cachenew"
+#> ℹ /tmp/RtmpQZosQg/example/cachenew
+#> [1] "/tmp/RtmpQZosQg/example/cachenew"
 
 # Restore the initial cache.
 gb_set_cache_dir(my_cache)
-#> ✔ geobounds cache directory is /tmp/RtmpV8ptAr/geobounds.
+#> ✔ geobounds cache directory is /tmp/RtmpQZosQg/geobounds.
 #> ℹ To use this cache directory in future sessions, call `gb_set_cache_dir()` with `install = TRUE`.
 identical(my_cache, gb_detect_cache_dir())
-#> ℹ /tmp/RtmpV8ptAr/geobounds
+#> ℹ /tmp/RtmpQZosQg/geobounds
 #> [1] TRUE
 # }
 
 gb_detect_cache_dir()
-#> ℹ /tmp/RtmpV8ptAr/geobounds
-#> [1] "/tmp/RtmpV8ptAr/geobounds"
+#> ℹ /tmp/RtmpQZosQg/geobounds
+#> [1] "/tmp/RtmpQZosQg/geobounds"
 ```
