@@ -13,7 +13,7 @@ metadata_record <- function(iso = "PRT", adm = "ADM0") {
 
 local_metadata_responses <- function(responses, env = parent.frame()) {
   # Metadata responses are cached, so give each test its own directory.
-  local_test_cache(local_envir = env)
+  local_test_cache(local_envir = env) # nolint: object_usage_linter.
   withr::local_options(
     httr2_mock = function(req) {
       key <- sub(
