@@ -23,9 +23,8 @@
 #' and metadata fields.
 #'
 #' @family metadata
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true") || interactive()
 #' all <- gb_get_max_adm_lvl()

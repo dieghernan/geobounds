@@ -34,9 +34,8 @@
 #' returned by [gb_get_world()].
 #'
 #' @family metadata
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true") || interactive()
 #' # Get boundary metadata for ADM4.

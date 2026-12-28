@@ -16,6 +16,16 @@
 #' `vignette("metadata", package = "geobounds")` for cache limitations
 #' and provenance.
 #'
+#' @section Cache strategies:
+#'
+#' - For occasional use, use the default temporary cache directory.
+#' - Set the cache directory for the current session with
+#'   `gb_set_cache_dir(cache_dir = "a/path/here")`.
+#' - Save a persistent cache directory for future \R sessions with
+#'   `gb_set_cache_dir(cache_dir = "a/path/here", install = TRUE)`.
+#' - Set the cache directory for an individual download with the `cache_dir`
+#'   argument. See [gb_get()].
+#'
 #' @inheritParams gb_get quiet
 #' @param cache_dir A path to a cache directory. If `NULL`, the function stores
 #'   cached files in a temporary directory. See [base::tempdir()].
@@ -32,25 +42,14 @@
 #' A [character][base::character] scalar containing the path to the cache
 #' directory, returned invisibly.
 #'
-#' @section Cache strategies:
-#'
-#' - For occasional use, use the default temporary cache directory.
-#' - Set the cache directory for the current session with
-#'   `gb_set_cache_dir(cache_dir = "a/path/here")`.
-#' - Save a persistent cache directory for future \R sessions with
-#'   `gb_set_cache_dir(cache_dir = "a/path/here", install = TRUE)`.
-#' - Set the cache directory for an individual download with the `cache_dir`
-#'   argument. See [gb_get()].
-#'
 #' @seealso
 #' [gb_get()] and [gb_get_world()] use the configured cache directory for
 #' downloaded boundary files.
 #' [tools::R_user_dir()] identifies standard locations for user-specific files.
 #'
 #' @family cache
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #'
@@ -179,9 +178,8 @@ gb_set_cache_dir <- function(
 #' @rdname gb_detect_cache_dir
 #'
 #' @family cache
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' gb_detect_cache_dir()
@@ -227,9 +225,8 @@ gb_detect_cache_dir <- function(x = NULL) {
 #' @rdname gb_clear_cache
 #'
 #' @family cache
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #'

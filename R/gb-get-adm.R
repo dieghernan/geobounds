@@ -30,9 +30,8 @@
 #' @rdname gb_get_adm
 #'
 #' @family api
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true") || interactive()
 #' \donttest{

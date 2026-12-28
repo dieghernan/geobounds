@@ -86,9 +86,8 @@
 #' [gb_set_cache_dir()] configures where downloaded files are cached.
 #'
 #' @family api
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true") || interactive()
 #' \donttest{

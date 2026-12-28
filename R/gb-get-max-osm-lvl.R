@@ -27,8 +27,8 @@
 #' [gb_get_max_adm_lvl()] summarizes the standardized ADM levels.
 #'
 #' @family metadata
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true") || interactive()
 #' gb_get_max_osm_lvl("Andorra")

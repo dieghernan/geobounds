@@ -1,10 +1,10 @@
 # geobounds 1.1.0
 
-- Minimum required **R** version is now 4.2.0.
+- The minimum required **R** version is now 4.2.0.
 - Empty ADM and zero-length product selectors now report which argument needs a value.
 - Download and metadata functions now show a warning message and return `NULL` or an empty result when a connection fails, instead of an **httr2** error.
 - `gb_clear_cache()` now checks that the cache directory is safe to delete before removing the saved configuration.
-- `gb_get()` and the `gb_get_adm*()` wrappers now read the boundary archives that **geoBoundaries** has built since November 2026, which hold each shapefile in a nested ZIP archive instead of at the top level (@claudiofronterre #20, #21).
+- `gb_get()` and the `gb_get_adm*()` wrappers now read the boundary archives that **geoBoundaries** has built since November 2026, which hold each shapefile in a nested ZIP archive instead of at the top level (@claudiofronterre, #20, #21).
 - `gb_get()` and its ADM wrappers now download GeoPackages for `gbOCHA`, `gbSALB`, `gbOSM` and `gbNaturalEarth`. These release types are also available in `gb_get_metadata()` and `gb_get_max_adm_lvl()`. The retired `gbHumanitarian` and `gbAuthoritative` values now return an error that names their replacements, `gbOCHA` and `gbSALB` (#22).
 - `gb_get()` and `gb_get_metadata()` now save the metadata of each request in the cache directory and use them when the connection fails, so a previous request can be repeated offline.
 - `gb_get()` and its ADM wrappers now return an error when `simplified = TRUE` is used with a release type other than `gbOpen`.

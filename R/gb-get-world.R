@@ -47,9 +47,8 @@
 #' of individual country boundaries and global composites.
 #'
 #' @family api
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true") || interactive()
 #' # This download may take some time.
