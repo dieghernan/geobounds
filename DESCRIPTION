@@ -49,5 +49,5 @@ Copyright: Package code is MIT licensed. See file COPYRIGHTS for data and
     figure attribution.
 Encoding: UTF-8
 Language: en-US
-X-schema.org-keywords: administrative-boundaries, api, geoboundaries, r,
-    r-package, spatial-data, cran, cran-r
+X-schema.org-keywords: administrative-boundaries, api, cran, geoboundaries, r,
+    r-package, rstats, spatial

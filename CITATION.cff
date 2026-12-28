@@ -51,12 +51,12 @@ contact:
 keywords:
 - administrative-boundaries
 - api
+- cran
 - geoboundaries
 - r
 - r-package
-- spatial-data
-- cran
-- cran-r
+- rstats
+- spatial
 references:
 - type: article
   title: 'geoBoundaries: A global database of political administrative boundaries'
