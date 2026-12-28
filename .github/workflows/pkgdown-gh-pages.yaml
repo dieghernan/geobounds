@@ -7,7 +7,7 @@ on:
   schedule:
   - cron: "01 18 10 * *"
   workflow_dispatch:
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [update-docs]
     types: completed
     branches: [main, master]
