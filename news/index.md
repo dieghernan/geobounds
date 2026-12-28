@@ -2,7 +2,7 @@
 
 ## geobounds 1.1.0
 
-- Minimum required **R** version is now 4.2.0.
+- The minimum required **R** version is now 4.2.0.
 - Empty ADM and zero-length product selectors now report which argument
   needs a value.
 - Download and metadata functions now show a warning message and return
@@ -15,7 +15,7 @@
   and the `gb_get_adm*()` wrappers now read the boundary archives that
   **geoBoundaries** has built since November 2026, which hold each
   shapefile in a nested ZIP archive instead of at the top level
-  ([@claudiofronterre](https://github.com/claudiofronterre)
+  ([@claudiofronterre](https://github.com/claudiofronterre),
   [\#20](https://github.com/dieghernan/geobounds/issues/20),
   [\#21](https://github.com/dieghernan/geobounds/issues/21)).
 - [`gb_get()`](https://dieghernan.github.io/geobounds/reference/gb_get.md)
