@@ -12,12 +12,12 @@
 [![r-universe](https://dieghernan.r-universe.dev/badges/geobounds)](https://dieghernan.r-universe.dev/geobounds)
 [![R-CMD-check](https://github.com/dieghernan/geobounds/actions/workflows/check-full.yaml/badge.svg)](https://github.com/dieghernan/geobounds/actions/workflows/check-full.yaml)
 [![codecov](https://codecov.io/gh/dieghernan/geobounds/graph/badge.svg)](https://app.codecov.io/gh/dieghernan/geobounds)
-[![coveralls](https://coveralls.io/repos/github/dieghernan/geobounds/badge.svg)](https://coveralls.io/github/dieghernan/geobounds)
-[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/geobounds/badge)](https://www.codefactor.io/repository/github/dieghernan/geobounds)
 [![DOI](https://img.shields.io/badge/DOI-%2010.32614/CRAN.package.geobounds%20-blue)](https://doi.org/10.32614/CRAN.package.geobounds)
 [![Project Status: Active - The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![coveralls](https://coveralls.io/repos/github/dieghernan/geobounds/badge.svg)](https://coveralls.io/github/dieghernan/geobounds)
+[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/geobounds/badge)](https://www.codefactor.io/repository/github/dieghernan/geobounds)
 
 <!-- badges: end -->
 
@@ -84,7 +84,7 @@ install.packages(
 
 </div>
 
-## Example usage
+## Usage
 
 ``` r
 library(geobounds)
@@ -164,6 +164,14 @@ and the package’s `COPYRIGHTS` file for details.
   contributors.
 - If you use **geobounds** with **geoBoundaries** boundaries, please
   cite both.
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/geobounds/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/geobounds/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 
